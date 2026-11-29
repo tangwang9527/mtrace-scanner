@@ -18,7 +18,7 @@ mtrace-scanner/
 
 
 
-# MTrace LLM Prompts
+## MTrace LLM Prompts
 
 Prompts used by the semantic-assessment stage of MTrace. Each candidate produced by `mtrace-scanner` is sent as one request: **system prompt + evidence package + task prompt**, and the model must reply in the **output format** below. We use temperature 0.
 
