@@ -9,7 +9,7 @@ permissions:
 jobs:
 
   # ====================================
-  # Job 1: 读取项目列表并自动分组
+  # Job 1: Load repository list and partition shards
   # ====================================
 
   prepare:
@@ -29,8 +29,8 @@ jobs:
 
 
   # ====================================
-  # Job 2: 最多10个并行扫描任务
-  # 每个任务负责多个项目
+  # Job 2: Run up to 10 parallel scan shards
+  # Each shard processes multiple repositories
   # ====================================
 
   scan:
@@ -42,40 +42,40 @@ jobs:
 
     strategy:
 
-      # 单个任务失败不终止其他任务
+      # Do not cancel remaining shards if one fails
       fail-fast: false
 
-      # 最多10个任务同时运行
+      # Run at most 10 shards concurrently
       max-parallel: 10
 
-      # 从 prepare 动态获取任务分组
+      # Dynamically load shard matrix from prepare job
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
 
     steps:
 
-      # 下载检测器
+      # Check out scanner repository
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      # 安装 Go
+      # Set up Go environment
       - uses: actions/setup-go@v6
         with:
           go-version: '1.24.x'
           cache: false
 
-      # 每个 Runner 只编译一次
+      # Build scanner binary once per runner
       - name: Build scanner
         run: go build -o mtrace mtrace.go
 
-      # 串行扫描当前 Runner 分配的项目
+      # Sequentially scan repositories assigned to the current runner
       - name: Scan assigned repositories
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ matrix.shards }}
         run: python3 scripts/batch.py scan
 
-      # 上传当前 Runner 的结果
+      # Upload results from the current runner
       - name: Upload shard results
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,7 +87,7 @@ jobs:
 
 
   # ====================================
-  # Job 3: 合并全部扫描结果
+  # Job 3: Aggregate all scan results
   # ====================================
 
   aggregate:
@@ -103,19 +103,20 @@ jobs:
         with:
           persist-credentials: false
 
-      # 下载所有扫描任务的报告
+      # Download artifacts from all scan shards
       - uses: actions/download-artifact@v6
         continue-on-error: true
         with:
           pattern: mtrace-shard-*
           path: shards
 
-      # 自动生成 JSON、CSV、HTML 报告
+      # Generate consolidated JSON, CSV, and HTML reports
       - name: Aggregate results
         run: python3 scripts/batch.py aggregate
 
-      # 上传最终汇总报告
-      - uses: actions/upload-artifact@v6
+      # Upload final aggregated report
+      - name: Upload batch report
+        uses: actions/upload-artifact@v6
         with:
           name: mtrace-batch-report
           path: report/
