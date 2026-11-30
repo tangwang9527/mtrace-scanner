@@ -25,20 +25,20 @@ jobs:
 
     steps:
 
-      # 1. 下载检测器
+      # 1. Check out scanner repository
       - name: Checkout MTrace
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      # 2. 安装 Go 环境
+      # 2. Set up Go environment
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
           go-version: '1.24.x'
           cache: false
 
-      # 3. 下载目标项目
+      # 3. Check out target repository
       - name: Checkout Target Repository
         uses: actions/checkout@v6
         with:
@@ -47,17 +47,17 @@ jobs:
           path: target
           persist-credentials: false
 
-      # 4. 编译检测器
+      # 4. Build scanner binary
       - name: Build MTrace
         run: go build -o mtrace mtrace.go
 
-      # 5. 执行静态扫描
+      # 5. Run static scan
       - name: Run MTrace
         run: |
           mkdir -p results
           ./mtrace ./target > results/candidates.json
 
-      # 6. 统计检测结果
+      # 6. Summarize scan findings
       - name: Generate Summary
         run: |
           echo "## MTrace Scan Results" >> "$GITHUB_STEP_SUMMARY"
@@ -68,7 +68,7 @@ jobs:
             | "\(.[0].m_type): \(length)"
           ' results/candidates.json >> "$GITHUB_STEP_SUMMARY"
 
-      # 7. 上传 JSON 报告
+      # 7. Upload JSON report
       - name: Upload Results
         uses: actions/upload-artifact@v6
         with:
