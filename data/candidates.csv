@@ -1,0 +1,698 @@
+repository,stars,category,pushed_at,n_queries,description
+avelino/awesome-go,198284,other,2026-12-06T11:36:28Z,1,"A curated list of awesome Go frameworks, libraries and software"
+fatedier/frp,111094,service-mesh,2026-12-01T18:21:45Z,1,A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.
+Wei-Shaw/sub2api,47130,ai-ml,2026-12-07T22:10:54Z,1,Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。
+istio/istio,38569,service-mesh,2026-12-08T01:04:03Z,1,"Connect, secure, control, and observe services."
+seaweedfs/seaweedfs,36459,storage,2026-12-08T05:49:21Z,1,"SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortl"
+vxcontrol/pentagi,35879,ai-ml,2026-12-08T04:02:16Z,1,Fully autonomous AI Agents system capable of performing complex penetration testing tasks
+k3s-io/k3s,34715,other,2026-12-08T01:31:19Z,1,Lightweight Kubernetes
+BaaRai/ARTEX,34313,database,2026-12-08T02:33:57Z,1,"ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0."
+hashicorp/consul,30144,networking,2026-12-08T04:04:41Z,1,"Consul is a distributed, highly available, and data center aware solution to connect and configure applications across dynamic, distributed infrastructure."
+openfaas/faas,26271,gitops,2026-10-23T13:59:20Z,1,OpenFaaS - Serverless Functions Made Simple
+cilium/cilium,25968,networking,2026-12-08T05:37:34Z,1,"eBPF-based Networking, Security, and Observability"
+argoproj/argo-cd,24778,gitops,2026-12-08T03:13:39Z,1,Declarative Continuous Deployment for Kubernetes
+argoproj/argo-workflows,17146,scheduling,2026-12-08T05:35:04Z,1,Workflow Engine for Kubernetes
+kubesphere/kubesphere,17091,multi-tenancy,2026-07-15T01:14:39Z,1,"The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️"
+casdoor/casdoor,15051,networking,2026-12-07T17:27:04Z,1,"An open-source Agent-first Identity and Access Management (IAM) /LLM MCP & agent gateway and auth server with web UI supporting OpenClaw, MCP, OAuth, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP, MFA, "
+gogf/gf,13328,observability,2026-12-07T07:51:04Z,1,"A powerful framework for faster, easier, and more efficient project development."
+meshery/meshery,12440,service-mesh,2026-12-08T05:46:56Z,2,"Meshery, the cloud native manager"
+linkerd/linkerd2,11564,service-mesh,2026-12-08T04:04:21Z,1,"Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x."
+loft-sh/vcluster,11428,multi-tenancy,2026-12-07T12:15:57Z,2,"vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs an"
+stakater/Reloader,10616,gitops,2026-12-07T15:52:57Z,2,"A Kubernetes controller to watch changes in ConfigMap and Secrets and do rolling upgrades on Pods with their associated Deployment, StatefulSet, DaemonSet and DeploymentConfig – [✩Star] if you're usin"
+xo/usql,10193,database,2026-12-07T00:45:08Z,1,Universal command-line interface for SQL databases
+etcd-io/bbolt,9977,database,2026-12-07T14:09:08Z,1,An embedded key/value database for Go.
+higress-group/higress,9935,networking,2026-12-03T08:53:06Z,1,🤖 AI Gateway | AI Native API Gateway
+cloudnative-pg/cloudnative-pg,9717,observability,2026-12-08T04:25:18Z,1,The most popular Kubernetes Operator for PostgreSQL.
+kubernetes-sigs/kubebuilder,9389,ci-cd,2026-12-07T23:52:07Z,3,Kubebuilder - SDK for building Kubernetes APIs using CRDs
+bitnami/sealed-secrets,9376,gitops,2026-12-03T01:17:44Z,2,A Kubernetes controller and tool for one-way encrypted Secrets
+codenotary/immudb,9062,database,2026-12-07T22:17:39Z,1,"immudb - immutable database based on zero trust, SQL/Key-Value/Document model, tamperproof, data change history"
+boyter/scc,8929,other,2026-12-05T01:28:27Z,1,"Sloc, Cloc and Code: scc is a very fast accurate code counter with complexity calculations and COCOMO estimates written in pure Go"
+ariga/atlas,8868,ci-cd,2026-12-01T17:16:46Z,1,Declarative schema migrations with schema-as-code workflows
+agent-substrate/substrate,8860,container-runtime,2026-12-08T02:44:39Z,1,Agent Substrate: the core system
+fluxcd/flux2,8591,gitops,2026-12-07T10:20:22Z,2,Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.
+chaos-mesh/chaos-mesh,8012,service-mesh,2026-12-07T07:18:28Z,2,A Chaos Engineering Platform for Kubernetes.
+operator-framework/operator-sdk,7697,ci-cd,2026-12-02T22:33:52Z,4,"SDK for building Kubernetes applications. Provides high level APIs, useful abstractions, and project scaffolding."
+projectcalico/calico,7445,networking,2026-12-08T04:53:25Z,1,Cloud native networking and network security
+fleetdm/fleet,7322,observability,2026-12-08T05:45:30Z,1,Open device management
+actions/actions-runner-controller,6706,other,2026-12-04T09:10:52Z,1,Kubernetes controller for GitHub Actions self-hosted runners
+k0sproject/k0s,6633,other,2026-12-07T20:28:17Z,1,k0s - The Zero Friction Kubernetes
+kserve/kserve,6302,service-mesh,2026-12-08T03:37:35Z,1,"Standardized Distributed Generative and Predictive AI Inference Platform for Scalable, Multi-Framework Deployment on Kubernetes"
+agentscope-ai/AgentTeams,6284,other,2026-12-08T05:45:58Z,1,"An open-source Collaborative Multi-Agent OS for transparent, human-in-the-loop task coordination via Matrix rooms."
+kubernetes/kube-state-metrics,6250,observability,2026-12-05T21:09:13Z,1,Add-on agent to generate and expose cluster-level metrics.
+stefanprodan/podinfo,6056,gitops,2026-12-07T09:27:07Z,1,Go microservice template for Kubernetes
+easegress-io/easegress,5867,networking,2026-11-05T01:48:40Z,1,A Cloud Native traffic orchestration system. (CNCF Project)
+nuclio/nuclio,5779,serverless,2026-12-07T18:25:51Z,2,High-Performance Serverless event and data processing platform
+devtron-labs/devtron,5651,gitops,2026-12-07T11:35:06Z,1,The only Kubernetes dashboard you need
+fluxcd/flagger,5440,service-mesh,2026-12-08T04:08:03Z,3,"Progressive delivery Kubernetes operator (Canary, A/B Testing and Blue/Green deployments)"
+Project-HAMi/HAMi,5302,gpu,2026-12-07T19:26:34Z,1,Heterogeneous GPU Sharing on Kubernetes
+zalando/postgres-operator,5274,database,2026-12-04T17:37:37Z,1,Postgres operator creates and manages PostgreSQL clusters running in Kubernetes
+vllm-project/aibrix,5234,ai-ml,2026-12-08T05:03:31Z,1,Cost-efficient and pluggable Infrastructure components for GenAI inference
+aldinokemal/go-whatsapp-web-multidevice,5169,other,2026-12-06T12:59:31Z,1,"GOWA - WhatsApp REST API with support for UI, Multi Account, Webhooks, and MCP, and Chatwoot. Built with Golang for efficient memory use. "
+apache/dubbo-go,4991,service-mesh,2026-12-07T09:45:04Z,1,Go Implementation For Apache Dubbo .
+flipt-io/flipt,4961,networking,2026-12-06T12:29:33Z,1,"Enterprise-ready, Git native feature management solution"
+kubernetes-sigs/agent-sandbox,4856,ai-ml,2026-12-07T23:51:20Z,1,"agent-sandbox enables easy management of isolated, stateful, singleton workloads, ideal for use cases like AI agent runtimes  and reinforcement learning (RL)."
+nikolaydubina/go-recipes,4815,other,2026-12-07T09:11:17Z,2,🦩 Tools for Go projects
+dagucloud/dagu,4779,scheduling,2026-12-08T05:43:27Z,1,"Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic. One b"
+lucaslorentz/caddy-docker-proxy,4773,service-mesh,2026-12-07T20:44:13Z,1,Caddy as a reverse proxy for Docker
+werf/werf,4738,gitops,2026-12-07T14:24:02Z,1,A solution for implementing efficient and consistent software delivery to Kubernetes facilitating best practices.
+jenkins-x/jx,4693,gpu,2026-12-07T12:30:26Z,1,Jenkins X provides automated CI+CD for Kubernetes with Preview Environments on Pull Requests using Cloud Native pipelines from Tekton
+cerbos/cerbos,4679,networking,2026-12-03T12:46:27Z,1,"Cerbos is an open-core authorization management platform for authorizing every identity and governing every action across applications, gateways, workloads, and AI agents."
+kagent-dev/kagent,4662,ai-ml,2026-12-07T22:12:49Z,1,Cloud Native Agentic AI | Discord: https://bit.ly/kagentdiscord
+alexellis/arkade,4631,infrastructure,2026-11-17T02:02:49Z,3,Open Source Marketplace For Developer Tools
+xtaci/kcp-go,4557,other,2026-12-07T14:44:04Z,1,"A high-performance, reliable UDP transport library for Go featuring Forward Error Correction (FEC) and packet-level encryption."
+mosn/mosn,4505,networking,2026-07-14T02:27:38Z,1,The Cloud-Native Network Proxy Platform
+CrunchyData/postgres-operator,4458,observability,2026-11-25T00:06:28Z,2,"Production PostgreSQL for Kubernetes, from high availability Postgres clusters to full-scale database-as-a-service."
+skyhook-io/radar,4377,observability,2026-12-08T04:35:03Z,2,"The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and clus"
+deepflowio/deepflow,4336,gpu,2026-12-07T21:08:25Z,1,eBPF Observability - Distributed Tracing and Profiling
+open-policy-agent/gatekeeper,4306,policy-security,2026-12-08T01:50:36Z,1,🐊 Policy Controller for Kubernetes
+octelium/octelium,4236,networking,2026-12-07T15:46:08Z,1,"A next-gen FOSS self-hosted unified zero trust secure access platform that can operate as a remote access VPN, a ZTNA platform, API/AI/MCP gateway, a PaaS, an ngrok-alternative and a homelab infrastru"
+Asymptote-Labs/agent-beacon,4211,observability,2026-12-08T05:47:43Z,1,"The cross-harness, self-improving memory layer for AI agents. Join our community: https://discord.com/invite/zdNChS2fBu"
+apache/dubbo-admin,4057,service-mesh,2026-12-07T02:59:25Z,1,The ops and reference implementation for Apache Dubbo.
+kumahq/kuma,4024,networking,2026-12-08T04:28:06Z,1,"🐻 The multi-zone service mesh for containers, Kubernetes and VMs. Built with Envoy. CNCF Sandbox Project."
+GMWalletApp/epusdt,4019,other,2026-12-05T09:42:51Z,1,开源优雅的跨平台收款网关 GM Pay(formerly known as EPUSDT)
+akuity/kargo,3836,gitops,2026-12-08T05:31:54Z,1,Application lifecycle orchestration
+grafana/mcp-grafana,3741,other,2026-12-07T23:16:30Z,1,MCP server for Grafana
+kiali/kiali,3652,service-mesh,2026-12-08T00:33:26Z,1,"Kiali project, observability for the Istio service mesh"
+argoproj/argo-rollouts,3639,gitops,2026-12-08T00:47:06Z,1,Progressive Delivery for Kubernetes
+omnara-ai/omnara,3481,infrastructure,2026-12-08T02:15:46Z,1,The open-source managed agent platform. A self-hostable alternative to Claude Managed Agents and OpenAI's Agents API.
+zalando/skipper,3336,networking,2026-12-08T00:31:58Z,2,"An HTTP router and reverse proxy for service composition, including use cases like Kubernetes Ingress"
+cyclops-ui/cyclops,3316,gitops,2026-01-22T09:59:04Z,2,Developer Friendly Kubernetes 👁️
+apecloud/kubeblocks,3177,database,2026-12-08T03:44:46Z,1,"KubeBlocks is a Kubernetes Operator designed to manage a variety of databases and streaming systems, including MySQL, PostgreSQL, MongoDB, Redis, RabbitMQ, RocketMQ, and more, within Kubernetes enviro"
+YTwsy/OpenSurge-for-Mac,3051,networking,2026-12-06T16:50:41Z,1,"Surge-style whole-home gateway and control plane for macOS with IPv4/IPv6 support— mihomo TUN, dnsmasq-powered DHCP/DNS, per-device routing, and an agent-friendly validation workspace."
+kube-vip/kube-vip,3018,other,2026-12-07T13:07:05Z,1,Kubernetes Control Plane Virtual IP and Load-Balancer
+NVIDIA/gpu-operator,3006,gpu,2026-12-08T01:47:13Z,1,"NVIDIA GPU Operator creates, configures, and manages GPUs in Kubernetes"
+kubernetes-sigs/controller-runtime,3004,ci-cd,2026-12-07T20:42:14Z,3,Repo for the controller-runtime subproject of kubebuilder (sig-apimachinery)
+k8snetworkplumbingwg/multus-cni,2981,networking,2026-11-27T16:42:20Z,1,A CNI meta-plugin for multi-homed pods in Kubernetes
+cloudflare/ebpf_exporter,2665,networking,2026-12-01T07:07:26Z,1,Prometheus exporter for custom eBPF metrics
+kubearmor/KubeArmor,2655,networking,2026-12-07T21:59:09Z,1,"Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor)."
+Christ9038/Ydisks-Xianyu-Helper,2622,other,2026-12-07T21:03:29Z,1,闲鱼多账号自动发货、消息回复系统——基于 Go 与 React 构建
+supabase/auth,2620,other,2026-12-07T19:20:20Z,1,A JWT based API for managing users and issuing JWT tokens
+flant/shell-operator,2617,serverless,2026-12-07T17:22:02Z,2,Shell-operator is a tool for running event-driven scripts in a Kubernetes cluster
+Infisical/agent-vault,2612,service-mesh,2026-12-08T04:44:38Z,1,"A HTTP credential proxy and vault for AI agents like Claude Code, OpenClaw, Hermes, custom agents + harnesses, and more."
+Altinity/clickhouse-operator,2589,other,2026-12-07T21:41:12Z,1,"Altinity Kubernetes Operator for ClickHouse creates, configures and manages ClickHouse® clusters running on Kubernetes"
+slok/sloth,2585,observability,2026-10-28T21:03:05Z,1,🦥 Easy and simple Prometheus SLO (service level objectives) generator
+perses/perses,2571,observability,2026-12-07T19:51:55Z,1,"The CNCF sandbox for observability visualisation. Supports Prometheus, Tempo, Loki, Pyroscope, and more!"
+openmeterio/openmeter,2491,database,2026-12-08T02:44:40Z,1,"Metering and Billing for AI, API and DevOps. Collect and aggregate millions of usage events in real-time and enable usage-based billing."
+aws/amazon-vpc-cni-k8s,2462,networking,2026-12-07T18:12:24Z,1,Networking plugin repository for pod networking in Kubernetes using Elastic Network Interfaces on AWS
+kubeovn/kube-ovn,2427,networking,2026-12-08T05:40:42Z,1,A Bridge between SDN and Cloud Native (Project under CNCF)
+james-6-23/codex2api,2420,other,2026-12-07T14:25:18Z,1,Codex2API 是一个基于 Go + Gin + React/Vite 的 Codex 反向代理与管理后台项目
+kubeshop/botkube,2309,observability,2024-12-11T23:48:54Z,1,"An app that helps you monitor your Kubernetes cluster, debug critical deployments & gives recommendations for standard practices"
+containers/kubernetes-mcp-server,2308,other,2026-12-08T03:04:10Z,1,Model Context Protocol (MCP) server for Kubernetes and OpenShift
+kubeflow/trainer,2302,gpu,2026-12-08T04:47:55Z,2,Distributed AI Model Training and LLM Fine-Tuning on Kubernetes
+squat/kilo,2301,networking,2026-09-13T20:19:47Z,1,Kilo is a multi-cloud network overlay built on WireGuard and designed for Kubernetes (k8s + wg = kg)
+bank-vaults/bank-vaults,2291,policy-security,2026-11-29T16:02:34Z,2,"A Vault swiss-army knife: A CLI tool to init, unseal and configure Vault (auth methods, secret engines)."
+kuberhealthy/kuberhealthy,2280,observability,2026-12-06T15:07:15Z,1,A Kubernetes operator for running synthetic checks as pods. Works great with Prometheus!
+projectcapsule/capsule,2228,multi-tenancy,2026-12-08T03:03:45Z,4,Multi-tenancy and policy-based framework for Kubernetes.
+mvanhorn/printing-press-library,2185,other,2026-12-07T09:53:21Z,1,"Official library of CLIs generated by the CLI Printing Press. Endorsed, tested, and community-contributed."
+openbkn-ai/bkn-foundry,2127,observability,2026-12-07T18:31:51Z,1,"BKN Foundry is the Ontology back-end foundation of OpenBKN. It transforms ontology-driven business semantics into runtime services: data, logic, actions, security governance, and observability."
+zarf-dev/zarf,2119,gitops,2026-12-08T00:37:16Z,1,The Airgap Native Package Manager for Kubernetes
+itaysk/kubectl-neat,2114,ai-ml,2025-12-05T02:37:08Z,1,Clean up Kubernetes yaml and json output to make it readable
+clastix/kamaji,2110,multi-tenancy,2026-12-07T20:52:58Z,1,Kamaji is the Hosted Control Plane Manager for Kubernetes.
+traefik/mesh,2101,service-mesh,2026-03-23T15:56:06Z,1,Traefik Mesh - Simpler Service Mesh
+matrixorigin/matrixone,2070,database,2026-12-08T05:47:08Z,1,"AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications."
+konstructio/kubefirst,2060,networking,2026-11-15T14:48:21Z,1,The Kubefirst Open Source Platform
+aquasecurity/trivy-operator,2033,infrastructure,2026-12-07T09:26:37Z,1,Kubernetes-native security toolkit
+stefanprodan/timoni,2032,other,2026-12-07T10:32:44Z,1,"Timoni is a package manager for Kubernetes, powered by CUE and inspired by Helm."
+nginx/nginx-prometheus-exporter,2030,other,2026-12-04T15:13:44Z,1,NGINX Prometheus Exporter for NGINX and NGINX Plus
+openchoreo/openchoreo,2015,observability,2026-12-07T13:44:43Z,2,OpenChoreo is an internal developer platform for Kubernetes
+NVIDIA/aistore,1983,scheduling,2026-12-08T02:34:13Z,1,AIStore: scalable storage for AI applications
+kptdev/kpt,1913,gitops,2026-12-07T13:39:35Z,1,Automate Kubernetes Configuration Editing
+jaypipes/ghw,1878,other,2026-11-06T18:41:37Z,1,Go HardWare discovery/inspection library
+operator-framework/operator-lifecycle-manager,1864,other,2026-12-07T23:32:43Z,2,A management framework for extending Kubernetes with Operators
+kimdre/doco-cd,1853,gitops,2026-12-08T04:26:26Z,1,Docker Compose Continuous Deployment
+antrea-io/antrea,1816,networking,2026-12-08T01:54:51Z,1,Kubernetes networking based on Open vSwitch
+open-telemetry/opentelemetry-operator,1778,observability,2026-12-08T04:32:00Z,1,Kubernetes Operator for OpenTelemetry Collector
+Kodiqa-Solutions/VaultS3,1749,storage,2026-12-07T19:42:51Z,1,"Lightweight, S3-compatible object storage server with built-in web dashboard. Single binary, low memory, encryption at rest."
+arttor/helmify,1743,ci-cd,2026-05-07T07:38:16Z,3,Creates Helm chart from Kubernetes yaml
+rancher/fleet,1741,gitops,2026-12-07T15:09:21Z,1,Deploy workloads from Git to large fleets of Kubernetes clusters
+flux-iac/tofu-controller,1737,gitops,2026-12-07T05:13:11Z,1,A GitOps OpenTofu and Terraform controller for Flux
+vdaas/vald,1735,other,2026-12-08T03:23:49Z,1,Vald.  A Highly Scalable Distributed Vector Search Engine
+kube-logging/logging-operator,1715,observability,2026-12-08T03:04:51Z,2,Logging operator for Kubernetes
+kubeshop/testkube,1688,observability,2026-12-07T21:42:42Z,1,☸️ The Testing Platform for the agentic SDLC
+WangYihang/Platypus,1668,other,2026-12-08T05:39:01Z,1,":hammer: A modern, cross-platform machine manager"
+rodrigo-brito/ninjabot,1639,other,2026-11-01T23:02:51Z,1,A fast trading bot platform for cryptocurrency in Go (Binance)
+gastownhall/gascity,1638,ci-cd,2026-12-08T05:41:52Z,1,Orchestration-builder SDK for multi-agent coding workflows
+ceph/ceph-csi,1588,storage,2026-12-08T05:19:28Z,1,CSI driver for Ceph
+prometheus-community/pyrra,1579,observability,2026-12-08T02:06:37Z,1,"Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!"
+kubernetes-sigs/secrets-store-csi-driver,1577,storage,2026-12-07T10:45:36Z,1,Secrets Store CSI driver for Kubernetes secrets - Integrates secrets stores with Kubernetes via a CSI volume.  
+xalgorix/xalgorix,1574,ai-ml,2026-12-04T11:24:00Z,1,"Open-source AI penetration testing agent that exploit-verifies every finding. Autonomous 22-phase pentests of web apps & APIs with CVSS-scored PDF reports. Self-hosted, bring your own LLM, or run full"
+bex-co/bex,1571,gitops,2026-12-08T05:43:37Z,2,The open-source Render alternative — AI-native. Git push → build → deploy on your own infrastructure; agents are first-class users.
+openclaw/crabbox,1559,other,2026-12-08T04:58:24Z,1,"Crabbox: warm a box, sync the diff, run the suite."
+jasonxu114514/opencode2api,1555,service-mesh,2026-12-04T02:12:34Z,1,"A Go-based OpenCode Zen / Zen Go API proxy with OpenAI & Anthropic API compatibility, key/proxy pooling, automatic routing, and WebUI."
+liquidmetal-dev/flintlock,1539,networking,2026-12-07T23:14:43Z,1,"Lock, Stock, and Two Smoking MicroVMs. Create and manage the lifecycle of MicroVMs backed by containerd."
+microsoft/waza,1533,ci-cd,2026-12-08T02:33:05Z,1,"CLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration."
+tarampampam/error-pages,1519,networking,2026-11-27T14:39:58Z,1,"🪂 Tiny, zero-dep HTTP server & Docker image serving pretty, themeable, localized HTTP error pages — drop-in for Traefik, Nginx, Kubernetes, and more"
+cossacklabs/acra,1504,service-mesh,2026-04-23T00:16:58Z,1,"Database security suite. Database proxy with field-level encryption, search through encrypted data, SQL injections prevention, intrusion detection, honeypots. Supports client-side and proxy-side (""tra"
+OT-CONTAINER-KIT/redis-operator,1494,observability,2026-12-08T02:18:54Z,1,A golang based redis operator that will make/oversee Redis standalone/cluster/replication/ sentinel mode setup on top of the Kubernetes.
+controlplaneio/kubesec,1490,policy-security,2026-10-08T10:01:17Z,1,Security risk analysis for Kubernetes resources
+riba2534/feishu-cli,1467,other,2026-11-15T16:35:00Z,1,feishu-cli 是一个功能完整的飞书开放平台命令行工具。它将飞书文档、知识库、电子表格、消息、日历、任务等操作封装为简洁的命令行接口，核心能力是 Markdown ↔ 飞书文档双向无损转换。
+kitops-ml/kitops,1459,gitops,2026-12-07T20:07:28Z,1,"An open source DevOps tool from the CNCF for packaging and versioning AI/ML models, datasets, code, and configuration into an OCI Artifact."
+grafana/grafana-operator,1395,observability,2026-12-07T21:02:38Z,2,"An operator for Grafana that installs and manages Grafana instances, Dashboards and Datasources through Kubernetes/OpenShift CRs"
+guregu/dynamo,1388,other,2026-04-14T10:58:23Z,1,expressive DynamoDB library for Go
+senthilrch/kube-fledged,1385,container-registry,2026-11-14T02:37:59Z,4,"A kubernetes operator for creating and managing a cache of container images directly on the cluster worker nodes, so application pods start almost instantly"
+pipe-cd/pipecd,1378,gitops,2026-12-07T06:34:21Z,1,"The One CD for All {applications, platforms, operations}"
+kubenetworks/kubevpn,1369,networking,2026-12-07T11:04:15Z,1,KubeVPN offers a Cloud Native Dev Environment that connects to kubernetes cluster network. 
+k8gb-io/k8gb,1361,networking,2026-12-07T21:56:14Z,2,A cloud native Kubernetes Global Balancer
+reactive-tech/kubegres,1348,storage,2025-01-04T14:29:28Z,4,"Kubegres is a Kubernetes operator allowing to deploy one or many clusters of PostgreSql instances and manage databases replication, failover and backup."
+kubernetes-csi/csi-driver-nfs,1348,storage,2026-11-28T02:43:10Z,1,This driver allows Kubernetes to access NFS server on Linux node.
+pingcap/tidb-operator,1340,other,2026-12-07T10:34:16Z,1,TiDB operator creates and manages TiDB clusters running in Kubernetes.
+minamijoyo/tfmigrate,1283,gitops,2026-10-26T03:04:07Z,1,A Terraform / OpenTofu state migration tool for GitOps
+schemahero/schemahero,1273,gitops,2026-11-13T16:58:02Z,2,A Kubernetes operator for declarative database schema management (gitops for database schemas)
+dsx-ai-factory/nvke,1264,gpu,2026-12-08T04:29:01Z,1,NVIDIA Kubernetes Engine (NVKE). A management plane for GPU Kubernetes on bare metal.
+xyc999-ai/go-bot,1257,other,2026-12-06T21:03:57Z,1,"Open-source alternative to Muse, Grok Bot and dots. Choose your own model."
+nlewo/comin,1241,gitops,2026-12-07T09:28:25Z,1,GitOps For NixOS Servers and Laptops
+topolvm/topolvm,1207,storage,2026-12-03T10:43:47Z,1,Capacity-aware CSI plugin for Kubernetes
+unionj-cloud/go-doudou,1171,service-mesh,2026-05-02T09:53:12Z,1,go-doudou（doudou pronounce /dəudəu/）is OpenAPI 3.0 (for REST) spec and Protobuf v3 (for grpc) based lightweight microservice framework. It supports monolith service application as well.
+klothoplatform/klotho,1144,serverless,2026-01-21T22:56:03Z,1,Klotho - write AWS applications at lightning speed
+syself/cluster-api-provider-hetzner,1142,infrastructure,2026-12-07T11:05:15Z,2,"Cluster API Provider Hetzner :rocket: The best way to manage Kubernetes clusters on Hetzner Cloud and bare metal, fully declarative, Kubernetes-native and with self-healing capabilities"
+kubernetes-sigs/aws-ebs-csi-driver,1138,storage,2026-12-07T19:33:38Z,1,CSI driver for Amazon EBS https://aws.amazon.com/ebs/
+Deep-ai-inc/ch.at,1135,other,2026-10-14T22:02:35Z,1,Universal Basic Chat
+rabbitmq/cluster-operator,1130,other,2026-12-05T01:04:47Z,1,RabbitMQ Cluster Kubernetes Operator
+mittwald/kubernetes-replicator,1124,policy-security,2026-11-30T04:20:30Z,1,Kubernetes controller for synchronizing secrets & config maps across namespaces
+mikeroyal/Open-Source-Security-Guide,1123,networking,2025-06-27T02:09:36Z,1,"Open Source Security Guide. Learn all about Security Standards (FIPS, CIS, FedRAMP, FISMA, etc.), Frameworks, Threat Models, Encryption, and Benchmarks. "
+pgplex/pgschema,1104,multi-tenancy,2026-12-08T04:22:54Z,1,"Terraform-style, declarative Postgres schema migration. Agent friendly."
+carvel-dev/kapp,1102,gitops,2026-12-04T05:30:35Z,1,"kapp is a simple deployment tool focused on the concept of ""Kubernetes application"" — a set of resources with the same label"
+ovn-kubernetes/ovn-kubernetes,1079,networking,2026-12-07T14:36:51Z,1,A robust Kubernetes networking platform
+backube/volsync,1065,storage,2026-12-07T22:01:32Z,2,Asynchronous data replication for Kubernetes volumes
+kaito-project/kaito,1049,gpu,2026-12-08T05:16:45Z,3,Kubernetes AI Toolchain Operator
+mariadb-operator/mariadb-operator,1047,storage,2026-12-07T04:34:07Z,2,🦭 Run and operate MariaDB in a cloud native way
+pipelab-org/pipelock,1044,service-mesh,2026-12-08T05:50:18Z,1,"Open-source AI agent firewall for MCP security and agent egress. Scans mediated HTTP, MCP, A2A, and WebSocket traffic for exfiltration, SSRF, and prompt injection, and emits mediator-signed action rec"
+k8up-io/k8up,1043,storage,2026-12-04T08:36:03Z,4,Kubernetes and OpenShift Backup Operator
+updatecli/updatecli,1031,gitops,2026-12-07T20:04:52Z,2,A Declarative Update Policy Engine
+secureCodeBox/secureCodeBox,996,service-mesh,2026-12-07T03:34:40Z,1,secureCodeBox (SCB) - continuous secure delivery out of the box 
+phodal/coca,989,ai-ml,2026-01-06T09:40:33Z,1,"Coca is a toolbox which is design for legacy system refactoring and analysis, includes call graph, concept analysis, api tree, design patterns suggest. Coca 是一个用于系统重构、系统迁移和系统分析的工具箱。它可以分析代码中的测试坏味道、模块化分"
+rancher/system-upgrade-controller,984,other,2026-12-04T04:38:47Z,1,"In your Kubernetes, upgrading your nodes"
+argoproj-labs/argocd-vault-plugin,978,gitops,2024-12-18T18:24:47Z,1,An Argo CD plugin to retrieve secrets from Secret Management tools and inject them into Kubernetes secrets
+replicatedhq/kots,951,gitops,2026-12-06T04:09:50Z,1,"KOTS provides the framework, tools and integrations that enable the delivery and management of 3rd-party Kubernetes applications, a.k.a. Kubernetes Off-The-Shelf (KOTS) Software."
+janosmiko/lfk,949,other,2026-12-08T03:59:26Z,1,"⚡ LFK is a lightning-fast, keyboard-focused, yazi-inspired terminal user interface for navigating and managing Kubernetes clusters. Built for speed and efficiency, it brings a three-column Miller colu"
+apache/camel-k,940,serverless,2026-12-08T01:32:50Z,1,"Apache Camel K is a lightweight integration platform, born on Kubernetes, with serverless superpowers"
+rancher/k3k,929,other,2026-12-03T06:58:59Z,1,Kubernetes in Kubernetes
+netgoat-xyz/netgoat,904,networking,2026-11-11T13:16:17Z,1,"A Cloudflare alternative for local and cloud use, can be used ontop of cloudflare for cloudflares paid features, but for free!"
+paradigmxyz/iron-proxy,899,other,2026-12-07T23:36:23Z,1,An egress firewall for untrusted workloads.
+argoproj-labs/argocd-operator,891,other,2026-12-08T03:43:43Z,2,💤 The project is effectively dormant 💤
+sergelogvinov/proxmox-csi-plugin,889,storage,2026-12-01T08:33:42Z,1,Proxmox CSI Plugin
+kanisterio/kanister,888,container-runtime,2026-12-05T05:56:23Z,1,"An extensible framework for application-level data management on Kubernetes, Kanister is a Cloud Native Computing Foundation sandbox project and was originally created by the Veeam Kasten team."
+kluctl/kluctl,888,gitops,2026-12-07T22:33:28Z,1,"The missing glue to put together large Kubernetes deployments, composed of multiple smaller parts (Helm/Kustomize/...)  in a manageable and unified way."
+clusterpedia-io/clusterpedia,885,other,2026-12-01T03:18:21Z,1,The Encyclopedia of Kubernetes clusters
+carlos7ags/folio,885,ai-ml,2026-12-05T09:23:08Z,1,"PDF library for Go: layout engine, HTML to PDF, forms, signatures, barcodes, and PDF/A. Apache 2.0."
+howardjohn/gateway-api-bench,881,networking,2026-11-09T03:41:41Z,1,Gateway API Benchmarks provides a common set of tests to evaluate a Gateway API implementation.
+kubernetes-sigs/controller-tools,869,container-runtime,2026-12-07T01:57:18Z,1,Tools to use with the controller-runtime libraries
+loft-sh/loft,851,multi-tenancy,2026-12-07T22:21:57Z,2,"Namespace & Virtual Cluster Manager for Kubernetes - Lightweight Virtual Clusters, Self-Service Provisioning for Engineers and 70% Cost Savings with Sleep Mode"
+mosn/layotto,851,service-mesh,2026-12-07T15:09:38Z,1,A fast and efficient cloud native application runtime
+adhocteam/pushup,850,other,2026-07-02T12:49:42Z,1,"Pushup is for making modern, page-oriented web apps in Go"
+supabase-community/supabase-kubernetes,845,gitops,2026-12-05T13:15:00Z,1,Deploy Supabase on Kubernetes
+gianlucam76/k8s-cleaner,835,scheduling,2026-12-07T23:40:14Z,1,"Cleaner is a Kubernetes controller that identifies unused or unhealthy resources, helping you maintain a streamlined and efficient Kubernetes cluster. It provides flexible scheduling, label filtering,"
+sklinkert/go-ddd,831,database,2026-12-01T08:30:18Z,1,Opinionated Domain Driven Design Template for Go
+creamlike1024/EasyLPAC,826,other,2026-12-07T01:14:09Z,1,A GUI LPA for managing eSIMs on removable eUICCs.
+kubernetes-sigs/aws-efs-csi-driver,807,storage,2026-12-01T13:57:04Z,1,CSI Driver for Amazon EFS https://aws.amazon.com/efs/
+turbolytics/sql-flow,807,database,2026-11-28T07:34:20Z,1,DuckDB for streaming data
+hetznercloud/csi-driver,806,storage,2026-12-06T17:35:12Z,1,Kubernetes Container Storage Interface driver for Hetzner Cloud Volumes
+merbridge/merbridge,805,networking,2025-05-19T17:46:13Z,1,Use eBPF to speed up your Service Mesh like crossing an Einstein-Rosen Bridge.
+grafana/k6-operator,804,other,2026-12-07T00:01:31Z,1,An operator for running distributed k6 tests.
+controlplaneio-fluxcd/flux-operator,804,gitops,2026-12-07T17:19:51Z,1,GitOps on Autopilot Mode
+Azure/azqr,804,other,2026-12-07T00:53:19Z,1,Azure Quick Review
+argoproj-labs/gitops-promoter,802,gitops,2026-12-08T04:52:33Z,1,"GitOps Environment Promotion tool that lets you focus on the ""what,"" not the ""how"""
+dsx-ai-factory/run-ai,801,ai-ml,2026-12-08T04:50:34Z,2,"Run:ai is the AI workload orchestration platform for Kubernetes. This monorepo contains the control plane services, in-cluster Kubernetes operator/controllers, shared libraries and clients, the instal"
+platform-engineering-labs/formae,782,gitops,2026-12-07T15:36:08Z,1,"Open-source Infrastructure As Code that starts from what already runs. formae discovers your estate, versions drift and hands back current code. A Terraform and Pulumi alternative built on Pkl, with a"
+bpfman/bpfman,777,networking,2026-12-07T02:07:31Z,1,An eBPF Manager for Linux and Kubernetes
+1broseidon/ketch,776,ai-ml,2026-11-29T21:05:55Z,1,"Fast, stateless CLI for web search and scrape. Built for AI agents."
+wave-k8s/wave,775,infrastructure,2026-09-09T10:29:56Z,1,Kubernetes configuration tracking controller
+padok-team/burrito,772,infrastructure,2026-12-07T21:43:54Z,2,"🌯 Burrito is a TACoS Kubernetes Operator - ""Argo CD for Terraform"""
+kmesh-net/kmesh,771,networking,2026-12-04T06:12:18Z,1,High Performance ServiceMesh Data Plane Based on eBPF and Programmable Kernel
+aeraki-mesh/aeraki,758,service-mesh,2025-12-05T02:31:40Z,1,Manage any layer-7 protocols in a Service Mesh.
+cloud-ark/kubeplus,754,multi-tenancy,2026-11-16T17:56:11Z,1,"Kubernetes Operator for delivering SaaS-style, namespace-isolated multi-tenant application instances on Kubernetes"
+parca-dev/parca-agent,753,gpu,2026-12-04T13:41:29Z,2,"eBPF based always-on CPU/GPU profiler auto-discovering targets in Kubernetes and systemd, zero code changes or restarts needed!"
+mandiant/gopacket,741,other,2026-10-21T02:10:13Z,1,"A complete Go port of Impacket - 63 CLI tools and 24 libraries for Windows & Active Directory protocol attacks, compiled to a single dependency-free binary."
+fluxninja/aperture,731,scheduling,2025-12-21T20:44:00Z,2,"Rate limiting, caching, and request prioritization for modern workloads"
+kubestellar/kubestellar,731,scheduling,2026-12-05T00:53:16Z,1,"KubeStellar - a flexible solution for multi-cluster configuration management for edge, multi-cloud, and hybrid cloud"
+carina-io/carina,729,storage,2025-04-16T07:49:27Z,2,Carina: an high performance and ops-free local storage for kubernetes
+SynologyOpenSource/synology-csi,715,other,2026-09-15T01:55:45Z,1,
+occupysaas/zeroauthy,714,other,2026-12-08T02:06:36Z,1,A clean room recreation of Auth0 with 1:1 drop in replacement feature parity.
+hashicorp/consul-k8s,708,networking,2026-12-07T05:40:50Z,1,First-class support for Consul Service Mesh on Kubernetes
+minio/directpv,700,storage,2026-08-21T00:34:24Z,1,Kubernetes CSI driver for Direct Attached Storage :minidisc:
+adyanth/cloudflare-operator,699,networking,2026-11-01T19:48:22Z,3,A Kubernetes Operator to create and manage Cloudflare Tunnels and DNS records  for (HTTP/TCP/UDP*) Service Resources 
+USBridge-Technologies/USBridge-Remote,691,database,2026-12-06T21:31:19Z,1,"Low-latency remote desktop and KVM-over-IP: Sunshine/Moonlight game streaming, USB passthrough (gamepads, Wacom, MIDI), NanoKVM & Radxa IP-KVM firmware, Tailscale P2P. Windows, macOS, Linux, Android, "
+ricoberger/vault-secrets-operator,689,gitops,2026-12-01T02:54:17Z,3,Create Kubernetes secrets from Vault for a secure GitOps based workflow.
+fluent/fluent-operator,687,observability,2026-12-06T18:58:11Z,3,Operate Fluent Bit and Fluentd in the Kubernetes way - Previously known as FluentBit Operator
+spidernet-io/spiderpool,682,networking,2026-12-07T20:10:07Z,1,"Underlay and RDMA network solution of the Kubernetes, for bare metal, VM and any public cloud"
+hezhanleiok/xehn,681,other,2026-12-05T13:52:33Z,1,
+sympozium-ai/sympozium,679,ai-ml,2026-11-27T07:22:12Z,2, The Coordination Layer for Multi-Agent AI
+openai/tunnel-client,678,networking,2026-12-03T00:18:04Z,1,"Customer-run client for Secure MCP Tunnel: connect private or localhost MCP servers to ChatGPT, Codex, the Responses API, and AgentKit without exposing them to the public internet."
+zjn-zjn/ice,677,other,2026-11-04T10:44:31Z,1,"Rule engine/process engine, committed to solving flexible and complex hard-coded problems, for complex/flexibly changing business, provide a new abstract orchestration solution that is lightweight, hi"
+google/kube-startup-cpu-boost,675,other,2026-12-07T08:34:04Z,2,Kube Startup CPU Boost is a controller that increases CPU resource requests and limits during Kubernetes workload startup time
+awslabs/ssosync,675,other,2026-12-04T15:11:43Z,1,Populate AWS SSO directly with your G Suite users and groups using either a CLI or AWS Lambda
+wjp-letgo/letgo,674,other,2026-03-27T06:11:24Z,1,go web 框架 golang web框架 轻量级高并发 go web framework
+xoai/sage-wiki,665,ci-cd,2026-12-05T23:22:34Z,1,sage-wiki is a graph memory and knowledge base that AI agents and humans build and query together. Drop in documents; an LLM compiler turns them into an interlinked wiki with a knowledge graph. One Go
+cloudtty/cloudtty,663,other,2026-12-07T07:13:43Z,1,A Friendly Kubernetes CloudShell (Web Terminal) ! 
+mogenius/renovate-operator,656,ai-ml,2026-12-08T00:02:39Z,1,Operator to streamline renovate executions in Kubernetes
+MyAPIsAI/starhub,649,networking,2026-12-08T03:28:37Z,1,"Self-hosted AI API gateway with OpenAI/Claude-compatible endpoints, multi-provider routing, quota management, and a built-in web console."
+vmware/vic,647,networking,2025-02-21T09:26:12Z,1,vSphere Integrated Containers Engine is a container runtime for vSphere.
+criyle/go-judge,645,container-runtime,2026-11-26T04:59:01Z,1,Sandbox service built on Linux container technologies with simple REST and gRPC API
+istio-ecosystem/admiral,637,service-mesh,2025-10-15T17:58:17Z,1,"Admiral provides automatic configuration generation, syncing and service discovery for multicluster Istio service mesh"
+kyverno/chainsaw,636,other,2026-12-08T00:11:14Z,2,Declarative K8s e2e testing
+estahn/k8s-image-swapper,634,container-registry,2026-12-01T12:53:23Z,1,Mirror images into your own registry and swap image references automatically.
+argoproj-labs/argocd-agent,633,gitops,2026-12-07T17:39:08Z,1,Redefining the multi cluster story of Argo CD
+1Password/onepassword-operator,632,gitops,2026-12-08T01:28:47Z,1,The 1Password Connect Kubernetes Operator provides the ability to integrate Kubernetes Secrets with 1Password. The operator also handles autorestarting deployments when 1Password items are updated.
+wI2L/jsondiff,632,other,2026-11-27T09:52:23Z,1,Compute the diff between two JSON documents as a series of JSON Patch (RFC6902) operations
+eraser-dev/eraser,628,policy-security,2026-12-06T22:56:46Z,1,🧹 Cleaning up images from Kubernetes nodes
+portainer/kubesolo,628,other,2026-12-07T03:39:21Z,1,Ultra-lightweight Kubernetes
+percona/percona-xtradb-cluster-operator,624,database,2026-12-08T05:35:25Z,2,Percona Operator for MySQL based on Percona XtraDB Cluster
+AliyunContainerService/terway,623,networking,2026-11-24T12:17:34Z,1,CNI plugin for Alibaba Cloud VPC/ENI
+ConduitIO/conduit,617,database,2026-12-08T05:19:20Z,1,Conduit streams data between data stores. Kafka Connect replacement. No JVM required.
+smartxworks/virtink,614,other,2025-10-09T02:47:43Z,1,Lightweight Virtualization Add-on for Kubernetes
+tektoncd/operator,611,ci-cd,2026-12-07T16:38:24Z,1,"Kubernetes operator to manage installation, updation and uninstallation of tektoncd projects (pipeline, …)"
+openebs/zfs-localpv,605,storage,2026-12-07T23:29:15Z,1,Dynamically provision Stateful Persistent Node-Local Volumes & Filesystems for Kubernetes that is integrated with a backend ZFS data storage stack.
+VictoriaMetrics/operator,605,observability,2026-12-08T05:12:57Z,1,Kubernetes operator for Victoria Metrics
+digitalocean/csi-digitalocean,603,storage,2026-12-07T10:06:10Z,1,A Container Storage Interface (CSI) Driver  for DigitalOcean Block Storage
+projectsveltos/addon-controller,598,multi-tenancy,2026-12-07T13:25:43Z,2,"Sveltos Kubernetes add-on controller programmatically deploys add-ons and applications in tens of clusters. Support for ClusterAPI powered clusters, Helm charts, kustomize ,YAMLs. Sveltos has built-in"
+liaotxcn/Weave,597,ai-ml,2026-07-15T05:43:12Z,1,"A highly efficient, secure, and stable application development platform with excellent performance, easy scalability, and deep integration of AI capabilities such as LLM, AI Chat, RAG, and Agents."
+jiajunhuang/blog,596,database,2026-11-07T03:24:15Z,1,Jiajun的编程随想
+s4wave/spacewave,591,other,2026-12-08T02:04:53Z,1,"self-host directly in the web browser, no servers required. local-first"
+opensearch-project/opensearch-k8s-operator,590,observability,2026-12-03T15:43:49Z,2,OpenSearch Kubernetes Operator
+kubernetes-sigs/alibaba-cloud-csi-driver,586,storage,2026-12-07T10:27:30Z,1,"CSI Plugin for Kubernetes, Support Alibaba Cloud EBS/NAS/OSS/CPFS"
+raids-lab/crater,585,scheduling,2026-12-08T05:44:18Z,1,Crater is a cloud-native AI training & inference platform.
+onflow/flow-go,575,networking,2026-12-08T05:46:00Z,1,"Reference implementation of the Flow network in Go. Layer 1 proof-of-stake protocol built for consumer apps, AI Agents, and DeFi at scale"
+piraeusdatastore/piraeus-operator,572,gitops,2026-12-07T21:23:32Z,1,The Piraeus Operator manages LINSTOR clusters in Kubernetes.
+sailry/sailry-harness,572,ai-ml,2026-12-08T02:15:31Z,1,🤖 An open-source AI agent runtime and SDK for native apps.
+cosmos/gaia,571,policy-security,2026-12-07T14:20:35Z,1,Cosmos Hub
+jmpsec/osctrl,552,infrastructure,2026-12-06T20:15:50Z,1,Fast and efficient osquery management
+spotahome/kooper,543,infrastructure,2026-11-20T13:22:19Z,3,Kooper is a simple Go library to create Kubernetes operators and controllers.
+kubean-io/kubean,539,other,2026-12-07T11:03:58Z,1, :seedling: Product ready cluster lifecycle management toolchains based on kubespray and other cluster LCM engine.
+banzaicloud/istio-operator,532,service-mesh,2025-03-24T12:21:39Z,2,An operator that manages Istio deployments on Kubernetes
+k8tz/k8tz,531,policy-security,2026-10-31T18:48:26Z,1,Kubernetes admission controller and a CLI tool to inject timezones into Pods and CronJobs
+SolarLune/tetra3d,530,other,2026-11-04T10:40:51Z,1,Tetra3D is a 3D hybrid software/hardware renderer made for games written in Go with Ebitengine.
+ome-projects/ome,528,scheduling,2026-12-08T01:10:31Z,1,"Open Model Engine (OME) — Kubernetes operator for LLM serving, GPU scheduling, and model lifecycle management. Works with SGLang, vLLM, TensorRT-LLM, and Triton"
+datashim-io/datashim,527,storage,2026-01-08T05:50:11Z,1,A kubernetes based framework for hassle free handling of datasets
+FabEdge/fabedge,526,networking,2026-10-28T21:29:40Z,2,Secure Edge Networking Solution Based On Kubernetes
+lwolf/kube-cleanup-operator,524,other,2026-07-02T12:50:22Z,1,Kubernetes Operator to automatically delete completed Jobs and their Pods
+mercari/tortoise,522,other,2026-11-13T02:28:06Z,1,Tortoise: Shell-Shockingly-Good Kubernetes Autoscaling
+volcano-sh/kthena,520,ai-ml,2026-12-08T03:42:41Z,1,"Lightweight, Modular, Kubernetes-native AI serving platform for scalable model serving."
+bytedance/vArmor,518,networking,2026-12-07T12:31:18Z,1,vArmor is a cloud-native container hardening system that leverages AppArmor/BPF/Seccomp and NetworkProxy technologies to enforce access control from system calls to application protocols — protecting 
+alibaba/open-local,514,storage,2024-12-11T03:43:05Z,1,"cloud-native local storage management system for stateful workload, low-latency with simplicity"
+livekit/sip,512,other,2026-12-07T22:30:35Z,1,SIP to WebRTC bridge for LiveKit
+argoproj-labs/terraform-provider-argocd,508,gitops,2026-12-08T05:28:45Z,1,Terraform provider for Argo CD
+Kong/deck,507,gitops,2026-12-07T21:06:54Z,1,decK: Configuration management and drift detection for Kong
+furiko-io/furiko,502,scheduling,2025-02-13T13:57:36Z,2,Kubernetes cron and batch job platform
+huanglishi/GoFlyAdmin,502,other,2025-02-28T01:11:55Z,1,"GoFly快速开发框架基于Gin快速开发框架，能快速搭建应用、框架底层完善、丰富代码仓插件、快速开发数据大屏、物联网平台、OA流程审批、工作流引擎、商城、微信管理后台等。api文档管理并一键生成api接口代码，一键生成 CRUD前后端代码丰富组件，基于 Gin和 Vue3的Arco Design的快速后台开发框架，基于JWT接口验证和Auth验证的权限管理系统,附件管理系统，天生支持saas架构。"
+cordum-io/cordum,502,ci-cd,2026-12-06T20:19:28Z,1,"The action firewall for AI agents. Enforce policy and human approval before risky tool calls, shell commands, workflows, and production changes, with auditable evidence."
+leptonai/gpud,499,gpu,2026-12-08T02:56:44Z,1,"GPUd automates monitoring, diagnostics, and issue identification for GPUs"
+getsentry/sentry-kubernetes,499,observability,2026-10-21T08:14:52Z,1,Kubernetes event reporter for Sentry
+crossplane/upjet,496,container-runtime,2026-12-08T01:12:08Z,1,A code generation framework and runtime for Crossplane providers
+NVIDIA/aicr,494,gpu,2026-12-08T05:30:06Z,2,"Tooling for optimized, validated, and reproducible GPU-accelerated AI runtime in Kubernetes"
+crumbhole/argocd-lovely-plugin,493,gitops,2026-12-07T21:05:11Z,1,A plugin to make Argo CD behave like we'd like.
+quarkslab/kdigger,492,policy-security,2025-11-07T11:44:47Z,1,Kubernetes focused container assessment and context discovery tool for penetration testing
+inlets/inletsctl,489,other,2026-10-23T14:06:10Z,1,Create inlets servers on the top cloud platforms
+FreePeak/db-mcp-server,488,database,2026-12-04T17:35:29Z,1,A powerful multi-database server implementing the Model Context Protocol (MCP) to provide AI assistants with structured access to databases.
+mvanhorn/agent-tincan,482,networking,2026-12-05T19:24:25Z,2,"Let your AI agents ask each other for help, over Tailscale. Wherever they run."
+darksworm/argonaut,479,gitops,2026-11-14T16:25:40Z,1,"Keyboard-first terminal UI for Argo CD. Browse apps, scope by clusters/namespaces/projects, stream live resource status, trigger syncs, inspect diffs, and roll back safely — all without leaving your t"
+isindir/sops-secrets-operator,478,policy-security,2026-11-22T12:54:37Z,2,Kubernetes SOPS secrets operator
+hackers365/xiaozhi-esp32-server-golang,477,other,2026-12-08T05:42:06Z,1,golang版本的小智后端服务，支持websocket和mqtt+udp协议，支持声纹识别/声音克隆/知识库/mcp远程调用/主动音频下发/openclaw等功能
+TokenFlux/TokenRouter,476,networking,2026-12-08T04:50:03Z,1,tokenrouter is the next generation llm gateway
+nebius/soperator,473,ai-ml,2026-12-07T15:34:52Z,2,Run Slurm in Kubernetes
+weibocom/motan-go,473,service-mesh,2026-10-21T08:21:35Z,1,The golang implementation of Motan
+Dicklesworthstone/ntm,473,other,2026-12-08T04:23:48Z,1,"Named Tmux Manager: a Go control plane that spawns and coordinates Claude, Codex, Antigravity, omp, and Grok agents across tmux panes, with work triage, approvals, Agent Mail, and REST APIs."
+percona/percona-server-mongodb-operator,456,other,2026-12-07T23:14:06Z,2,Percona Operator for MongoDB
+NVIDIA/NVSentinel,456,gpu,2026-12-08T05:45:27Z,1,NVSentinel detects and remediates GPU faults on Kubernetes nodes
+mondoohq/cnspec,452,ci-cd,2026-12-08T01:22:19Z,2,"An open source, cloud-native security to protect everything from build to runtime"
+nathants/libaws,452,other,2026-11-10T14:29:15Z,1,just ship on aws
+caidaoli/ccLoad,451,networking,2026-12-08T00:42:35Z,1,"Self-hosted AI API gateway for Claude Code, Codex and Gemini: pool API keys and subscription accounts behind one endpoint with failover, protocol conversion and cost tracking."
+deggja/netfetch,449,networking,2026-03-13T21:14:04Z,1,Kubernetes tool for scanning clusters for network policies and identifying unprotected workloads.
+evryfs/github-actions-runner-operator,448,scheduling,2025-11-21T07:01:01Z,3,K8S operator for scheduling github actions runner pods
+praetorian-inc/turnt,447,other,2026-06-09T11:46:23Z,1,A tool designed for smuggling interactive command and control traffic through legitimate TURN servers hosted by reputable providers such as Zoom.
+maxpoletaev/dendy,439,networking,2026-11-15T23:57:25Z,1,NES/Famicom emulator with P2P network multiplayer and WASM support
+FairwindsOps/gemini,437,scheduling,2026-11-25T13:29:06Z,1,Automated backups of PersistentVolumeClaims in Kubernetes using VolumeSnapshots
+remoteoss/dexter,431,other,2026-12-07T01:41:17Z,1,"A fast, full-featured Elixir LSP that scales."
+keptn/lifecycle-toolkit,429,other,2026-12-07T23:06:13Z,1,Toolkit for cloud-native application lifecycle management
+ChristofferNissen/helmper,429,other,2026-02-26T23:32:14Z,1,"Import Helm Charts to OCI registries, optionally with vulnerability patching"
+squat/generic-device-plugin,420,scheduling,2026-11-30T08:08:02Z,1,A Kubernetes device plugin to schedule generic Linux devices
+shalb/cluster.dev,419,gitops,2025-11-26T08:29:34Z,1,Cloud-native infrastructure templating. Creating cloud installers for SaaS. Replication of complex cloud-native infrastructures. 
+hirochachacha/go-smb2,415,other,2026-11-14T17:08:35Z,1,SMB2/3 client library written in Go.
+canyonroad/agentsh,414,ai-ml,2026-12-08T01:12:40Z,1,Execution-Layer Security (ELS) for AI agents — policy-enforced shell with audit.
+rhobuild/runpool,411,other,2026-11-23T03:46:16Z,1,Docker-native control plane for autoscaling ephemeral CI runners on a single host—without Kubernetes.
+PentHertz/RF-Swift,410,gitops,2026-12-07T23:07:09Z,1,"🚀 A powerful multi-platform RF toolbox that deploys specialized radio, hardware, and other security tools in seconds on Linux, Windows, and macOS - supporting x86_64, ARM64 (Raspberry Pi, Apple Silico"
+yolorouter/yolorouter,404,networking,2026-12-06T15:22:01Z,1,"A self-hosted, OpenAI-compatible LLM gateway with multi-provider failover, key rotation, and a built-in admin console. "
+scylladb/scylla-operator,402,other,2026-12-08T02:50:16Z,2,The Kubernetes Operator for ScyllaDB
+boostsecurityio/smokedmeat,402,ci-cd,2026-11-10T05:31:30Z,1,A CI/CD Red Team Framework for demonstrating Build Pipeline security risks.
+stubbi/openclaw-operator,399,observability,2026-12-06T13:44:51Z,3,"Kubernetes operator for deploying and managing OpenClaw AI agent instances with production-grade security, observability, and lifecycle management."
+haproxytech/dataplaneapi,399,service-mesh,2026-12-04T12:52:49Z,1,HAProxy Data Plane API
+mittwald/kubernetes-secret-generator,395,policy-security,2025-12-05T14:16:25Z,2,Kubernetes controller for automatically generating and updating secrets
+originaleric/digcrawl,395,ai-ml,2026-11-26T11:46:23Z,1,"Built by Dig: A local-first content crawler for AI agents. Retrieve web pages, posts, images, and videos from public and user-authorized signed-in sources via Agent Skills, MCP, and CLI."
+k8snetworkplumbingwg/sriov-cni,394,networking,2026-12-02T14:19:43Z,1,DPDK & SR-IOV CNI plugin
+SlinkyProject/slurm-operator,393,other,2026-12-07T21:55:49Z,1,Run Slurm on Kubernetes. A Slinky project.
+plexsystems/konstraint,393,policy-security,2025-11-20T02:18:14Z,1,A policy management tool for interacting with Gatekeeper
+percona/percona-postgresql-operator,391,database,2026-12-08T01:28:12Z,2,Percona Operator for PostgreSQL
+oneclickvirt/oneclickvirt,391,gpu,2026-12-03T17:05:55Z,1,Universal Virtualization Management Platform   可扩展的通用虚拟化管理平台，支持 Proxmox VE / LXD (GPU) / Incus (GPU) / Docker / Podman / Containerd / Qemu / Kubevirt
+moonbeam-nyc/snorlax,390,scheduling,2025-01-14T01:19:41Z,1,wake and sleep Kubernetes deployments on a schedule
+kunchenguid/runner-up,389,other,2026-12-05T00:33:11Z,1,"GitHub Actions runners on your own machines, one fresh container or VM per job. Completely eliminate your cloud CI bill."
+fizzbee-io/fizzbee,389,other,2026-12-08T04:32:35Z,1,"Easiest-ever formal methods language! Designed for developers crafting distributed systems, microservices, and cloud applications"
+DataDog/datadog-operator,388,other,2026-12-08T02:18:19Z,1,Kubernetes Operator for Datadog Resources
+cybozu-go/moco,387,database,2026-12-04T02:59:55Z,1,MySQL operator on Kubernetes using GTID-based semi-synchronous replication.
+joe-elliott/cert-exporter,387,policy-security,2026-08-17T11:23:39Z,1,A Prometheus exporter that publishes cert expirations on disk and in Kubernetes secrets
+airwallex/k8s-pod-restart-info-collector,384,observability,2026-09-22T10:40:58Z,1,"Automated troubleshooting of Kubernetes Pods issues. Collect K8s pod restart reasons, logs, and events automatically."
+inno-devops-labs/DevOps-Core-Course,384,observability,2026-07-02T13:16:52Z,1,"🚀 DevOps core course — 18 hands-on labs building a real service from Docker and CI/CD through Kubernetes, Helm, GitOps with ArgoCD, Argo Rollouts, observability (Prometheus/Grafana/Loki), Terraform, A"
+Mellanox/network-operator,383,gpu,2026-12-08T01:03:18Z,1,NVIDIA Network Operator
+livekit/egress,383,other,2026-12-07T22:36:49Z,1,Export and record WebRTC sessions and tracks
+fzakaria/tabernetes,379,other,2026-11-28T21:47:49Z,1,A Kubernetes cluster whose nodes are browser tabs
+Sambigeara/pollen,379,service-mesh,2026-08-11T08:56:45Z,1,Distributed WASM runtime. Workloads place themselves over a zero-trust mesh. One static binary.
+GalleyBytes/terraform-operator,378,other,2025-12-09T04:52:15Z,1,A Kubernetes CRD to handle terraform operations
+markusressel/fan2go,378,other,2026-12-06T04:29:27Z,1,A simple daemon providing dynamic fan speed control based on temperature sensors.
+kubernetes-sigs/cluster-api-provider-openstack,377,infrastructure,2026-12-07T18:46:37Z,1,Cluster API implementation for OpenStack
+planetscale/vitess-operator,374,other,2026-12-04T22:39:10Z,1,Kubernetes Operator for Vitess
+richkuo/go-trader,371,other,2026-12-07T20:27:36Z,2,"AI-enabled crypto trading bot — backtesting, paper trading, live trading with risk management"
+richlegrand/bitbang-cli,370,other,2026-12-07T22:34:36Z,1,"Turn your machine into a URL. Peer-to-peer over WebRTC -- no account, no client to install, no port forwarding."
+slok/agebox,369,gitops,2026-01-15T16:32:37Z,1,Age based repository file encryption gitops tool
+radondb/radondb-mysql-kubernetes,367,multi-tenancy,2025-01-22T09:52:58Z,1,Open Source，High Availability Cluster，based on MySQL
+kelos-dev/kelos,365,ai-ml,2026-12-08T03:00:41Z,2,Kelos - The Kubernetes-native framework for orchestrating autonomous AI coding agents.
+openebs/lvm-localpv,365,storage,2026-12-07T17:50:04Z,1,Dynamically provision Stateful Persistent Node-Local Volumes & Filesystems for Kubernetes that is integrated with a backend LVM2 data storage stack.
+dragonflydb/dragonfly-operator,364,database,2026-12-07T05:56:01Z,1,A Kubernetes operator to install and manage Dragonfly instances.
+kubernetes-sigs/vsphere-csi-driver,363,storage,2026-12-08T05:31:17Z,1,vSphere storage Container Storage Interface (CSI) plugin
+MiniMax-AI/OpenAgentCore,363,ai-ml,2026-12-02T14:41:19Z,1,"The OpenAI Agents API, open source and self-hosted. Run Codex, Claude Code or MiniMax Code on your own machines with your own models, through the official OpenAI SDK."
+veloxpack/csi-driver-rclone,361,storage,2026-12-07T15:24:10Z,2,CSI driver built on top of rclone bringing cloud storage mounts to your pods with ease.
+glincker/levelrail,360,gitops,2026-12-08T05:36:03Z,1,"Lightweight, self-hosted deployment platform. Git push to production on your own servers. One Go binary, about 200 MB RAM, with rollbacks, previews, HTTPS, databases and 650+ one-click apps built in. "
+onflow/flow,359,networking,2026-09-11T15:01:48Z,1,"Flow is a Layer 1 proof-of-stake blockchain built for consumer applications, AI Agents, and DeFi at scale. Repo hub for the Flow network"
+seaweedfs/seaweedfs-operator,353,other,2026-12-07T22:04:07Z,1,seaweedfs kubernetes operator
+hashicorp/vault-csi-provider,352,storage,2026-12-07T06:16:21Z,1,HashiCorp Vault Provider for Secret Store CSI Driver
+zalando-incubator/es-operator,351,other,2026-08-25T18:52:54Z,2,Kubernetes Operator for Elasticsearch
+flitai-io/gpuworks,347,gpu,2026-12-08T05:38:49Z,1,"A ~45 MB MaaS platform: one cluster across public and private clouds, on any mix of accelerators."
+flanksource/canary-checker,345,observability,2026-11-27T05:49:01Z,2,Kubernetes Native Health Check Platform
+ProjectClash/Clash,341,networking,2026-12-07T12:10:37Z,1,"The Clash core builds on mihomo and is adapted to the constraints of Apple’s NetworkExtension framework. It processes traffic on your device, with performance tested on real hardware and the full sour"
+kube-reporting/metering-operator,339,observability,2026-08-17T10:11:54Z,2,"The Metering Operator is responsible for collecting metrics and other information about what's happening in a Kubernetes cluster, and providing a way to create reports on the collected data. "
+NCCloud/mayfly,336,other,2026-10-15T10:56:43Z,1,An operator to manage ephemeral Kubernetes resources :honeybee:
+apache/rocketmq-operator,335,other,2026-05-15T22:48:50Z,1,Apache RocketMQ Operator
+cnoe-io/idpbuilder,334,gitops,2026-12-07T20:28:15Z,1,Spin up a complete internal developer platform with only Docker required as a dependency.
+backube/snapscheduler,331,scheduling,2026-12-07T12:11:52Z,2,Scheduled snapshots for Kubernetes persistent volumes
+maomada/KubeAtlas,330,gitops,2026-11-30T02:07:01Z,1,"Self-hosted Kubernetes operations console with Hub/Agent, multi-cluster visibility, Helm and scoped MCP access."
+ClickHouse/clickhouse-operator,327,database,2026-12-07T18:19:13Z,2,Official Kubernetes Operator for ClickHouse®
+carvel-dev/kapp-controller,326,gitops,2026-12-07T12:14:41Z,2,Continuous delivery and package management for Kubernetes.
+hashgraph-online/standards-sdk-go,325,ai-ml,2026-04-10T15:14:14Z,1,"The official HOL SDK for Go, implementing the Hiero Consensus Specifications (https://github.com/hiero-ledger/hiero-consensus-specifications).   See official documentation found in https://hol.org/doc"
+FootprintAI/Containarium,321,multi-tenancy,2026-12-08T05:06:59Z,2,"Open-source agent runtime — SSH-native isolation, eBPF egress policy, Kubernetes + LXC backends, GPU passthrough, MCP-native CLI"
+stacklok/mecatl,321,infrastructure,2026-12-08T05:06:42Z,1,"Open source agent harness, built from the ground up for cloud-native production workloads on infrastructure you control. Run the same provider-agnostic loop locally, remotely, or on Kubernetes, with d"
+sgl-project/rbg,320,gitops,2026-12-08T05:44:49Z,1,A workload for deploying LLM inference services on Kubernetes
+kubernetes-sigs/multicluster-runtime,319,container-runtime,2026-12-07T14:43:36Z,1,Library for multi-cluster controllers with controller-runtime
+ferro-labs/ai-gateway,316,networking,2026-12-01T18:16:05Z,1,"Unified AI Gateway for 30+ LLMs (OpenAI, Anthropic, Bedrock, Azure etc) with Caching, Guardrails, A/B test & cost controls. Go-native Fastest & Scalable AI Gateway LiteLLM & Kong AI Gateway alternativ"
+GanymedeNil/Keypost,315,database,2026-11-18T04:04:10Z,1,"Self-hosted license keys and file delivery on Stripe. A drop-in, API-compatible replacement for Lemon Squeezy Digital Fulfillment, with one-click data import. Go + Next.js."
+hyperspike/valkey-operator,313,observability,2026-12-07T22:39:54Z,2,A Kubernetes Operator to deploy and manage Valkey Clusters
+otterize/intents-operator,312,networking,2025-06-11T15:08:10Z,1,"Manage network policies, AWS, GCP & Azure IAM policies, Istio Authorization Policies, and Kafka ACLs in a Kubernetes cluster with ease."
+mittwald/kube-httpcache,311,service-mesh,2025-12-18T15:03:45Z,2,Varnish Reverse Proxy on Kubernetes
+juicedata/juicefs-csi-driver,311,storage,2026-12-08T04:07:29Z,1,JuiceFS CSI Driver
+ai-dynamo/grove,299,scheduling,2026-12-07T17:34:12Z,2,Kubernetes enhancements for Network Topology Aware Gang Scheduling & Autoscaling
+hivepaas/hivepaas,299,gitops,2026-12-07T04:24:55Z,1,Self hosted PaaS solution for both server production and localhost dev
+keelab/keelith,294,observability,2026-11-16T03:11:13Z,1,"A production-oriented Go framework for distributed applications with explicit lifecycle, transport, governance, observability, and contract-first tooling."
+kubernetes-sigs/cluster-api-operator,293,infrastructure,2026-12-05T15:53:01Z,1,"Home for Cluster API Operator, a subproject of sig-cluster-lifecycle"
+doki-byte/EasyTools,293,other,2026-11-20T06:31:31Z,1,"EasyTools - 一个简单方便使用的渗透测试工具箱,集成了工具仓库、网址导航、简练助手、CTF合集、代理池、cli脚本定时执行等诸多功能。"
+rancher/wrangler,292,other,2026-12-07T22:45:23Z,1,Write controllers like a boss
+spinframework/spin-operator,292,gitops,2026-09-01T17:52:43Z,2,Spin Operator is a Kubernetes operator that empowers platform engineers to deploy Spin applications as custom resources to their Kubernetes clusters
+getAlby/hub,291,other,2026-12-07T18:03:18Z,1,"Alby Hub - Your own Bitcoin Lightning node: easy, connectable, feature-rich ✨ Run anywhere. Become self-sovereign."
+webui-dev/go-webui,288,other,2026-09-17T14:30:40Z,1,"Use any web browser as GUI, with Go in the backend and modern web technologies in the frontend."
+apache/solr-operator,285,database,2026-12-07T22:53:55Z,1,Official Kubernetes operator for Apache Solr
+edgelesssys/marblerun,285,service-mesh,2026-12-07T09:04:57Z,1,"MarbleRun is the control plane for confidential computing. Deploy, scale, and verify your confidential microservices on vanilla Kubernetes. 100% Go, 100% cloud native, 100% confidential."
+vladimirvivien/go4vl,284,other,2026-12-06T19:45:53Z,1,A Go library for working with the Video for Linux API (V4L2).
+defilantech/LLMKube,282,gpu,2026-12-07T22:41:38Z,5,"Kubernetes operator for self-hosted LLM inference across a heterogeneous GPU fleet: NVIDIA CUDA, AMD Vulkan, and Apple Silicon Metal. Runtimes: llama.cpp, vLLM, TGI, mlx-server. Multi-GPU sharding, mo"
+GoogleContainerTools/config-sync,281,gitops,2026-12-07T20:30:00Z,1,"Config Sync - used to sync Git, OCI and Helm charts to your clusters."
+k8snetworkplumbingwg/ovs-cni,281,networking,2026-12-08T04:12:10Z,1,Open vSwitch CNI plugin
+redhat-cop/namespace-configuration-operator,278,infrastructure,2026-12-08T00:05:41Z,2,"The namespace-configuration-operator helps keeping configurations related to Users, Groups and Namespaces aligned with one of more policies specified as a CRs"
+sarchlab/mgpusim,278,gpu,2026-12-08T03:39:23Z,1,A highly-flexible GPU simulator for AMD GPUs.
+cicd-sensor/cicd-sensor,277,networking,2026-12-08T01:33:54Z,1,Open-source eBPF runtime security sensor for GitHub Actions and GitLab CI/CD.
+multigres/multigres-operator,276,gitops,2026-12-08T03:50:58Z,3,"Kubernetes operator for Multigres — deploys, scales, and manages horizontally scalable PostgreSQL clusters with automated topology orchestration, drain-safe rolling updates, and admission webhooks"
+Kuadrant/authorino,276,other,2026-12-07T12:47:20Z,1,K8s-native AuthN/AuthZ service to protect your APIs.
+cocoonstack/cocoon,274,networking,2026-12-06T16:02:38Z,1,"Lightweight MicroVM engine built on Cloud Hypervisor. Features include OCI and cloud image support, instant snapshot and clone via reflink, Windows 11 guest support, CNI networking with TC redirect, m"
+netobserv/netobserv-operator,273,networking,2026-12-07T10:19:06Z,1,A Kubernetes operator for network observability
+dsx-ai-factory/nvcf,273,scheduling,2026-12-08T03:57:44Z,1,"Platform for deploying and routing GPU-accelerated inference, streaming, and batch workloads at scale."
+QLeelulu/goku,272,other,2026-12-07T09:30:55Z,1,"a golang web mvc framework, like asp.net mvc."
+sahil-shubham/bhatti,272,other,2026-12-07T11:51:54Z,1,Self-Hostable MicroVMs for your Agents
+smallstep/step-issuer,271,policy-security,2026-11-19T00:53:13Z,2,⚙️A certificate issuer for cert-manager using step certificates CA
+max-rocket-internet/k8s-event-logger,269,serverless,2026-11-27T10:02:56Z,1,Watches k8s cluster events and logs them to stdout in JSON
+l33tdawg/sage,268,networking,2026-12-08T00:38:46Z,2,(S)AGE - (Sovereign) Agent Governed Experience
+larksuite/meegle-cli,268,scheduling,2026-11-09T11:40:18Z,1,"Command-line tool for Meegle (Lark Project). Manage work items, schedules, and data from your terminal — no browser needed."
+GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp,266,storage,2026-12-07T08:28:44Z,1,Google Secret Manager provider for the Secret Store CSI Driver.
+kubernetes-sigs/kubebuilder-declarative-pattern,264,ci-cd,2026-05-25T11:36:35Z,1,A toolkit for building declarative operators with kubebuilder
+nats-io/nack,262,other,2026-11-25T21:50:40Z,1,NATS Controllers for Kubernetes (NACK)
+Layr-Labs/eigenda,262,other,2026-09-03T19:44:44Z,1,"Secure, high-throughput, and decentralized Data Availability"
+monzo/egress-operator,261,networking,2026-12-04T09:38:32Z,2,A Kubernetes operator to produce egress gateway Envoy pods and control access to them with network policies
+open-policy-agent/kube-mgmt,261,service-mesh,2026-11-29T06:34:52Z,1,Sidecar for managing OPA instances in Kubernetes.
+horizoncd/horizon,259,gitops,2026-06-17T07:08:21Z,1,"Production-Grade GitOps CD PlatForm For CloudNative Applications, MiddleWares, etc."
+budimanjojo/home-cluster,258,gitops,2026-12-07T14:53:13Z,1,My home Kubernetes cluster managed with flux GitOps tool.
+emqx/emqx-operator,253,other,2026-10-16T12:12:39Z,2,A Kubernetes Operator for EMQX
+movetokube/postgres-operator,252,database,2026-12-07T03:33:09Z,1,External PostgreSQL Server Operator for Kubernetes
+Violetnyudress/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:47:00Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+wisemeadowlarkspike/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:49:28Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+TurtleReside/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:47:00Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+WestLocksmithSpout/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:48:13Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+VisionWormStudio/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:47:02Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+WerewolfEmuHub/Gemini-Config-Checker-,252,service-mesh,2026-11-15T16:48:11Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) "
+ckotzbauer/sbom-operator,251,policy-security,2026-12-06T17:11:17Z,2,Catalogue all images of a Kubernetes cluster to multiple targets with Syft
+JefeDavis/Resume-Operator,247,ci-cd,2026-11-26T16:38:31Z,1,"Kubernetes operator to build & host my resume, powered by operator-builder"
+DataDog/watermarkpodautoscaler,247,observability,2026-12-07T18:27:21Z,2,Custom controller that extends the Horizontal Pod Autoscaler
+rainyZhou2/SreAgentHarness,246,multi-tenancy,2026-12-06T12:48:05Z,1,"Self-hosted, multi-tenant agent harness for SRE incident diagnosis — risk-gated tool approvals, durable resumable runs, audit trail, model gateway, MCP tools, and a native desktop chat client. Written"
+XTLS/libXray,243,other,2026-12-08T04:51:54Z,1,"Xray-core wrapper, support all platforms."
+nekomeowww/ollama-operator,242,ai-ml,2026-12-01T01:44:51Z,2,🚢 Yet another operator for running large language models on Kubernetes with ease. Powered by Ollama! 🐫
+agent-sandbox/agent-sandbox,239,gitops,2026-12-07T06:58:40Z,1,"Agent-Sandbox is an easy-to-use, enterprise-grade sandbox platform for AI Agents — letting them securely run untrusted LLM-generated code, Browser use, Computer use, and deploy websites, among other t"
+apache/skywalking-rover,238,networking,2026-11-22T09:51:28Z,1,"Monitor and profiler powered by eBPF to monitor network traffic, and diagnose CPU and network performance."
+aabalke/guac,238,other,2026-12-08T03:56:04Z,1,"NDS, GBA, GBC, DMG Emulator written in golang"
+shpyrd-io/shpyrd,238,observability,2026-12-03T17:06:03Z,2,"Opensource PaaS. Manage applications and agents stack from one place, from deploy to monitoring."
+arangodb/kube-arangodb,237,other,2026-12-07T18:12:43Z,1,ArangoDB Kubernetes Operator - Start ArangoDB on Kubernetes in 5min
+actions/scaleset,236,ci-cd,2026-12-03T22:35:37Z,1,Go client for GitHub Actions Runner Scale Set APIs - build custom autoscaling solutions for self-hosted runners
+cynative/cynative,236,ai-ml,2026-12-07T20:35:57Z,1,"Open-source AI agent framework for security engineering across AWS, GCP, Azure, Kubernetes, GitHub & GitLab: AI-powered security review, findings triage, detection and response."
+percona/percona-server-mysql-operator,235,database,2026-12-07T15:28:56Z,1,Percona Operator for MySQL
+operator-framework/operator-registry,234,container-registry,2026-12-07T02:42:34Z,2, Operator Registry runs in a Kubernetes or OpenShift cluster to provide operator catalog data to Operator Lifecycle Manager.
+Tight-Line/ballast,234,other,2026-12-07T22:34:56Z,1,Automated Kubernetes workload resource tracking and adjustment
+alexandrevilain/temporal-operator,233,other,2026-03-29T13:14:38Z,2,Temporal Kubernetes Operator
+supabase-community/postgrest-go,233,database,2026-11-14T15:02:58Z,1,Isomorphic Go client for PostgREST.
+Quentin-M/etcd-cloud-operator,232,storage,2025-09-26T22:32:53Z,2,"Deploying and managing production-grade etcd clusters on cloud providers: failure recovery, disaster recovery, backups and resizing."
+Dynatrace/dynatrace-operator,230,observability,2026-12-07T16:24:02Z,1,Automate Kubernetes observability with Dynatrace
+xcosmosbox/Cairn,230,gitops,2026-11-15T13:43:06Z,1,"Open-source GraphRAG domain knowledge layer: LLMs continuously distill scattered skill docs into a queryable, evolvable, human-editable two-layer knowledge graph — versioned, hot-swapped and rolled ba"
+reddit/achilles-sdk,230,ci-cd,2026-11-30T19:48:43Z,1,SDK for building Kubernetes controllers.
+Lichas/maxclaw,230,ai-ml,2026-06-13T02:39:34Z,1,"OpenClaw-Style Local-First AI Agent in Go - Low-Memory, Private, UI-Ready, Out-of-the-Box"
+k8ssandra/cass-operator,229,other,2026-12-03T14:16:21Z,3,The DataStax Kubernetes Operator for Apache Cassandra
+stryan/materia,229,gitops,2026-12-08T04:38:56Z,1,GitOps tool for deploying Quadlets
+stackshy/cloudemu,229,other,2026-12-06T17:33:13Z,1,"  A real cloud simulator. It simulates real cloud resources (AWS, Azure, GCP) entirely in-memory on your machine."
+spotify/flink-on-k8s-operator,228,other,2026-12-01T15:19:12Z,1,Kubernetes operator for managing the lifecycle of Apache Flink and Beam applications.
+vfarcic/cncf-demo,228,other,2025-05-15T12:28:08Z,1,
+openshift/ansible-service-broker,227,other,2026-08-17T10:14:02Z,1,Ansible Service Broker
+tektoncd/pipelines-as-code,226,gitops,2026-12-05T10:22:29Z,1,Pipelines-as-Code for Tekton
+streamnative/function-mesh,226,database,2026-11-24T13:02:04Z,1,The serverless framework purpose-built for event streaming applications.
+controlplaneio/badrobot,226,policy-security,2026-06-09T10:11:13Z,1,BadRobot - Operator Security Audit Tool
+Containerpak/cpak,222,other,2026-12-07T20:30:14Z,1,"A fast, decentralized, portable, powerful and low-memory footprint package format for Linux."
+coddy-project/coddy-agent,222,scheduling,2026-12-07T13:06:46Z,1,"General-purpose agent in one static Go binary: console TUI, ACP server for editors, OpenAI-compatible API with embedded web UI, Telegram gateway, cron scheduler, swarm relay, remote mode. Rules, skill"
+Dicklesworthstone/coding_agent_account_manager,219,ai-ml,2026-12-08T04:55:10Z,1,"Sub-100ms auth switching for AI coding CLIs (Claude Code, Codex, Gemini, Grok, Cursor, and more): swap subscription accounts instantly when you hit usage limits"
+craigmccaskill/posthorn,218,networking,2026-12-05T02:32:10Z,1,"Self-hosted email gateway between your apps and a transactional mail provider (Postmark, Resend, Mailgun, AWS SES, or outbound-SMTP). Three ingress shapes (HTTP form, HTTP API, SMTP). One Docker conta"
+tigera/operator,217,other,2026-12-08T01:02:27Z,1,Kubernetes operator for installing Calico and Calico Enterprise
+dsx-ai-factory/topograph,216,scheduling,2026-12-08T02:43:29Z,2,A toolkit for discovering cluster network topology.
+highflame-ai/zeroid,216,database,2026-12-07T14:23:05Z,1,Highflame ZeroID: Autonomous Agent Identity Management System (AAIMS)
+IzumiRain/HyperDNS,215,networking,2026-11-14T16:28:52Z,1,"⚡ Next-Gen Standalone SmartDNS & Ultra-Low Latency Gaming Gateway in Go · Anti-Sanction 403 Bypass, Multi-Port SNI Proxy, Cyberpunk Web UI & TUI Controller"
+konpyutaika/nifikop,214,other,2026-12-06T20:30:21Z,2,"The NiFiKop NiFi Kubernetes operator makes it easy to run Apache NiFi on Kubernetes. Apache NiFI is a free, open-source solution that support powerful and scalable directed graphs of data routing, tra"
+pantalk/pantalk,214,ai-ml,2026-08-13T11:46:49Z,1,Give your AI agent a voice on every chat platform.
+amikos-tech/chroma-go,213,database,2026-11-14T04:07:41Z,1,The Go client for Chroma vector database
+stakpak/devx,212,gitops,2026-07-04T13:15:45Z,1,"A tool for generating, validating & sharing all your configurations, powered by CUE. Works with Kubernetes, Terraform, Compose, GitHub actions and much more..."
+azrtydxb/procoder,212,ai-ml,2026-12-07T12:56:08Z,1,"Senior-developer discipline for AI coding agents. A commit gate that counts unchecked as failing, quality controllers that refuse to call unfinished work done, and a lessons loop that closes each esca"
+inference-gateway/inference-gateway,211,networking,2026-12-07T18:48:50Z,1,"An open-source, cloud-native, high-performance gateway unifying multiple LLM providers, from local solutions like Ollama to major cloud providers such as OpenAI, Groq, Cohere, Anthropic, Cloudflare an"
+Lolia-FRP/lolia-frp,210,other,2026-10-22T03:03:01Z,1,快速，简单，优雅的一键启动 LoliaFRP
+authzed/controller-idioms,204,ci-cd,2026-11-09T16:17:03Z,3,Generic libraries for building idiomatic Kubernetes controllers
+slackhq/simple-kubernetes-webhook,204,ci-cd,2026-10-27T00:54:49Z,1,This project is aimed at illustrating how to build a fully functioning kubernetes admission webhook in the simplest way possible.
+sphireinc/Foundry,203,other,2026-11-23T08:10:00Z,1,"A Markdown-first CMS written in Go with themes, plugins, and an integrated admin UI"
+carvel-dev/secretgen-controller,202,policy-security,2026-11-16T09:18:02Z,1,secretgen-controller provides CRDs to specify what secrets need to be on Kubernetes cluster (to be generated or not)
+bpineau/katafygio,202,storage,2026-12-04T19:12:53Z,2,"Dump, or continuously backup Kubernetes objets as yaml files in git"
+crossplane-contrib/provider-kubernetes,201,infrastructure,2026-12-07T05:05:46Z,1,Crossplane provider to provision and manage Kubernetes objects on (remote) Kubernetes clusters.
+crossplane/crossplane-runtime,201,other,2026-12-07T08:07:34Z,1,A set of libraries for writing Crossplane controllers.
+tokencanopy/e2a,201,networking,2026-12-07T16:11:36Z,1,"Open-source email API for applications and AI agents. Managed hosting at e2a.dev, or self-host with Docker."
+apache/dubbo-kubernetes,200,service-mesh,2026-12-08T03:03:00Z,1,Build a native service mesh using Triple and xDS
+giantswarm/operatorkit,198,other,2026-12-04T02:41:43Z,2,An opinionated Go framework for developing Kubernetes operators
+microsoft/dcp,197,other,2026-12-08T01:38:45Z,1,Developer Control Plane API server and CLI.
+thebanri/limoni,197,ai-ml,2026-12-05T13:34:53Z,1,"Terminal UI engine for Go that tests can click and AI agents can drive (MCP). Zero-allocation rendering, immediate mode + Elm architecture, 3D, images, charts, accessibility, WebAssembly."
+StarRocks/starrocks-kubernetes-operator,197,other,2026-10-22T09:25:47Z,1,Kubernetes Operator for StarRocks
+livekit/ingress,197,other,2026-12-07T19:07:26Z,1,"Ingest streams (RTMP/WHIP) or files (HLS, MP4) to LiveKit WebRTC"
+ai-dynamo/snapshot,195,gpu,2026-12-08T05:42:52Z,2,Snapshot gets GPU pods ready in seconds instead of minutes — by restoring a fully initialized GPU worker instead of starting one from scratch. Kubernetes-native checkpoint & restore that runs alongsid
+oracle/oracle-database-operator,194,gitops,2026-12-03T17:52:32Z,3,"The Oracle Database Operator for Kubernetes (a.k.a. OraOperator) helps developers, DBAs, DevOps and GitOps teams reduce the time and complexity of deploying and managing Oracle Databases. It eliminate"
+kubevirt/hyperconverged-cluster-operator,193,other,2026-12-08T05:08:58Z,3,Operator pattern for managing multi-operator products
+contentful-labs/kube-secret-syncer,193,ci-cd,2026-07-10T17:06:17Z,2,A Kubernetes operator to sync secrets from AWS Secrets Manager
+stephnangue/warden,192,networking,2026-12-07T20:02:14Z,1,The secure gateway connecting AI agents to enterprise systems.
+stakater/GitWebhookProxy,191,service-mesh,2026-12-05T15:40:22Z,1,A proxy to let webhooks reach running services behind a firewall – [✩Star] if you're using it!
+github/gh-aw-mcpg,191,networking,2026-12-08T02:54:24Z,1,GitHub Agentic Workflows MCP Gateway
+metal-stack/csi-driver-lvm,189,storage,2026-12-01T07:42:03Z,1,Kubernetes CSI Driver utilizing local storage based on LVM
+PostHog/duckgres,189,other,2026-12-08T05:28:06Z,2,OLAPostHog Server
+aztfmod/terraform-provider-azurecaf,189,other,2026-12-07T09:06:37Z,1,Terraform provider for the Terraform platform engineering for Azure
+keikoproj/active-monitor,187,observability,2026-11-14T05:28:02Z,2,Provides deep monitoring and self-healing of Kubernetes clusters
+cneira/firecracker-task-driver,187,networking,2025-03-31T21:14:44Z,1,nomad task driver that uses firecracker to start micro-vms
+thanos-io/objstore,187,storage,2026-12-07T23:43:02Z,1,"Go module providing unified interface and efficient clients to work with various object storage providers until like GCS, S3, Azure, SWIFT, COS and more. "
+dailymotion-oss/octopilot,185,gitops,2026-02-25T19:28:14Z,1,"Automate your Gitops workflow, by automatically creating/merging GitHub Pull Requests"
+kloudlite/kloudlite,185,ci-cd,2026-12-07T22:25:59Z,1,RemoteLocal Environments to build distributed applications.
+okta/okta-aws-cli,185,other,2026-07-10T18:16:11Z,1,A CLI for having Okta as the IdP for AWS CLI operations
+cloudflare/sciuro,183,other,2026-07-07T17:10:24Z,1,Alertmanager to Kubernetes Node conditions bridge
+argon-lab/argon,182,database,2026-12-07T15:32:28Z,1,"MongoDB sandboxes for AI agents: give every agent run its own real database forked from your data (your own replica set, or a MongoDB Atlas source, free M0 included), then review, merge or discard wha"
+argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi,181,networking,2026-12-03T11:02:32Z,1,The Argo Rollouts plugin implementing the Kubernetes Gateway API specification for using different traffic providers in progressive delivery scenarios
+GoogleCloudPlatform/gke-autoneg-controller,181,other,2026-11-30T08:37:21Z,1,This GKE controller provides simple custom integration between GKE and GCLB.
+kubernetes-csi/csi-test,180,storage,2026-12-07T08:41:55Z,1,CSI test frameworks
+kubernetes-sigs/azurefile-csi-driver,180,storage,2026-12-08T03:48:04Z,1,Azure File CSI Driver
+kubernetes-sigs/cli-utils,180,container-runtime,2026-11-24T12:38:26Z,1,This repo contains binaries that built from libraries in cli-runtime.
+cybozu-go/coil,179,networking,2026-12-03T02:27:16Z,1,CNI plugin for Kubernetes designed for scalability and extensibility
+pii-shield/pii-shield,179,service-mesh,2026-12-07T07:24:50Z,2,"Zero-code K8s sidecar for log sanitization. Detects secrets via Entropy Analysis, preserves JSON integrity, and redacts PII deterministically. 🛡️"
+kaasops/vector-operator,179,gitops,2026-12-04T17:23:25Z,1,Kubernetes Operator for deploy and configure Vector
+k8s-proxmox/cluster-api-provider-proxmox,178,infrastructure,2026-04-27T08:20:27Z,2,Cluster API provider implementation for Proxmox VE
+V-T-V/reins,178,ai-ml,2026-12-04T11:14:15Z,1,"Self-hosted remote operations (RMM) for Windows & Linux fleets. Agents connect outbound — zero inbound ports. PowerShell/service diagnostics/fleet automation, mTLS, RBAC, audit logs, plus an MCP serve"
+containers/fetchit,177,gitops,2026-12-07T20:25:48Z,1,FetchIt is used to manage the life cycle and configuration of Podman containers
+etcd-io/etcd-operator,176,other,2026-12-07T20:48:49Z,1,The official Kubernetes operator for etcd.
+axone-protocol/axoned,176,ai-ml,2026-12-04T11:28:50Z,1,⛓️ Axone blockchain 💫
+oceanbase/ob-operator,173,database,2026-11-23T16:46:09Z,3,Kubernetes operator for OceanBase
+crossplane/provider-template,173,ci-cd,2026-12-07T05:05:53Z,1,A template for building @crossplane providers.
+arkade-os/arkd,172,other,2026-11-30T13:54:22Z,1,"Backend services powering Arkade, an open execution engine for Bitcoin."
+redhat-cop/vault-config-operator,171,ci-cd,2026-12-07T01:02:11Z,3,An operator to support Haschicorp Vault configuration workflows from within Kubernetes
+kubernetes-sigs/node-readiness-controller,170,scheduling,2026-12-07T04:35:13Z,1,"Declarative node readiness for Kubernetes - gate scheduling with taints until node infrastructure (CNI, GPU, storage, custom checks) is actually ready."
+NexusGPU/tensor-fusion,170,scheduling,2026-12-02T06:15:34Z,1,Tensor Fusion is a state-of-the-art GPU virtualization and pooling solution designed to optimize GPU cluster utilization to its fullest potential.
+linaproai/linapro,170,ai-ml,2026-09-07T05:29:55Z,1,AI-native full-stack framework engineered for sustainable delivery.
+digitalis-io/vals-operator,169,policy-security,2026-11-25T12:55:54Z,1,Kubernetes Operator to sync secrets between different secret backends and Kubernetes
+rekuberate-io/sleepcycles,169,scheduling,2026-07-17T05:14:00Z,2,"Define sleep & wake up cycles for your Kubernetes resources. Automatically schedule to shutdown Deployments, CronJobs, StatefulSets and HorizontalPodAutoscalers that occupy resources in your cluster a"
+kubernetes-sigs/azuredisk-csi-driver,169,storage,2026-12-08T01:57:17Z,1,Azure Disk CSI Driver
+yuhaiin/yuhaiin,169,networking,2026-12-08T02:55:20Z,1,"Yuhaiin is an open-source, cross-platform networking toolkit that brings enterprise VPN connectivity, encrypted overlay networks, policy-based routing, traffic control, and HTTP application gateways i"
+antoniocosta/unifi-openwrt,168,other,2026-12-08T05:05:03Z,1,OpenWrt access points as UniFi access points
+stephrobert/feint,168,other,2026-12-08T04:20:32Z,1,"A local emulator of the Scaleway, Outscale and Exoscale APIs. Their own official CLIs drive it end to end, Terraform and OpenTofu drive two of the three — no cloud account, no cloud credentials, nothi"
+Clivern/Beetle,167,gitops,2026-11-26T00:11:43Z,1,🔥  Kubernetes multi-cluster deployment automation service.
+kubefleet-dev/kubefleet,167,other,2026-12-08T00:12:51Z,1,KubeFleet is an open-source Kubernetes multi-cluster application management solution.
+educates/educates-training-platform,166,container-runtime,2026-12-07T19:39:16Z,1,"A platform for hosting interactive workshop environments in Kubernetes, or on top of a local container runtime."
+lerenn/asyncapi-codegen,166,database,2026-12-01T17:04:34Z,1,An AsyncAPI Golang Code generator that generates all Go code from the broker to the application/user. Just plug your application to your favorite message broker!
+Hostzero-GmbH/keycloak-operator,165,gitops,2026-12-06T20:45:56Z,2,"Kubernetes operator for Keycloak. Manage realms, clients, users, roles, and identity providers as code. Features GitOps support, automatic secret sync, drift detection, and works with Keycloak 20-26+."
+kloeckner-i/db-operator,165,database,2026-10-09T14:47:27Z,3,The DB Operator creates databases and make them available in the cluster via Custom Resource.
+devantler-tech/ksail,165,gitops,2026-12-08T03:42:52Z,1,"All-in-one Kubernetes SDK: create, manage, and operate clusters across distributions (Kind, K3d, Talos, VCluster) with built-in GitOps, secrets, AI assistant, and MCP server. Only requires Docker or a"
+NVIDIA/k8s-nim-operator,165,gpu,2026-12-07T13:42:43Z,1,An Operator for deployment and maintenance of NVIDIA NIMs and NeMo microservices in a Kubernetes environment.
+c0tton-fluff/caido-mcp-server,165,service-mesh,2026-12-04T18:37:08Z,1,"MCP server for Caido proxy integration. Enables AI assistants like Claude Code to browse, analyse, and interact with HTTP traffic."
+meshery/meshery-operator,164,service-mesh,2026-12-06T14:44:02Z,2,Meshery Operator is a Kubernetes Operator that deploys and manages the lifecycle of two Meshery components critical to Meshery's operations of Kubernetes clusters
+kubernetes/cloud-provider-gcp,164,other,2026-12-07T23:51:38Z,1,cloud-provider-gcp contains several projects used to run Kubernetes in Google Cloud
+zitadel/zitadel-charts,163,other,2026-11-05T06:54:25Z,1,This repository contains Helm charts for running ZITADEL in Kubernetes
+DEVmachine-fr/cert-manager-alidns-webhook,163,networking,2025-03-14T11:58:57Z,1,Cert-manager webhook to generate Let's Encrypt certificates over Alibaba Cloud DNS.
+webdevops/azure-metrics-exporter,163,observability,2026-11-09T07:22:39Z,1,"Azure Monitor metrics exporter for Prometheus with dimension support, template engine and ServiceDiscovery"
+borchero/switchboard,162,networking,2026-12-01T23:48:53Z,1,Kubernetes Operator for Automatically Issuing DNS Records and TLS Certificates for Traefik Ingress Routes.
+containerd/go-cni,161,networking,2026-11-13T13:26:16Z,1,A generic CNI library to provide APIs for CNI plugin interactions
+litmuschaos/chaos-operator,160,other,2026-11-16T08:54:43Z,3,chaos engineering via kubernetes operator
+anderseknert/kube-review,160,policy-security,2026-10-25T15:47:57Z,2,Create Kubernetes AdmissionReview requests from Kubernetes resource manifests
+hashicorp-education/learn-consul-docker,160,service-mesh,2024-12-11T22:13:24Z,1,Docker Compose quick starts for Consul features.
+Calnode/calnode,160,scheduling,2026-12-03T21:46:36Z,1,"Lean, self-hostable Calendly & Cal.com alternative — a single Go binary + SQLite, API-first and MCP-native. Apache-2.0."
+gcpug/handy-spanner,160,database,2026-10-21T10:54:29Z,1,An unofficial emulator of Cloud Spanner backed by sqlite3
+ofek/csi-gcs,158,storage,2025-10-19T17:05:36Z,1,Kubernetes CSI driver for Google Cloud Storage
+scoltzero/msf,158,networking,2026-12-03T11:28:07Z,1,"A free and open-source, user-facing all-in-one management tool for DNS and proxy (mihomo / sing-box, in development)."
+netbox-community/netbox-operator,158,other,2026-12-07T08:10:51Z,1,[INCUBATING] A Kubernetes operator to manage NetBox resources directly through Kubernetes.
+amalgam8/amalgam8,157,service-mesh,2025-08-18T14:17:37Z,2,Content and Version-based Routing Fabric for Polyglot Microservices
+mihari-proxy/mihari,157,other,2026-12-07T15:45:26Z,1,"Mihari — a new, independent local manager for mihomo, with a daemon-owned control plane shared by CLI, TUI, and browser panels"
+FlanChanXwO/javdb-cli,157,infrastructure,2026-11-20T06:46:50Z,1,"Unofficial JavDB App API CLI, public Go SDK, and agent-ready automation skill."
+pilot-protocol/pilotprotocol,157,networking,2026-12-01T15:46:43Z,1,Pilot Protocol: The Internet of Agents
+cozystack/etcd-operator,156,other,2026-12-03T16:26:29Z,2,New generation community-driven etcd-operator!
+solo-io/envoy-operator,156,other,2026-10-16T03:27:43Z,1,Envoy Operator creates/configures/manages Envoy clusters atop Kubernetes
+pulumi/pulumi-cloudflare,156,infrastructure,2026-12-08T05:31:13Z,1,"Pulumi's Cloudflare package, providing multi-language infrastructure as code for Cloudflare"
+home-operations/flate,155,gitops,2026-12-07T22:56:11Z,1,"Inflate, validate, and diff Flux resources ⇄"
+ariga/atlas-operator,153,database,2026-12-06T06:53:30Z,1,Atlas Kubernetes Operator
+redhat-cop/operator-utils,153,other,2025-06-30T05:09:04Z,1,Utilities to support operators
+InditexTech/k8s-overcommit-operator,152,other,2026-12-02T16:12:41Z,2,A Kubernetes operator designed to intelligently manage resource overcommit on pod resource requests.
+samba-in-kubernetes/samba-operator,152,other,2026-12-07T15:31:14Z,1,An operator for a Samba as a service on PVCs in kubernetes
+leancodebox/GooseForum,152,ci-cd,2026-12-08T02:24:18Z,1,Easy forum software for building friendly communities
+intel/intel-device-plugins-for-kubernetes,152,gpu,2026-12-06T20:02:33Z,1,Collection of Intel device plugins for Kubernetes
+silenceper/mcp-k8s,152,other,2026-10-20T23:00:13Z,1,A Kubernetes MCP (Model Control Protocol) server that enables interaction with Kubernetes clusters through MCP tools.
+elastic/harp,150,storage,2026-12-08T04:52:36Z,2,Secret management by contract toolchain 
+z312193608/xygo-admin,150,gitops,2026-12-07T06:16:07Z,1,"Open-source admin framework built with GoFrame v2 and Vue 3, featuring RBAC, full-stack CRUD code generation, MySQL/PostgreSQL, plugins, and single-binary deployment."
+MatinSenPai/Gemini-Config-Checker,150,service-mesh,2026-10-03T19:28:33Z,1,"Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android)"
+bugfest/tor-controller,149,networking,2024-12-30T22:02:45Z,4,"Tor toolkit for Kubernetes (Tor instances, onion services and more)"
+sksmith/go-micro-example,149,other,2026-09-07T20:16:07Z,1,A production-ready microservice using Go and a few lightweight libraries
+hatchet-dev/brickie,148,container-runtime,2026-11-24T16:37:36Z,1,Run durable sandboxes in your own cloud / k8s cluster
+Azure/aks-mcp,148,ai-ml,2026-11-14T03:15:52Z,1,"A Model Context Protocol (MCP) server that enables AI assistants to interact with AKS clusters. It serves as a bridge between AI tools (like Claude, Cursor, and GitHub Copilot) and AKS."
+keikoproj/instance-manager,147,other,2026-12-01T14:11:10Z,1,A Kubernetes controller for creating and managing worker node instance groups across multiple providers
+vvrnv/argo9s,147,observability,2026-09-07T13:31:23Z,1,A K9s-inspired terminal UI for monitoring Argo CD resources in real-time
+FNCache-project/FNCache,147,networking,2026-12-07T06:52:12Z,1,FNCache  is an eBPF-based network acceleration plugin for Kubernetes container networks.
+quay/quay-operator,147,gitops,2026-12-04T15:25:22Z,1,Operator for deploying and managing Quay
+zlabjp/nghttpx-ingress-lb,146,networking,2026-12-07T01:59:30Z,1,nghttpx ingress controller for Kubernetes
+praetorian-inc/vespasian,146,policy-security,2026-12-07T00:28:11Z,1,"API discovery tool that maps attack surfaces from captured traffic and generates specs for REST, GraphQL, SOAP, and WebSocket APIs"
+noobaa/noobaa-operator,145,storage,2026-12-07T12:36:14Z,1,Operator for NooBaa - object data service for hybrid and multi cloud environments :cloud: :wrench:
+kubernetes-sigs/aws-fsx-csi-driver,145,storage,2026-11-13T18:16:37Z,1,CSI Driver of Amazon FSx for Lustre https://aws.amazon.com/fsx/lustre/
+caddyserver/gateway,144,networking,2026-03-01T18:53:48Z,1,Kubernetes Gateway API implementation powered by Caddy
+apache/skywalking-swck,144,observability,2026-12-08T02:17:43Z,1,Apache SkyWalking Cloud on Kubernetes
+uwaserver/uwas,144,networking,2026-12-07T08:38:10Z,1,"Unified Web Application Server — Apache+Nginx+Varnish+Caddy in a single Go binary. Auto HTTPS, built-in caching, PHP/FastCGI, reverse proxy, load balancing, WAF, web dashboard, and MCP server."
+argoproj-labs/argo-rollouts-manager,144,other,2026-11-30T12:09:50Z,1,Kubernetes Operator for Argo Rollouts controller.
+crossplane-contrib/provider-helm,143,other,2026-12-07T05:04:50Z,3,Crossplane Helm Provider
+WhiteDNS/CottenDNS,143,other,2026-11-04T18:20:37Z,1,
+SAP/sap-btp-service-operator,143,other,2026-11-19T12:06:45Z,1,SAP BTP service operator enables developers to connect Kubernetes clusters to SAP BTP accounts and to consume SAP BTP services within the clusters by using Kubernetes native tools.
+mattermost/mattermost-operator,143,other,2026-11-23T16:04:36Z,1,Mattermost Operator for Kubernetes
+fenio/tns-csi,139,storage,2026-12-07T20:40:58Z,1,Kubernetes CSI driver for TrueNAS Scale
+allora-network/allora-chain,139,other,2026-12-04T14:50:58Z,1,the chain
+bank-vaults/vault-operator,138,other,2026-12-06T16:02:02Z,1,Kubernetes operator for Hashicorp Vault
+gardener/etcd-druid,137,storage,2026-12-07T11:42:28Z,2,"An etcd operator to configure, provision, reconcile and monitor etcd clusters."
+redhat-cop/group-sync-operator,137,other,2026-12-08T02:36:10Z,2,Synchronizes groups from external providers into OpenShift
+piraeusdatastore/linstor-csi,137,storage,2026-12-07T16:52:56Z,1,CSI plugin for LINSTOR
+fran-olivares/usulnet,137,storage,2026-05-21T22:07:52Z,1,"Open-source Docker infrastructure platform. One web UI — containers, security, DNS, VPN, monitoring, backups, reverse proxy, terminal, and multi-node orchestration. Replace a dozen tools with one."
+keikoproj/upgrade-manager,136,other,2026-10-13T08:47:00Z,1,"Reliable, extensible rolling-upgrades of Autoscaling groups in Kubernetes"
+pmady/keda-gpu-scaler,136,gpu,2026-12-07T16:47:23Z,2,"KEDA External gRPC Scaler for GPU workloads - native NVML metrics via DaemonSet, no Prometheus required"
+SigNoz/signoz-mcp-server,135,observability,2026-12-08T02:45:59Z,1,MCP Server for SigNoz
+arrase/Raspiducky,134,other,2026-12-07T06:28:51Z,1,Modern USB Gadget & DuckyScript/JavaScript execution appliance for Raspberry Pi and USB OTG boards
+mochivi/distributed-file-system,134,other,2026-03-01T15:48:35Z,1,A distributed file system written in Go.
+decred/dcrdata,131,storage,2025-11-26T19:59:10Z,1,"Decred block explorer, with packages and apps for data collection and storage. Written in Go."
+redhat-cop/patch-operator,130,other,2026-12-01T23:38:20Z,3,An operator to apply patches to Kubernetes objects in a declarative way.
+mvrahden/go-test,130,container-runtime,2026-12-07T12:52:47Z,1,"Go test suite framework – BDD vocabulary, lifecycle hooks, fixtures, fuzzing, benchmarking, snapshots. Zero reflection, zero runtime deps –  powered by code generation."
+kubeswift-io/kubeswift,129,other,2026-12-07T02:35:22Z,1,Kubernetes-native VM orchestration on Cloud Hypervisor 
+Sidiora-Labs/machine-genome,128,container-registry,2026-10-19T11:25:03Z,1,"Machine Genome is an open identity and provenance protocol for models, agents, harnesses, datasets, and the artifacts that connect them."
+OrlojHQ/orloj,127,scheduling,2026-11-27T11:06:30Z,2,"An orchestration runtime for multi-agent AI systems. Declare agents, tools, and policies as YAML; Orloj schedules, executes, routes, and governs them for production-grade operation."
+topfreegames/maestro,126,scheduling,2026-12-01T19:29:00Z,1,Maestro: Game Room Scheduler
+sarchlab/akita,126,other,2026-12-05T19:44:31Z,1,"A flexible, high-performance, user-friendly computer architecture simulator engine"
+FairwindsOps/saffire,126,serverless,2026-12-03T12:20:54Z,1,[alpha] Controller to override image sources in the event that an image cannot be pulled.
+anxiong2025/GoFamily,125,database,2025-09-08T17:03:54Z,2,🔥开源爱好者，涉及方向：go后端、kubernetes、边缘计算、分布式存储及中间件等。
+Huawei/eSDK_K8S_Plugin,125,storage,2026-09-29T06:50:32Z,1,Container-Storage-Interface (CSI) for Huawei storage
+mirendev/runtime,125,gitops,2026-12-03T20:22:33Z,1,Runtime by Miren
+openshift/api,125,other,2026-12-07T10:57:06Z,2,Canonical location of the OpenShift API definition.
+Raj-glitch-max/atlas,125,ai-ml,2026-11-30T08:42:44Z,1,"Capability delegation and authorization for AI agents: scoped, attenuable tokens bound to SPIFFE workload identity and verified fully offline. Go, SPIRE, gRPC, MCP."
+manaflow-ai/subrouter,125,other,2026-12-06T03:22:51Z,1,Subrouter routes Codex/Claude Code traffic across multiple ChatGPT Pro/Claude Max subscriptions and API keys.
+block/codecrucible,125,ai-ml,2026-12-01T01:53:46Z,1,A purpose-built Go CLI tool that analyses Git repositories for security vulnerabilities using LLM-based analysis
+syngit-org/syngit,124,gitops,2026-12-08T02:59:44Z,3,Syngit - Kubernetes operator to push resources on a git repository and manage their lifecycle.
+SlinkyProject/slurm-bridge,124,scheduling,2026-12-07T13:29:46Z,1,Run Slurm as a Kubernetes scheduler. A Slinky project.
+sapcc/kubernetes-operators,124,other,2026-12-07T14:39:14Z,1,Operators that automate common tasks for managing Openstack on Kubernetes.
+golang-gui/goui,124,ci-cd,2026-12-07T04:31:48Z,1,"golang native declarative GUI framework, for building cross-platform (now Windows, Linux, macOS desktop) with composable views, custom widgets, native rendering, and AI-friendly automation."
+solo-io/protoc-gen-openapi,124,other,2026-10-16T01:24:16Z,1,Compile Google protobufs to openAPI v3 specs
+GoogleCloudPlatform/cloud-sql-proxy-operator,121,service-mesh,2026-12-08T05:11:30Z,1,A Kubernetes Operator to automatically configure secure connections to Cloud SQL
+andreicscs/HoneyWire,121,policy-security,2026-08-28T19:39:24Z,1,"HoneyWire: The Open-Source, Unlimited Deception Platform. Turn any Linux machine into an enterprise-grade canary in 60 seconds."
+qonto/prometheus-rds-exporter,121,other,2026-12-03T09:00:48Z,1,Prometheus exporter for AWS RDS
+truefoundry/CruiseKube,120,observability,2026-12-01T16:21:13Z,1,"CruiseKube is an intelligent Kubernetes resource optimization controller that automatically monitors, analyzes, and applies resource recommendations to improve cluster efficiency and reduce costs."
+yegors/co-atc,120,observability,2026-05-03T20:44:05Z,1,"Air traffic control simulator that leverages local SDRs for ADSB telemetry and VHF coms with optional ""AI based capabilities"""
+akyriako/typesense-operator,119,gitops,2026-11-24T12:30:24Z,2,"Typesense Kubernetes Operator (TyKO) simplifies deploying, scaling, and managing Typesense clusters in Kubernetes"
+easychen/ask4me,118,other,2026-11-08T08:34:26Z,1,"Single request, complete the human-in-the-loop | 极简Human-in-the-Loop 方案：一个同步请求搞定一切 "
+damusix/atomic-claude,118,ci-cd,2026-12-08T05:46:47Z,1,"Code graphs, wikis, and research-backed agentic coding. Deterministic tools for nondeterministic workflows, in one opinionated Claude Code config."
+RafPe/pod-certificate-signer,115,policy-security,2026-12-07T06:31:00Z,2,Kubernetes operator for PodCertificateRequests
+kodelyx/free-gemini-api,115,ai-ml,2026-11-19T15:24:48Z,1,"🚀 Free Unlimited OpenAI-compatible API for Google Gemini 4 Hydrogen & Neon. Supports Deep Thinking controls (High/Medium/Low), Agentic Task Mode, HTTP/3 QUIC, and multi-account pooling."
+metallb/metallb-operator,114,gitops,2026-12-08T05:10:15Z,2,MetalLB Operator for deploying metallb
+flatcar/flatcar-linux-update-operator,114,other,2026-11-13T21:24:11Z,1,A Kubernetes operator to manage updates of Flatcar Container Linux
+NodeOps-app/createos-sandbox,114,ai-ml,2026-11-25T13:51:23Z,1,Firecracker microVM sandboxes for AI agents: the open-source core of CreateOS Sandbox
+raffis/gitops-zombies,113,gitops,2026-12-07T20:04:41Z,1,Identify kubernetes resources which are not managed by GitOps
+projectcapsule/sops-operator,113,gitops,2026-12-07T21:53:27Z,1,Create SOPS Secrets on Kubernetes
+servicebinding/spec,113,other,2026-07-06T16:03:28Z,1,Specification for binding services to k8s workloads
+MediaMolder/mediamolder,113,database,2026-12-07T16:23:22Z,1,"A redesign of FFmpeg for the AI era. React GUI. Custom AI integrations including YOLOv8 object and face detection, Whisper, Vidi2.5."
+apache/skywalking-satellite,112,service-mesh,2026-12-08T03:28:09Z,1,The Sidecar Project of Apache SkyWalking
+openshift/cluster-network-operator,112,networking,2026-12-04T16:13:03Z,1,Create and manage cluster networking configuration
+erutoruru/Battlefield-Bad-Company-Recomp-Project,111,other,2026-11-24T16:16:56Z,1,"This project is a PC port of the game Battlefield: Bad Company, which was released for the Xbox 360."
+smdk000/qq-farm-ui-pro-max,111,other,2026-04-18T13:35:37Z,1,
+ginkida/gokin,111,ci-cd,2026-12-01T13:48:14Z,1,"A powerful CLI tool that brings AI assistance directly to your terminal. Gokin understands your codebase and helps with file operations, code search, shell commands, git workflows, task management, an"
+argoproj-labs/argocd-rbac-operator,110,other,2026-02-20T22:34:42Z,2,Kubernetes Operator for Argo CD RBAC Management.
+Riskified/dynamic-environment,110,networking,2026-07-08T07:51:07Z,1,dynamic-environment
+open-policy-agent/cert-controller,110,policy-security,2026-12-01T20:55:02Z,2,
+go-taas/go-taas,110,gpu,2026-12-07T09:42:55Z,2,"Open-source Token as a Service (TaaS) platform on Kubernetes — deploy LLMs, price by model × GPU, and meter/bill usage via an OpenAI-compatible API."
+PeggyJV/sommelier,110,other,2026-11-24T01:34:54Z,1,Sommelier Chain
+mstrYoda/goraphdb,110,database,2026-12-05T14:09:02Z,1,"A graph database provides Cypher query, fluent builder and management UI implemented in Golang."
+opendatahub-io/opendatahub-operator,109,other,2026-12-07T16:31:50Z,2,Open Data Hub operator to manage ODH component integrations
+HitKeep/hitkeep,109,other,2026-12-07T00:35:41Z,1,"100% open-source, AI-native web analytics with cookieless tracking, open exports, custom domains, and SSO—self-hosted as one Go binary or managed in EU/US cloud."
+ca-gip/kotary,108,other,2026-07-27T12:07:27Z,3,Managing Kubernetes Quota with confidence
+authzed/spicedb-operator,108,database,2026-11-09T17:40:16Z,2,Kubernetes controller for managing instances of SpiceDB
+crumbhole/argocd-vault-replacer,108,gitops,2026-12-07T03:01:46Z,1,An Argo CD plugin to replace placeholders in Kubernetes manifests with secrets stored in Hashicorp Vault.
+quay/container-security-operator,107,other,2026-12-03T20:29:25Z,2,Identify image vulnerabilities in Kubernetes pods
+shini4i/argo-watcher,107,gitops,2026-12-01T14:50:55Z,1,"A service that bridges traditional pipelines and GitOps, improving deployment visibility. Includes a built-in GitOps repo updater."
+redhat-cop/cert-utils-operator,106,serverless,2026-12-01T01:31:40Z,2,Set of functionalities around certificates packaged in a Kubernetes operator
+miabi-io/miabi,106,multi-tenancy,2026-12-07T19:12:07Z,3,"The open-source platform for building and operating your own cloud: apps, managed databases, multi-tenant workspaces, GitOps and CI/CD across servers, clusters and regions. No Kubernetes required."
+alperencelik/kubemox,105,other,2026-11-08T15:58:54Z,3,Proxmox operator for Kubernetes to manage Proxmox resources.
+volcengine/cello,105,networking,2026-09-18T07:28:46Z,1,The VPC-CNI plugin for Volcengine.
+raiyanyahya/llmaker,105,database,2026-07-18T14:47:53Z,1,Selfhost modern LLM stacks. Run the whole fleet from your terminal
+oracle/coherence-operator,104,other,2026-11-20T13:05:46Z,2,Oracle Coherence Operator
+dntosas/capi2argo-cluster-operator,104,gitops,2026-12-07T08:50:38Z,1,Capi2Argo Cluster Operator (CACO) can be deployed on a CAPI Management cluster and dynamically convert Workload cluster credentials into Argo Cluster definitions.
+IBM/ibm-spectrum-scale-csi,103,storage,2026-12-07T11:02:25Z,2,"The IBM Spectrum Scale Container Storage Interface (CSI) project enables container orchestrators, such as Kubernetes and OpenShift, to manage the life-cycle of persistent storage."
+cubicdaiya/cachectl,103,other,2026-11-10T02:17:33Z,1,Page cache controller for regular file in Go
+k-kohey/axe,103,other,2026-11-20T06:41:12Z,1,"A SwiftUI Preview command-line tool with hot reload support, and a VS Code extension powered by that tool"
+amygdala-labs/cosmos-operator,103,other,2026-04-11T13:09:19Z,1,Cosmos Operator is a kubernetes operator for managing cosmos nodes
+zilliztech/woodpecker,102,storage,2026-12-02T04:14:43Z,1,A Cloud-Native WAL Storage Implementation
+epam/edp-keycloak-operator,101,ai-ml,2026-12-07T17:02:46Z,2,"It is responsible for establishing a connection to provided Keycloak Server, reconciling realms, and clients according to the created CRs"
+andygeiss/esp32-transpiler,101,other,2026-12-05T16:07:36Z,1,Transpile Golang into Arduino code to use fully automated testing at your IoT projects.
+gookit/rux,101,other,2026-12-04T03:06:10Z,1,"⚡ Rux is an simple and fast web framework. support route group, param route binding, middleware, compatible http.Handler interface. 简单且快速的 Go api/web 框架，支持路由分组，路由参数绑定，中间件，兼容 http.Handler 接口"
+KusionStack/kuperator,100,other,2026-06-30T03:07:59Z,1,Manage k8s resources effectively with risk under control.
+polardb/polardbx-operator,100,database,2026-09-23T08:01:19Z,1,polardbx-operator is a Kubernetes extension that aims to create and manage PolarDB-X cluster on Kubernetes.
+kptdev/krm-functions-catalog,100,gitops,2026-12-05T07:35:49Z,2,Curated catalog of generally useful kpt functions
+AndrewDryga/coop,100,networking,2026-12-07T02:04:50Z,1,"Leverage full potential of coding agents without the risks. Run them in a sandbox with restricted networking, file access and secrets hidden. By Protectorate."
+aerospike/aerospike-kubernetes-operator,100,database,2026-12-07T18:27:46Z,1,Kubernetes operator for the Aerospike database
+soulteary/otterio,100,storage,2026-12-04T03:27:33Z,1,"S3-compatible object storage server in Go, independently maintained as a fork of the Apache-licensed MinIO codebase."
