@@ -89,20 +89,12 @@ def scan():
         print(f"  {record['status']}: {len(record['candidates'])} candidates", flush=True)
     summary(f'## Shard {shard+1}/{shards}\n\nSuccess: {counts["success"]}; failed: {counts["failed"]}.')
 
-def aggregate():
-    expected = load()
-    actual = {}
-    for p in Path('shards').glob('mtrace-shard-*/*.json'):
-        r = json.loads(p.read_text(encoding='utf-8'))
-        actual[r['id']] = r
-    records = [actual.get(e['id'],dict(e,status='missing',commit='',candidates=[],error='No shard artifact received')) for e in expected]
-    candidates = [c for r in records for c in r['candidates']]
-    counts = Counter(r['status'] for r in records)
-    types = Counter(c.get('m_type','unknown') for c in candidates)
-    out = Path('report'); out.mkdir(exist_ok=True)
-    write_json(out/'repositories.json', records)
+KNOWN_TYPES = ('M1-A', 'M1-B', 'M2')  # explicit forms; everything else (M1-?) goes to the "unresolved" report
+
+def write_report(out, candidates, title, note):
+    """JSON + CSV + HTML for one group of candidates."""
+    out.mkdir(parents=True, exist_ok=True)
     write_json(out/'candidates.json', candidates)
-    write_json(out/'summary.json', {'projects':len(records),'status':dict(counts),'candidates':len(candidates),'m_types':dict(types)})
     fields = ['repository','ref','commit','score','m_type','metadata_type','metadata_key','resource_type','pattern','source_location','sink_location','source_url','sink_url','source_expr','sink_expr']
     def safe(v):
         return "'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v
@@ -112,17 +104,61 @@ def aggregate():
     def esc(v): return html.escape(str(v),quote=True)
     rows=[]
     for c in sorted(candidates,key=lambda c:-c.get('score',0)):
-        cells=[esc(c.get(k,'')) for k in ['repository','ref','score','m_type','metadata_type','pattern']]
+        cells=[esc(c.get(k,'')) for k in ['repository','ref','score','m_type','metadata_type','resource_type','pattern']]
         for k in ('source','sink'):
             cells.append(f'<a href="{esc(c.get(k+"_url",""))}">{esc(c.get(k+"_location",""))}</a>')
         rows.append('<tr>'+''.join('<td>'+v+'</td>' for v in cells)+'</tr>')
-    (out/'report.html').write_text('''<!doctype html><meta charset="utf-8"><title>MTrace report</title><style>body{font:15px system-ui;margin:30px}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}input{padding:10px;width:90%}</style><h1>MTrace candidates</h1><p>Static candidates, not confirmed vulnerabilities.</p><input id="q" placeholder="Filter repository, M type, score or path" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>Repository</th><th>Ref</th><th>Score</th><th>M type</th><th>Metadata</th><th>Pattern</th><th>Source</th><th>Sink</th></tr></thead><tbody>'''+''.join(rows)+'</tbody></table>',encoding='utf-8')
-    lines=['## MTrace batch results','',f'Projects: {len(records)} | Success: {counts["success"]} | Failed: {counts["failed"]} | Missing: {counts["missing"]} | Candidates: {len(candidates)}','','| M type | Count |','|---|---:|']
+    head = ('<!doctype html><meta charset="utf-8"><title>' + esc(title) + '</title>'
+            '<style>body{font:15px system-ui;margin:30px}table{border-collapse:collapse;width:100%}'
+            'td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}input{padding:10px;width:90%}</style>'
+            '<h1>' + esc(title) + '</h1><p>' + esc(note) + f' ({len(candidates)} candidates)</p>'
+            '<input id="q" placeholder="Filter repository, M type, score or path" oninput="for(const r of document.querySelectorAll(\'tbody tr\'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())">'
+            '<table><thead><tr><th>Repository</th><th>Ref</th><th>Score</th><th>M type</th><th>Metadata</th><th>Resource</th><th>Pattern</th><th>Source</th><th>Sink</th></tr></thead><tbody>')
+    (out/'report.html').write_text(head + ''.join(rows) + '</tbody></table>', encoding='utf-8')
+
+def aggregate():
+    expected = load()
+    actual = {}
+    for p in Path('shards').glob('mtrace-shard-*/*.json'):
+        r = json.loads(p.read_text(encoding='utf-8'))
+        actual[r['id']] = r
+    records = [actual.get(e['id'],dict(e,status='missing',commit='',candidates=[],error='No shard artifact received')) for e in expected]
+    candidates = [c for r in records for c in r['candidates']]
+    typed = [c for c in candidates if c.get('m_type') in KNOWN_TYPES]
+    unresolved = [c for c in candidates if c.get('m_type') not in KNOWN_TYPES]
+    n_repos = lambda cs: len({c['repository'] for c in cs})
+    counts = Counter(r['status'] for r in records)
+    types = Counter(c.get('m_type','unknown') for c in candidates)
+    out = Path('report'); out.mkdir(exist_ok=True)
+    write_json(out/'repositories.json', records)
+    write_json(out/'summary.json', {'projects':len(records),'status':dict(counts),'candidates':len(candidates),'m_types':dict(types),
+        'typed':{'candidates':len(typed),'repositories':n_repos(typed)},
+        'unresolved':{'candidates':len(unresolved),'repositories':n_repos(unresolved)},
+        'no_candidates':{'repositories':sum(1 for r in records if not r['candidates'])}})
+    # repositories that produced no candidate at all (status kept, so failed/missing ones are visible too)
+    empty = [r for r in records if not r['candidates']]
+    with (out/'no_candidates.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['repository','ref','commit','status','error','repo_url'])
+        for r in sorted(empty, key=lambda r: (r['status'] != 'success', r['repository'].lower())):
+            w.writerow([r['repository'], r['ref'], r.get('commit',''), r['status'], r.get('error',''),
+                        f"https://github.com/{r['repository']}/tree/{r.get('commit') or r['ref']}"])
+    write_report(out/'typed', typed, 'MTrace candidates: M1-A / M1-B / M2',
+                 'Static candidates with an identified form, not confirmed vulnerabilities.')
+    write_report(out/'unresolved', unresolved, 'MTrace candidates: M1-? (resource kind not resolved)',
+                 'The metadata source could not be tied to a Namespace or workload. Triage separately.')
+    lines=['## MTrace batch results','',f'Projects: {len(records)} | Success: {counts["success"]} | Failed: {counts["failed"]} | Missing: {counts["missing"]} | Candidates: {len(candidates)}','',
+           f'Typed (M1-A/M1-B/M2): {len(typed)} candidates in {n_repos(typed)} repositories (`report/typed/`)  ',
+           f'Unresolved (M1-?): {len(unresolved)} candidates in {n_repos(unresolved)} repositories (`report/unresolved/`)  ',
+           f'No candidates: {sum(1 for r in records if not r["candidates"])} repositories (`report/no_candidates.csv`)','',
+           '| M type | Count |','|---|---:|']
     lines += [f'| {k} | {v} |' for k,v in sorted(types.items())]
-    lines += ['','### Repository status','','| Repository | Ref | Status | Candidates |','|---|---|---|---:|']
-    lines += [f'| {r["repository"]} | {r["ref"]} | {r["status"]} | {len(r["candidates"])} |' for r in records]
-    lines += ['','### Top 100 candidates (all results in artifact)','','| Repository | Score | M type | Source | Sink |','|---|---:|---|---|---|']
-    for c in sorted(candidates,key=lambda c:-c.get('score',0))[:100]:
+    lines += ['','### Repository status','','| Repository | Ref | Status | Typed | M1-? |','|---|---|---|---:|---:|']
+    for r in records:
+        nt = sum(c.get('m_type') in KNOWN_TYPES for c in r['candidates'])
+        lines.append(f'| {r["repository"]} | {r["ref"]} | {r["status"]} | {nt} | {len(r["candidates"])-nt} |')
+    lines += ['','### Top 100 typed candidates (all results in artifact)','','| Repository | Score | M type | Source | Sink |','|---|---:|---|---|---|']
+    for c in sorted(typed,key=lambda c:-c.get('score',0))[:100]:
         def link(k):
             label=str(c.get(k+'_location','')).replace('|','\\|').replace('[','').replace(']','')
             return f'[{label}]({c[k+"_url"]})' if c.get(k+'_url') else label
