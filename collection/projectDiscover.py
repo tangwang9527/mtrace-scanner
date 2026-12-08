@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 discover.py — collect, screen and classify candidate projects for MTrace.
