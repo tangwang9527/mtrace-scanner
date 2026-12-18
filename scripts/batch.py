@@ -37,8 +37,18 @@ def write_json(path, obj):
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding='utf-8')
     tmp.replace(path)
 
+FETCH_TIMEOUT = 300   # large repositories (kubernetes, rancher) need more than 120 s for a shallow fetch
+SCAN_TIMEOUT = 600    # scanner time per repository; a timeout is recorded as status=failed with the reason
+
 def run(args, timeout, cwd=None):
-    return subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace', check=True, timeout=timeout).stdout
+    """Run a command; on failure the error message includes stderr, so failed repositories are diagnosable."""
+    try:
+        return subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                              check=True, timeout=timeout).stdout
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(f'{Path(args[0]).name} exit {e.returncode}: {(e.stderr or "").strip()[-400:]}') from None
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f'{Path(args[0]).name} timed out after {timeout}s') from None
 
 def url(repo, sha, loc):
     path, sep, line = loc.rpartition(':')
@@ -70,10 +80,10 @@ def scan():
             with tempfile.TemporaryDirectory(prefix='mtrace-') as tmp:
                 # Fetch source only; never build or execute target code.
                 run(['git','init','-q',tmp], 30)
-                run(['git','-C',tmp,'fetch','--depth=1','--no-tags',f"https://github.com/{e['repository']}.git",e['ref']], 120)
+                run(['git','-C',tmp,'fetch','--depth=1','--no-tags',f"https://github.com/{e['repository']}.git",e['ref']], FETCH_TIMEOUT)
                 run(['git','-C',tmp,'checkout','--detach','FETCH_HEAD'], 60)
                 record['commit'] = run(['git','-C',tmp,'rev-parse','HEAD'], 30).strip()
-                raw = run([str(ROOT/'mtrace'),tmp], 120)
+                raw = run([str(ROOT/'mtrace'),tmp], SCAN_TIMEOUT)
                 candidates = json.loads(raw) or []
                 if not isinstance(candidates,list):
                     raise ValueError('Scanner output is not an array')
@@ -95,7 +105,7 @@ def write_report(out, candidates, title, note):
     """JSON + CSV + HTML for one group of candidates."""
     out.mkdir(parents=True, exist_ok=True)
     write_json(out/'candidates.json', candidates)
-    fields = ['repository','ref','commit','score','m_type','metadata_type','metadata_key','resource_type','pattern','source_location','sink_location','source_url','sink_url','source_expr','sink_expr']
+    fields = ['repository','ref','commit','score','m_type','carrier_class','carrier_scope','metadata_type','metadata_key','resource_type','pattern','source_location','sink_location','source_url','sink_url','source_expr','sink_expr']
     def safe(v):
         return "'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v
     with (out/'candidates.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -104,7 +114,7 @@ def write_report(out, candidates, title, note):
     def esc(v): return html.escape(str(v),quote=True)
     rows=[]
     for c in sorted(candidates,key=lambda c:-c.get('score',0)):
-        cells=[esc(c.get(k,'')) for k in ['repository','ref','score','m_type','metadata_type','resource_type','pattern']]
+        cells=[esc(c.get(k,'')) for k in ['repository','ref','score','m_type','carrier_class','metadata_type','resource_type','pattern']]
         for k in ('source','sink'):
             cells.append(f'<a href="{esc(c.get(k+"_url",""))}">{esc(c.get(k+"_location",""))}</a>')
         rows.append('<tr>'+''.join('<td>'+v+'</td>' for v in cells)+'</tr>')
@@ -113,7 +123,7 @@ def write_report(out, candidates, title, note):
             'td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}input{padding:10px;width:90%}</style>'
             '<h1>' + esc(title) + '</h1><p>' + esc(note) + f' ({len(candidates)} candidates)</p>'
             '<input id="q" placeholder="Filter repository, M type, score or path" oninput="for(const r of document.querySelectorAll(\'tbody tr\'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())">'
-            '<table><thead><tr><th>Repository</th><th>Ref</th><th>Score</th><th>M type</th><th>Metadata</th><th>Resource</th><th>Pattern</th><th>Source</th><th>Sink</th></tr></thead><tbody>')
+            '<table><thead><tr><th>Repository</th><th>Ref</th><th>Score</th><th>M type</th><th>Carrier</th><th>Metadata</th><th>Resource</th><th>Pattern</th><th>Source</th><th>Sink</th></tr></thead><tbody>')
     (out/'report.html').write_text(head + ''.join(rows) + '</tbody></table>', encoding='utf-8')
 
 def aggregate():
@@ -134,7 +144,13 @@ def aggregate():
     write_json(out/'summary.json', {'projects':len(records),'status':dict(counts),'candidates':len(candidates),'m_types':dict(types),
         'typed':{'candidates':len(typed),'repositories':n_repos(typed)},
         'unresolved':{'candidates':len(unresolved),'repositories':n_repos(unresolved)},
-        'no_candidates':{'repositories':sum(1 for r in records if not r['candidates'])}})
+        'no_candidates':{'repositories':sum(1 for r in records if not r['candidates'])},
+        # for the paper's funnel table: how many candidates of each form reach each score
+        'by_m_type_score':{m:dict(sorted(Counter(c.get('score',0) for c in candidates if c.get('m_type','unknown')==m).items()))
+                           for m in sorted(types)},
+        # carrier of M1 candidates: namespace / workload / namespaced / custom / cluster / generic / unknown
+        'm1_carrier_class':dict(Counter(c.get('carrier_class','') for c in candidates if c.get('m_type','').startswith('M1'))),
+        'm1_cluster_scoped':sum(1 for c in candidates if c.get('m_type','').startswith('M1') and c.get('carrier_scope')=='cluster')})
     # repositories that produced no candidate at all (status kept, so failed/missing ones are visible too)
     empty = [r for r in records if not r['candidates']]
     with (out/'no_candidates.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -145,8 +161,8 @@ def aggregate():
                         f"https://github.com/{r['repository']}/tree/{r.get('commit') or r['ref']}"])
     write_report(out/'typed', typed, 'MTrace candidates: M1-A / M1-B / M2',
                  'Static candidates with an identified form, not confirmed vulnerabilities.')
-    write_report(out/'unresolved', unresolved, 'MTrace candidates: M1-? (resource kind not resolved)',
-                 'The metadata source could not be tied to a Namespace or workload. Triage separately.')
+    write_report(out/'unresolved', unresolved, 'MTrace candidates: M1-? (carrier kind not resolved)',
+                 'The object carrying the metadata is a generic interface or could not be typed statically. Stage 2 resolves it.')
     lines=['## MTrace batch results','',f'Projects: {len(records)} | Success: {counts["success"]} | Failed: {counts["failed"]} | Missing: {counts["missing"]} | Candidates: {len(candidates)}','',
            f'Typed (M1-A/M1-B/M2): {len(typed)} candidates in {n_repos(typed)} repositories (`report/typed/`)  ',
            f'Unresolved (M1-?): {len(unresolved)} candidates in {n_repos(unresolved)} repositories (`report/unresolved/`)  ',
