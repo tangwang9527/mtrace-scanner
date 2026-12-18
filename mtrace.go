@@ -11,6 +11,16 @@
 //	Envs/Mounts/Devices, NodeName, SecurityContext), admission decision (M2).
 //
 // M2 rule: admission-handler decisions where the metadata-ABSENT branch allows without an identity check.
+//
+// Form of an M1 candidate is decided by the CARRIER: the object whose metadata is read.
+//
+//	M1-A  carrier is a Namespace
+//	M1-B  carrier is another namespaced object a tenant can write (workload, Secret, ConfigMap, custom resource)
+//	M1-?  carrier kind not resolved statically (generic interface or unknown); Stage 2 resolves it
+//
+// Carriers that are cluster-scoped (Node, ClusterRole, ...) get m_type "out-of-scope": an ordinary tenant
+// cannot write them, so C1 fails. They stay in the output (score lowered by 1) so the exclusion can be counted.
+// Set MTRACE_FORM=legacy to get the old rule (only Namespace -> M1-A, workload kinds -> M1-B).
 // Stdlib only (go/ast). Usage: mtrace <repo-dir> > candidates.json
 package main
 
@@ -35,7 +45,33 @@ var workloadKinds = map[string]bool{"Pod": true, "Deployment": true, "StatefulSe
 
 // client-go accessor -> kind, used to type `x, err := c.CoreV1().Pods(ns).Get(...)`
 var accessorKinds = map[string]string{"Namespaces": "Namespace", "Pods": "Pod", "Deployments": "Deployment", "StatefulSets": "StatefulSet",
-	"DaemonSets": "DaemonSet", "Jobs": "Job", "CronJobs": "CronJob", "ReplicaSets": "ReplicaSet"}
+	"DaemonSets": "DaemonSet", "Jobs": "Job", "CronJobs": "CronJob", "ReplicaSets": "ReplicaSet",
+	"Secrets": "Secret", "ConfigMaps": "ConfigMap", "Services": "Service", "ServiceAccounts": "ServiceAccount",
+	"Endpoints": "Endpoints", "EndpointSlices": "EndpointSlice", "Ingresses": "Ingress", "PersistentVolumeClaims": "PersistentVolumeClaim",
+	"Roles": "Role", "RoleBindings": "RoleBinding", "NetworkPolicies": "NetworkPolicy", "Events": "Event", "Leases": "Lease",
+	"ResourceQuotas": "ResourceQuota", "LimitRanges": "LimitRange", "ResourceClaims": "ResourceClaim",
+	"Nodes": "Node", "ClusterRoles": "ClusterRole", "ClusterRoleBindings": "ClusterRoleBinding", "PersistentVolumes": "PersistentVolume",
+	"StorageClasses": "StorageClass", "CertificateSigningRequests": "CertificateSigningRequest", "PriorityClasses": "PriorityClass"}
+
+// built-in namespaced kinds a tenant can normally create/patch in its own namespace
+var namespacedBuiltins = map[string]bool{"Secret": true, "ConfigMap": true, "Service": true, "ServiceAccount": true, "Endpoints": true,
+	"EndpointSlice": true, "Ingress": true, "PersistentVolumeClaim": true, "Role": true, "RoleBinding": true, "NetworkPolicy": true,
+	"Event": true, "Lease": true, "ResourceQuota": true, "LimitRange": true, "PodDisruptionBudget": true, "HorizontalPodAutoscaler": true,
+	"ResourceClaim": true, "ResourceClaimTemplate": true}
+
+// built-in cluster-scoped kinds: an ordinary tenant cannot write their metadata
+var clusterBuiltins = map[string]bool{"Node": true, "ClusterRole": true, "ClusterRoleBinding": true, "PersistentVolume": true,
+	"StorageClass": true, "CertificateSigningRequest": true, "PriorityClass": true, "CustomResourceDefinition": true,
+	"ValidatingWebhookConfiguration": true, "MutatingWebhookConfiguration": true, "APIService": true, "DeviceClass": true,
+	"ResourceSlice": true, "RuntimeClass": true, "IngressClass": true}
+
+// types that only say "some object": the carrier kind is decided at the call site, not here
+var genericKinds = map[string]bool{"Object": true, "Unstructured": true, "PartialObjectMetadata": true, "ObjectMeta": true,
+	"ObjectMetaAccessor": true, "Interface": true, "any": true, "RuntimeObject": true, "Accessor": true, "MetaObject": true,
+	"ObjectReference": true, "ListInterface": true}
+
+// suffixes of cache/lister/client types: SecretCache -> Secret, NamespaceLister -> Namespace, PodList -> Pod
+var kindSuffixes = []string{"Lister", "Cache", "Client", "Controller", "Informer", "Interface", "List"}
 
 var selectSinks = map[string]bool{"Get": true, "List": true}
 var mutateSinks = map[string]bool{"Create": true, "Update": true, "UpdateStatus": true, "Patch": true, "Apply": true, "Delete": true,
@@ -56,6 +92,8 @@ type Candidate struct {
 	MetadataType string `json:"metadata_type"`
 	MetadataKey  string `json:"metadata_key"`
 	ResourceType string `json:"resource_type"`
+	CarrierClass string `json:"carrier_class"` // namespace | workload | namespaced | custom | cluster | generic | unknown
+	CarrierScope string `json:"carrier_scope"` // namespaced | cluster | unknown
 	SourceLoc    string `json:"source_location"`
 	SourceExpr   string `json:"source_expr"`
 	Function     string `json:"function"`
@@ -70,9 +108,15 @@ var fset = token.NewFileSet()
 var root string
 var consts = map[string]string{}     // const name -> string value (package-agnostic, best effort)
 var summaries = map[string]summary{} // helper func name -> what metadata its result carries
-var retKinds = map[string]string{}   // func name -> kind of its first result, e.g. getPendingPod -> Pod
+var retKinds = map[string]string{}   // func name -> kind of its first result, e.g. getPendingPod -> Pod ("!" = ambiguous)
+var fieldTypes = map[string]string{} // "dir|Struct.field" and "|Struct.field" -> kind of the field ("!" = ambiguous)
+var crdScopes = map[string]string{}  // CRD kind -> "Namespaced" | "Cluster", read from CRD manifests in the repo
+var legacyForm = os.Getenv("MTRACE_FORM") == "legacy"
 
-type summary struct{ mtype, kind, key string }
+type summary struct {
+	mtype, kind, key string
+	arg              int // index of the parameter whose metadata the helper returns (-1: unknown)
+}
 
 func src(n ast.Node) string {
 	var b bytes.Buffer
@@ -92,6 +136,7 @@ func loc(n ast.Node) string {
 // ---- per-function analysis ----
 type fn struct {
 	name    string
+	dir     string // package directory, used to resolve struct field types
 	body    *ast.BlockStmt
 	params  map[string]bool
 	handler bool
@@ -123,8 +168,132 @@ func kindOf(e ast.Expr) string {
 		if t.Type != nil {
 			return kindOf(t.Type)
 		}
+	case *ast.ArrayType: // []*v1.Pod -> Pod
+		return kindOf(t.Elt)
+	case *ast.MapType: // map[string]*v1.Secret -> Secret
+		return kindOf(t.Value)
+	case *ast.ParenExpr:
+		return kindOf(t.X)
 	}
 	return ""
+}
+
+// normKind strips cache/lister/client suffixes: SecretCache -> Secret, PodList -> Pod.
+func normKind(k string) string {
+	if k == "!" {
+		return ""
+	}
+	for _, suf := range kindSuffixes {
+		if b := strings.TrimSuffix(k, suf); b != k && b != "" && b[0] >= 'A' && b[0] <= 'Z' {
+			return b
+		}
+	}
+	return k
+}
+
+func setAmbiguous(m map[string]string, key, kind string) {
+	if old, ok := m[key]; ok && old != kind {
+		m[key] = "!"
+		return
+	}
+	m[key] = kind
+}
+
+func fieldKind(dir, structKind, field string) string {
+	if k, ok := fieldTypes[dir+"|"+structKind+"."+field]; ok && k != "!" {
+		return k
+	}
+	if k := fieldTypes["|"+structKind+"."+field]; k != "!" {
+		return k
+	}
+	return ""
+}
+
+// exprKind: best-effort kind of the object an expression evaluates to.
+//
+//	pod                 -> type of pod
+//	h.secrets           -> declared type of field secrets in h's struct
+//	h.secrets.Get(...)  -> Secret (SecretCache.Get returns a Secret)
+//	getPod(...)         -> declared result type of getPod
+func exprKind(f *fn, e ast.Expr) string {
+	switch t := e.(type) {
+	case *ast.Ident:
+		return f.types[t.Name]
+	case *ast.ParenExpr:
+		return exprKind(f, t.X)
+	case *ast.StarExpr:
+		return exprKind(f, t.X)
+	case *ast.UnaryExpr:
+		return exprKind(f, t.X)
+	case *ast.CompositeLit, *ast.TypeAssertExpr:
+		return kindOf(t)
+	case *ast.IndexExpr: // pods[i], secrets[name]
+		return normKind(exprKind(f, t.X))
+	case *ast.SelectorExpr:
+		if base := exprKind(f, t.X); base != "" {
+			if k := fieldKind(f.dir, base, t.Sel.Name); !basicTypes[k] {
+				return k
+			}
+		}
+	case *ast.CallExpr:
+		if k := kindOfCall(t); k != "" {
+			return k
+		}
+		if sel, ok := t.Fun.(*ast.SelectorExpr); ok && strings.HasPrefix(sel.Sel.Name, "DeepCopy") {
+			return exprKind(f, sel.X) // x.DeepCopy() has the kind of x
+		}
+		if sel, ok := t.Fun.(*ast.SelectorExpr); ok && (selectSinks[sel.Sel.Name] || sel.Sel.Name == "Lister" || sel.Sel.Name == "Cache") {
+			if k := normKind(exprKind(f, sel.X)); k != "" {
+				return k
+			}
+		}
+		if k := retKinds[calleeName(t)]; k != "!" {
+			return k
+		}
+	}
+	return ""
+}
+
+// helper objects that are passed around next to Kubernetes objects but never carry their metadata
+var nonObjectKinds = map[string]bool{"Logger": true, "Entry": true, "Recorder": true, "EventRecorder": true, "Scheme": true,
+	"RESTMapper": true, "Manager": true, "Request": true, "Response": true, "Duration": true, "Time": true}
+
+var basicTypes = map[string]bool{"string": true, "bool": true, "int": true, "int32": true, "int64": true, "uint": true,
+	"uint32": true, "uint64": true, "float64": true, "byte": true, "rune": true, "error": true}
+
+// objectKind: the kind names a concrete object type (not empty, generic, basic, a context, or a cache/client type).
+func objectKind(k string) bool {
+	if k == "" || k == "!" || basicTypes[k] || genericKinds[k] || nonObjectKinds[k] || k == "T" || k == "Context" {
+		return false
+	}
+	return normKind(k) == k
+}
+
+// carrier classifies the kind of the object whose metadata is read.
+func carrier(kind string) (class, scope string) {
+	switch {
+	case kind == "":
+		return "unknown", "unknown"
+	case genericKinds[kind] || kind == "T":
+		return "generic", "unknown"
+	case kind == "Namespace":
+		return "namespace", "cluster" // tenants usually may patch their own Namespace's metadata (attack model)
+	case workloadKinds[kind]:
+		return "workload", "namespaced"
+	case namespacedBuiltins[kind]:
+		return "namespaced", "namespaced"
+	case clusterBuiltins[kind]:
+		return "cluster", "cluster"
+	case kind[0] < 'A' || kind[0] > 'Z' || kind == "Context" || nonObjectKinds[kind]:
+		return "unknown", "unknown" // basic or local helper type, not a Kubernetes object
+	}
+	switch crdScopes[kind] {
+	case "Cluster":
+		return "cluster", "cluster"
+	case "Namespaced":
+		return "custom", "namespaced"
+	}
+	return "custom", "unknown" // custom resource or project type; scope not found in the repo's CRD manifests
 }
 
 // kindOfCall: `c.CoreV1().Pods(ns).Get(...)` -> Pod
@@ -171,8 +340,8 @@ func isAdmissionObjParam(name, typ string) bool {
 	return strings.Contains(typ, "runtime.Object") && !strings.HasPrefix(strings.ToLower(name), "old")
 }
 
-func newFn(name string, ft *ast.FuncType, body *ast.BlockStmt) *fn {
-	f := &fn{name: name, body: body, handler: isHandler(name, ft), types: map[string]string{}, decoded: map[string]bool{}, params: map[string]bool{}}
+func newFn(name, dir string, ft *ast.FuncType, body *ast.BlockStmt) *fn {
+	f := &fn{name: name, dir: dir, body: body, handler: isHandler(name, ft), types: map[string]string{}, decoded: map[string]bool{}, params: map[string]bool{}}
 	if ft.Params != nil {
 		for _, p := range ft.Params.List {
 			for _, n := range p.Names {
@@ -205,9 +374,17 @@ func collectTypes(f *fn) {
 						if r.Op == token.AND {
 							f.types[id.Name] = kindOf(r)
 						}
-					case *ast.CallExpr: // pod := getPendingPod(...)
-						if k := retKinds[calleeName(r)]; k != "" {
-							f.types[id.Name] = k
+					case *ast.CallExpr: // pod := getPendingPod(...), s := h.secrets.Get(...)
+						if _, known := f.types[id.Name]; !known || f.types[id.Name] == "" {
+							if k := exprKind(f, r); k != "" {
+								f.types[id.Name] = k
+							}
+						}
+					case *ast.Ident, *ast.SelectorExpr, *ast.IndexExpr: // x := y, x := h.obj, x := pods[0]
+						if _, known := f.types[id.Name]; !known {
+							if k := exprKind(f, r); k != "" {
+								f.types[id.Name] = k
+							}
 						}
 					case *ast.TypeAssertExpr: // pod := obj.(*corev1.Pod)
 						f.types[id.Name] = kindOf(r)
@@ -218,10 +395,10 @@ func collectTypes(f *fn) {
 				}
 			} else if len(s.Rhs) == 1 { // pod, err := c.CoreV1().Pods(ns).Get(...)
 				if id, ok := s.Lhs[0].(*ast.Ident); ok {
-					if k := kindOfCall(s.Rhs[0]); k != "" {
-						f.types[id.Name] = k
-					} else if c, ok := s.Rhs[0].(*ast.CallExpr); ok && retKinds[calleeName(c)] != "" {
-						f.types[id.Name] = retKinds[calleeName(c)]
+					if c, ok := s.Rhs[0].(*ast.CallExpr); ok && f.types[id.Name] == "" {
+						if k := exprKind(f, c); k != "" {
+							f.types[id.Name] = k
+						}
 					}
 					if ta, ok := s.Rhs[0].(*ast.TypeAssertExpr); ok { // pod, ok := obj.(*corev1.Pod)
 						f.types[id.Name] = kindOf(ta)
@@ -249,8 +426,10 @@ func collectTypes(f *fn) {
 		case *ast.RangeStmt:
 			// for _, ns := range nsList.Items  -> approximate List->Kind
 			if v, ok := s.Value.(*ast.Ident); ok {
-				if r := rootIdent(s.X); r != nil {
-					if k := strings.TrimSuffix(f.types[r.Name], "List"); k != "" {
+				if k := normKind(exprKind(f, s.X)); k != "" {
+					f.types[v.Name] = k
+				} else if r := rootIdent(s.X); r != nil {
+					if k := normKind(f.types[r.Name]); k != "" {
 						f.types[v.Name] = k
 					}
 				}
@@ -295,6 +474,9 @@ func findSources(f *fn) []source {
 		if r := rootIdent(obj); r != nil {
 			s.kind, s.fromReq, s.root = f.types[r.Name], f.decoded[r.Name], r.Name
 		}
+		if k := exprKind(f, obj); k != "" && !genericKinds[k] { // h.infra.meta -> declared field type
+			s.kind = k
+		}
 		return s
 	}
 	ast.Inspect(f.body, func(n ast.Node) bool {
@@ -323,7 +505,18 @@ func findSources(f *fn) []source {
 							break
 						}
 					}
-					s := mk(e, arg, sm.mtype)
+					s := mk(e, arg, sm.mtype) // root/fromReq as before (keeps helper-of-helper chains)
+					if sm.arg >= 0 && sm.arg < len(e.Args) && !objectKind(s.kind) {
+						// fill the gap from the argument the helper actually reads metadata from;
+						// an object kind already resolved is kept
+						k := exprKind(f, e.Args[sm.arg])
+						if r := rootIdent(e.Args[sm.arg]); !objectKind(k) && r != nil {
+							k = f.types[r.Name]
+						}
+						if k != "" && k != "!" && !basicTypes[k] && !nonObjectKinds[k] && k != "Context" {
+							s.kind = k // object kind, or at least the generic interface it is passed as
+						}
+					}
 					if s.kind == "" {
 						s.kind = sm.kind
 					}
@@ -408,11 +601,22 @@ func propagate(f *fn, srcNode ast.Node) map[string]bool {
 }
 
 func mtypeOf(kind string) string {
-	switch {
-	case kind == "Namespace":
+	if legacyForm {
+		switch {
+		case kind == "Namespace":
+			return "M1-A"
+		case workloadKinds[kind]:
+			return "M1-B"
+		}
+		return "M1-?"
+	}
+	switch class, _ := carrier(kind); class {
+	case "namespace":
 		return "M1-A"
-	case workloadKinds[kind]:
+	case "workload", "namespaced", "custom":
 		return "M1-B"
+	case "cluster":
+		return "out-of-scope" // cluster-scoped carrier: an ordinary tenant cannot write it, so C1 fails
 	}
 	return "M1-?"
 }
@@ -551,11 +755,16 @@ func analyse(f *fn, cands *[]Candidate) {
 			}
 		}
 		tainted := propagate(f, s.node)
+		class, scope := carrier(s.kind)
 		base := Candidate{MType: mtypeOf(s.kind), MetadataType: s.mtype, MetadataKey: s.key, ResourceType: s.kind,
+			CarrierClass: class, CarrierScope: scope,
 			SourceLoc: loc(s.node), SourceExpr: src(s.node), Function: f.name, FromRequest: s.fromReq, InHandler: f.handler, IdentityRef: userRef}
 		m1score := 3
 		if s.mtype == "Name" {
 			m1score = 2 // selecting by an object's own name is usually by design
+		}
+		if class == "cluster" {
+			m1score-- // cluster-scoped carrier: an ordinary tenant cannot write it (C1 normally fails)
 		}
 		emit := func(n ast.Node, expr, pattern string, score int) {
 			c := base
@@ -719,6 +928,7 @@ func isHandler(name string, ft *ast.FuncType) bool {
 // ---- whole-repo passes ----
 type funcUnit struct {
 	name string
+	dir  string
 	ft   *ast.FuncType
 	body *ast.BlockStmt
 	decl bool
@@ -741,7 +951,7 @@ func summarize(units []funcUnit) {
 			if rt := src(u.ft.Results.List[0].Type); strings.Contains(rt, "Context") || strings.Contains(rt, "Response") || rt == "error" {
 				continue // tracing contexts, admission responses and errors are not metadata values
 			}
-			f := newFn(u.name, u.ft, u.body)
+			f := newFn(u.name, u.dir, u.ft, u.body)
 			for _, s := range findSources(f) {
 				if !f.params[s.root] || s.mtype == "Name" {
 					continue
@@ -768,7 +978,19 @@ func summarize(units []funcUnit) {
 							key = keyString(ix.Index)
 						}
 					}
-					summaries[short] = summary{mtype: s.mtype, kind: s.kind, key: key}
+					arg, i := -1, 0
+					for _, fl := range u.ft.Params.List {
+						for _, nm := range fl.Names {
+							if nm.Name == s.root {
+								arg = i
+							}
+							i++
+						}
+						if len(fl.Names) == 0 {
+							i++
+						}
+					}
+					summaries[short] = summary{mtype: s.mtype, kind: s.kind, key: key, arg: arg}
 					break
 				}
 			}
@@ -776,9 +998,38 @@ func summarize(units []funcUnit) {
 	}
 }
 
+// readCRDScopes records spec.names.kind -> spec.scope from CustomResourceDefinition manifests.
+func readCRDScopes(p string, info os.FileInfo) {
+	if info.Size() > 2<<20 {
+		return
+	}
+	b, err := os.ReadFile(p)
+	if err != nil || !bytes.Contains(b, []byte("CustomResourceDefinition")) {
+		return
+	}
+	for _, doc := range strings.Split(string(b), "\n---") {
+		if !strings.Contains(doc, "kind: CustomResourceDefinition") {
+			continue
+		}
+		kind, scope := "", ""
+		for _, ln := range strings.Split(doc, "\n") {
+			t := strings.TrimSpace(ln)
+			if strings.HasPrefix(t, "kind:") && !strings.Contains(t, "CustomResourceDefinition") && kind == "" {
+				kind = strings.Trim(strings.TrimSpace(strings.TrimPrefix(t, "kind:")), `"'`)
+			}
+			if strings.HasPrefix(t, "scope:") && scope == "" {
+				scope = strings.Trim(strings.TrimSpace(strings.TrimPrefix(t, "scope:")), `"'`)
+			}
+		}
+		if kind != "" && (scope == "Namespaced" || scope == "Cluster") {
+			crdScopes[kind] = scope
+		}
+	}
+}
+
 func skipDir(b string) bool {
 	switch b {
-	case "vendor", "e2e", "test", "hack", "testdata", "third_party":
+	case "vendor", "e2e", "test", "tests", "hack", "testdata", "third_party":
 		return true
 	}
 	return strings.HasPrefix(b, ".")
@@ -801,9 +1052,14 @@ func main() {
 			}
 			return nil
 		}
+		if strings.HasSuffix(p, ".yaml") || strings.HasSuffix(p, ".yml") {
+			readCRDScopes(p, info)
+			return nil
+		}
 		if !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") || strings.Contains(p, "zz_generated") {
 			return nil
 		}
+		dir := filepath.Dir(p)
 		file, err := parser.ParseFile(fset, p, nil, parser.ParseComments)
 		if err != nil || ast.IsGenerated(file) {
 			return nil
@@ -825,6 +1081,36 @@ func main() {
 				}
 			}
 		}
+		for _, d := range file.Decls { // struct field types, for h.secrets / infra.meta
+			g, ok := d.(*ast.GenDecl)
+			if !ok || g.Tok != token.TYPE {
+				continue
+			}
+			for _, sp := range g.Specs {
+				ts := sp.(*ast.TypeSpec)
+				st, ok := ts.Type.(*ast.StructType)
+				if !ok {
+					continue
+				}
+				for _, fl := range st.Fields.List {
+					k := kindOf(fl.Type)
+					if k == "" {
+						continue
+					}
+					names := []string{k} // embedded field: accessed by its type name
+					if len(fl.Names) > 0 {
+						names = nil
+						for _, n := range fl.Names {
+							names = append(names, n.Name)
+						}
+					}
+					for _, n := range names {
+						setAmbiguous(fieldTypes, dir+"|"+ts.Name.Name+"."+n, k)
+						setAmbiguous(fieldTypes, "|"+ts.Name.Name+"."+n, k)
+					}
+				}
+			}
+		}
 		ast.Inspect(file, func(n ast.Node) bool {
 			switch d := n.(type) {
 			case *ast.FuncDecl:
@@ -833,15 +1119,17 @@ func main() {
 					if d.Recv != nil && len(d.Recv.List) > 0 {
 						name = kindOf(d.Recv.List[0].Type) + "." + name
 					}
-					units = append(units, funcUnit{name, d.Type, d.Body, true})
-					if d.Type.Results != nil && len(d.Type.Results.List) > 0 {
-						if k := kindOf(d.Type.Results.List[0].Type); workloadKinds[k] || k == "Namespace" {
-							retKinds[d.Name.Name] = k
+					units = append(units, funcUnit{name, dir, d.Type, d.Body, true})
+					short := d.Name.Name
+					if d.Type.Results != nil && len(d.Type.Results.List) > 0 && !selectSinks[short] && !mutateSinks[short] {
+						// any object-like result type; names shared by functions with different results become ambiguous
+						if k := kindOf(d.Type.Results.List[0].Type); k != "" && k[0] >= 'A' && k[0] <= 'Z' && k != "Context" {
+							setAmbiguous(retKinds, short, k)
 						}
 					}
 				}
 			case *ast.FuncLit:
-				units = append(units, funcUnit{"func@" + loc(d), d.Type, d.Body, false})
+				units = append(units, funcUnit{"func@" + loc(d), dir, d.Type, d.Body, false})
 			}
 			return true
 		})
@@ -853,7 +1141,7 @@ func main() {
 	cands := []Candidate{}
 	nSrc := 0
 	for _, u := range units {
-		f := newFn(u.name, u.ft, u.body)
+		f := newFn(u.name, u.dir, u.ft, u.body)
 		nSrc += len(findSources(f))
 		analyse(f, &cands)
 	}
