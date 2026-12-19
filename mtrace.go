@@ -21,6 +21,20 @@
 // Carriers that are cluster-scoped (Node, ClusterRole, ...) get m_type "out-of-scope": an ordinary tenant
 // cannot write them, so C1 fails. They stay in the output (score lowered by 1) so the exclusion can be counted.
 // Set MTRACE_FORM=legacy to get the old rule (only Namespace -> M1-A, workload kinds -> M1-B).
+//
+// False-positive filters (applied to M1 candidates after Stage 2; M2 is not filtered):
+//
+//	R1  self-target: the sink acts on the carrier object itself (re-fetch, Update/Patch/Delete of the
+//	    same object, or a by-name call on the same kind in the same namespace). No target is selected.
+//	R3  not Kubernetes metadata: the "metadata" is a Prometheus label set or a field of a local struct
+//	    that is not a Kubernetes object, or a privileged-field name on a non-Kubernetes struct
+//	    (report/DTO fields named Envs, Mounts, Devices, NodeName, ...), or the sink is a metric-vector Delete.
+//	R4  non-production code: test helpers, fakes and mocks, and package main under cmd/ (CLIs).
+//	    Enqueue-only watch mappers (func returning []reconcile.Request) are NOT filtered: the
+//	    identity-collision primitive (airlock findObjectsForSecret) lives there.
+//
+// Filtered candidates are dropped and counted on stderr. MTRACE_KEEP_FILTERED=1 keeps them with a
+// "filtered" field; MTRACE_NOFILTER=1 turns the filters off (old behaviour).
 // Stdlib only (go/ast). Usage: mtrace <repo-dir> > candidates.json
 package main
 
@@ -102,6 +116,7 @@ type Candidate struct {
 	InHandler    bool   `json:"in_admission_handler"`
 	IdentityRef  bool   `json:"function_references_userinfo"`
 	FromRequest  bool   `json:"source_from_admission_request"`
+	Filtered     string `json:"filtered,omitempty"` // only with MTRACE_KEEP_FILTERED=1
 }
 
 var fset = token.NewFileSet()
@@ -112,6 +127,34 @@ var retKinds = map[string]string{}   // func name -> kind of its first result, e
 var fieldTypes = map[string]string{} // "dir|Struct.field" and "|Struct.field" -> kind of the field ("!" = ambiguous)
 var crdScopes = map[string]string{}  // CRD kind -> "Namespaced" | "Cluster", read from CRD manifests in the repo
 var legacyForm = os.Getenv("MTRACE_FORM") == "legacy"
+var noFilter = os.Getenv("MTRACE_NOFILTER") == "1"
+var keepFiltered = os.Getenv("MTRACE_KEEP_FILTERED") == "1"
+var filterStats = map[string]int{}
+
+// localStructs: struct types declared in the repo -> whether they may be a Kubernetes object
+// (embed or hold ObjectMeta, or embed another local struct). A name declared twice keeps true if any is true.
+var localStructs = map[string]bool{} // "dir|Name" -> may be a Kubernetes object
+
+const (
+	fR1 = "R1 self-target"
+	fR3 = "R3 not Kubernetes metadata"
+	fR4 = "R4 non-production code"
+)
+
+// Kubernetes structs that legitimately carry the privileged fields in privFields
+var k8sPrivStructs = map[string]bool{"PodSpec": true, "Container": true, "EphemeralContainer": true, "SecurityContext": true,
+	"PodSecurityContext": true, "Capabilities": true, "Volume": true, "VolumeSource": true, "HostPathVolumeSource": true,
+	"VolumeMount": true, "ContainerAllocateResponse": true, "AllocateResponse": true, "Mount": true, "DeviceSpec": true,
+	"CDIDevice": true, "PodTemplateSpec": true, "Pod": true, "Binding": true, "PodTemplate": true}
+
+// privileged-field names that are common outside Kubernetes (reports, DTOs, docker/NVML wrappers);
+// only these are filtered by literal type. ServiceAccountName, SecurityContext, Privileged, ... never are.
+var genericPrivNames = map[string]bool{"Envs": true, "Mounts": true, "Devices": true, "DeviceSpecs": true,
+	"CDIDevices": true, "NodeName": true, "HostPath": true}
+
+// selectors that put an assignment inside a Kubernetes pod spec
+var k8sSpecPath = map[string]bool{"Spec": true, "Template": true, "Containers": true, "InitContainers": true,
+	"EphemeralContainers": true, "SecurityContext": true, "Volumes": true, "VolumeSource": true, "HostPath": true}
 
 type summary struct {
 	mtype, kind, key string
@@ -142,6 +185,9 @@ type fn struct {
 	handler bool
 	types   map[string]string // var -> kind (best effort)
 	decoded map[string]bool   // vars decoded from the admission request (requester-controlled)
+	imports map[string]bool   // package names imported by the file (R3: prometheus.Labels is a type, not a read)
+	r4      string            // non-empty: whole function is non-production code (R4)
+	local   map[string]string // receiver/params declared with an unqualified type -> that type (R3)
 }
 
 type source struct {
@@ -149,7 +195,11 @@ type source struct {
 	mtype, key string
 	kind       string
 	fromReq    bool
-	root       string // root identifier of the object the metadata was read from
+	root       string   // root identifier of the object the metadata was read from
+	obj        string   // source text of the carrier expression, e.g. "x.cluster" (R1)
+	objNode    ast.Expr // the carrier expression itself (R3)
+	helper     bool     // metadata comes through a helper call; the argument may be a holder struct (no R3 on it)
+	guessed    bool     // helper call whose metadata argument is not known for sure (no R1)
 }
 
 func kindOf(e ast.Expr) string {
@@ -372,7 +422,15 @@ func collectTypes(f *fn) {
 						f.types[id.Name] = kindOf(r)
 					case *ast.UnaryExpr:
 						if r.Op == token.AND {
-							f.types[id.Name] = kindOf(r)
+							k := kindOf(r) // &v1.Pod{...}
+							if k == "" {   // &pods.Items[i]: same List->Kind approximation as the range case
+								if k = normKind(exprKind(f, r.X)); k == "" {
+									if x := rootIdent(r.X); x != nil {
+										k = normKind(f.types[x.Name])
+									}
+								}
+							}
+							f.types[id.Name] = k
 						}
 					case *ast.CallExpr: // pod := getPendingPod(...), s := h.secrets.Get(...)
 						if _, known := f.types[id.Name]; !known || f.types[id.Name] == "" {
@@ -470,7 +528,7 @@ func findSources(f *fn) []source {
 	var out []source
 	writes := writeTargets(f.body)
 	mk := func(node, obj ast.Expr, mt string) source {
-		s := source{node: node, mtype: mt}
+		s := source{node: node, mtype: mt, obj: src(unparen(obj)), objNode: obj}
 		if r := rootIdent(obj); r != nil {
 			s.kind, s.fromReq, s.root = f.types[r.Name], f.decoded[r.Name], r.Name
 		}
@@ -498,14 +556,18 @@ func findSources(f *fn) []source {
 			// helper that returns metadata of its argument, e.g. decodePodSingleDevice(t, pod)
 			if sm, ok := summaries[calleeName(e)]; ok {
 				if len(e.Args) > 0 {
-					arg := e.Args[len(e.Args)-1] // default: last argument; prefer one whose kind is known
+					// default: last argument; prefer the first one whose kind is known, but never ctx
+					// (a helper called as h(ctx, obj) reads obj, not ctx)
+					arg := e.Args[len(e.Args)-1]
 					for _, a := range e.Args {
-						if r := rootIdent(a); r != nil && f.types[r.Name] != "" {
+						if r := rootIdent(a); r != nil && f.types[r.Name] != "" && f.types[r.Name] != "Context" {
 							arg = a
 							break
 						}
 					}
 					s := mk(e, arg, sm.mtype) // root/fromReq as before (keeps helper-of-helper chains)
+					s.helper = true
+					s.guessed = !(sm.arg >= 0 && sm.arg < len(e.Args) && e.Args[sm.arg] == arg)
 					if sm.arg >= 0 && sm.arg < len(e.Args) && !objectKind(s.kind) {
 						// fill the gap from the argument the helper actually reads metadata from;
 						// an object kind already resolved is kept
@@ -748,6 +810,7 @@ func analyse(f *fn, cands *[]Candidate) {
 	}
 	userRef := refsUserInfo(f.body)
 	lists := stmtLists(f.body)
+	lits := litVerdicts(f.body)
 	for _, s := range srcs {
 		if s.key == "" {
 			if ix, ok := parentIndex(f.body, s.node); ok {
@@ -766,9 +829,19 @@ func analyse(f *fn, cands *[]Candidate) {
 		if class == "cluster" {
 			m1score-- // cluster-scoped carrier: an ordinary tenant cannot write it (C1 normally fails)
 		}
-		emit := func(n ast.Node, expr, pattern string, score int) {
+		srcR3 := sourceNotK8s(f, s)
+		self := selfOf(f, s)
+		emit := func(n ast.Node, expr, pattern string, score int, why string) {
 			c := base
 			c.SinkLoc, c.SinkExpr, c.Pattern, c.Score = loc(n), expr, pattern, score
+			switch { // order: R4 (where the code lives) > R3 (what is read) > per-sink reason
+			case f.r4 != "":
+				c.Filtered = f.r4
+			case srcR3:
+				c.Filtered = fR3
+			default:
+				c.Filtered = why
+			}
 			*cands = append(*cands, c)
 		}
 
@@ -818,15 +891,29 @@ func analyse(f *fn, cands *[]Candidate) {
 					if touches(r, s.node, tainted) {
 						for _, l := range x.Lhs {
 							if fld := privFieldIn(l); fld != "" {
-								emit(x, src(x), "metadata reaches privileged field ("+fld+")", m1score)
+								why := ""
+								if !privTargetK8s(f, l) {
+									why = fR3
+								}
+								emit(x, src(x), "metadata reaches privileged field ("+fld+")", m1score, why)
 							}
 						}
 						break
 					}
 				}
-			case *ast.KeyValueExpr:
-				if k, ok := x.Key.(*ast.Ident); ok && privFields[k.Name] && x.End() >= s.node.Pos() && touches(x.Value, s.node, tainted) {
-					emit(x, src(x), "metadata reaches privileged field ("+k.Name+")", m1score)
+			case *ast.CompositeLit:
+				for _, el := range x.Elts {
+					kv, ok := el.(*ast.KeyValueExpr)
+					if !ok {
+						continue
+					}
+					if k, ok := kv.Key.(*ast.Ident); ok && privFields[k.Name] && kv.End() >= s.node.Pos() && touches(kv.Value, s.node, tainted) {
+						why := ""
+						if lits[x] < 0 && genericPrivNames[k.Name] {
+							why = fR3 // e.g. report.Devices, dto.Mounts, ExportEvent.NodeName
+						}
+						emit(kv, src(kv), "metadata reaches privileged field ("+k.Name+")", m1score, why)
+					}
 				}
 			case *ast.CallExpr:
 				sel, ok := x.Fun.(*ast.SelectorExpr)
@@ -847,10 +934,17 @@ func analyse(f *fn, cands *[]Candidate) {
 				if !hit {
 					return true
 				}
+				why := ""
+				switch {
+				case metricCall(f, x, sel):
+					why = fR3
+				case self != nil && self.targets(x, sel, name):
+					why = fR1
+				}
 				if selectSinks[name] {
-					emit(x, src(x), "metadata selects resource (lookup key/selector)", m1score)
+					emit(x, src(x), "metadata selects resource (lookup key/selector)", m1score, why)
 				} else {
-					emit(x, src(x), "metadata reaches mutation", m1score)
+					emit(x, src(x), "metadata reaches mutation", m1score, why)
 				}
 			}
 			return true
@@ -925,13 +1019,463 @@ func isHandler(name string, ft *ast.FuncType) bool {
 	return short == "ValidateCreate" || short == "ValidateUpdate" || short == "ValidateDelete"
 }
 
+// ---- false-positive filters ----
+
+func unparen(e ast.Expr) ast.Expr {
+	for {
+		switch t := e.(type) {
+		case *ast.ParenExpr:
+			e = t.X
+		case *ast.StarExpr:
+			e = t.X
+		case *ast.UnaryExpr:
+			if t.Op != token.AND {
+				return e
+			}
+			e = t.X
+		default:
+			return e
+		}
+	}
+}
+
+// nonProductionPath (R4): test helpers, fakes and mocks, and CLI mains under cmd/.
+func nonProductionPath(rel, pkg string) string {
+	segs := strings.Split(filepath.ToSlash(filepath.Dir(rel)), "/")
+	inCmd := false
+	for _, sg := range segs {
+		b := strings.ToLower(sg)
+		switch {
+		case b == "testing", b == "testutil", b == "testutils", b == "testhelpers", b == "fake", b == "fakes",
+			b == "mock", b == "mocks", b == "examples", b == "example":
+			return fR4
+		case (strings.HasSuffix(b, "test") || strings.HasSuffix(b, "tests")) && b != "latest":
+			return fR4 // beadstest, integrationtests, envtest
+		case b == "cmd":
+			inCmd = true
+		}
+	}
+	if inCmd && pkg == "main" {
+		return fR4
+	}
+	return ""
+}
+
+// localVars: receiver and parameters declared with an unqualified type (a type of this package).
+// The receiver is typed here only for R3; carrier typing is left as it was.
+func localVars(f *fn, u funcUnit) map[string]string {
+	m := map[string]string{}
+	for _, fl := range []*ast.FieldList{u.recv, u.ft.Params} {
+		if fl == nil {
+			continue
+		}
+		for _, p := range fl.List {
+			t := p.Type
+			if st, ok := t.(*ast.StarExpr); ok {
+				t = st.X
+			}
+			if id, ok := t.(*ast.Ident); ok {
+				for _, n := range p.Names {
+					m[n.Name] = id.Name
+				}
+			}
+		}
+	}
+	return m
+}
+
+// localNonK8s: v is declared with a struct type of this package that holds no ObjectMeta.
+func localNonK8s(f *fn, e ast.Expr) bool {
+	id, ok := unparen(e).(*ast.Ident)
+	if !ok || f.local[id.Name] == "" {
+		return false
+	}
+	may, found := localStructs[f.dir+"|"+f.local[id.Name]]
+	return found && !may
+}
+
+// sourceNotK8s (R3): the read is not Kubernetes object metadata.
+func sourceNotK8s(f *fn, s source) bool {
+	if sel, ok := s.node.(*ast.SelectorExpr); ok {
+		if id, ok := sel.X.(*ast.Ident); ok && f.imports[id.Name] && f.types[id.Name] == "" {
+			return true // prometheus.Labels{...}: a type name, not a field read
+		}
+	}
+	if k := exprKind(f, s.objNode); k == "Labels" || strings.HasSuffix(k, "Vec") {
+		return true // Prometheus label sets and metric vectors
+	}
+	return !s.helper && localNonK8s(f, s.objNode) // e.Labels on a local Execution/report/DTO struct
+}
+
+// litVerdicts: +1 composite literal of a Kubernetes struct that carries privileged fields, -1 a literal of
+// some other named type, 0 unknown. Elided inner literals inherit from the enclosing literal.
+func litVerdicts(body ast.Node) map[*ast.CompositeLit]int {
+	v := map[*ast.CompositeLit]int{}
+	ast.Inspect(body, func(n ast.Node) bool {
+		cl, ok := n.(*ast.CompositeLit)
+		if !ok {
+			return true
+		}
+		if cl.Type != nil {
+			if k := kindOf(cl.Type); k8sPrivStructs[k] {
+				v[cl] = 1
+			} else if k != "" {
+				v[cl] = -1
+			}
+		}
+		for _, el := range cl.Elts { // pre-order: the parent is decided before its children
+			if kv, ok := el.(*ast.KeyValueExpr); ok {
+				el = kv.Value
+			}
+			if c, ok := el.(*ast.CompositeLit); ok && c.Type == nil {
+				v[c] = v[cl]
+			}
+		}
+		return true
+	})
+	return v
+}
+
+// privTargetK8s: an assignment like template.Spec.ServiceAccountName = x lands in a Kubernetes spec.
+// Owners of unknown type are kept; only a local non-Kubernetes struct (report, DTO, model) is rejected.
+func privTargetK8s(f *fn, lhs ast.Expr) bool {
+	var owner ast.Expr
+	for e := lhs; ; {
+		switch t := e.(type) {
+		case *ast.SelectorExpr:
+			if owner == nil {
+				owner = t.X
+			}
+			if k8sSpecPath[t.Sel.Name] {
+				return true
+			}
+			e = t.X
+			continue
+		case *ast.IndexExpr:
+			e = t.X
+			continue
+		case *ast.StarExpr:
+			e = t.X
+			continue
+		}
+		break
+	}
+	if owner == nil {
+		return true
+	}
+	if k := exprKind(f, owner); k8sPrivStructs[k] || workloadKinds[k] {
+		return true
+	}
+	return !localNonK8s(f, owner)
+}
+
+// metricCall (R3): Delete on a Prometheus vector, recognised by its label-set argument or vector receiver.
+func metricCall(f *fn, call *ast.CallExpr, sel *ast.SelectorExpr) bool {
+	if k := exprKind(f, sel.X); strings.HasSuffix(k, "Vec") {
+		return true
+	}
+	for _, a := range call.Args {
+		if cl, ok := unparen(a).(*ast.CompositeLit); ok {
+			if t, ok := cl.Type.(*ast.SelectorExpr); ok && t.Sel.Name == "Labels" {
+				return true
+			}
+		}
+		if id, ok := unparen(a).(*ast.Ident); ok && f.types[id.Name] == "Labels" {
+			return true
+		}
+		if c, ok := unparen(a).(*ast.CallExpr); ok && retKinds[calleeName(c)] == "Labels" {
+			return true
+		}
+	}
+	return false
+}
+
+// selfInfo (R1): expressions that denote the carrier object, its own name, namespace and object key.
+type selfInfo struct {
+	f                   *fn
+	root                string // root identifier of the carrier expression
+	kind, field         string // carrier kind; last selector of the carrier expression ("cluster" in x.cluster)
+	obj, name, ns, keys map[string]bool
+	rhs                 map[string]ast.Expr
+}
+
+func selfOf(f *fn, s source) *selfInfo {
+	if s.obj == "" || s.guessed {
+		return nil
+	}
+	si := &selfInfo{f: f, root: s.root, kind: normKind(s.kind), obj: map[string]bool{s.obj: true},
+		name: map[string]bool{}, ns: map[string]bool{}, keys: map[string]bool{}, rhs: map[string]ast.Expr{}}
+	if i := strings.LastIndex(s.obj, "."); i >= 0 {
+		si.field = s.obj[i+1:]
+	}
+	type pair struct {
+		l string
+		r ast.Expr
+	}
+	var pairs []pair
+	ast.Inspect(f.body, func(n ast.Node) bool {
+		switch a := n.(type) {
+		case *ast.FuncLit:
+			return false
+		case *ast.AssignStmt:
+			if len(a.Lhs) == len(a.Rhs) {
+				for i, l := range a.Lhs {
+					if id, ok := l.(*ast.Ident); ok && id.Name != "_" {
+						pairs = append(pairs, pair{id.Name, a.Rhs[i]})
+					}
+				}
+			} else if len(a.Rhs) == 1 {
+				if id, ok := a.Lhs[0].(*ast.Ident); ok && id.Name != "_" {
+					pairs = append(pairs, pair{id.Name, a.Rhs[0]})
+				}
+			}
+		case *ast.ValueSpec:
+			for i, nm := range a.Names {
+				if i < len(a.Values) {
+					pairs = append(pairs, pair{nm.Name, a.Values[i]})
+				}
+			}
+		}
+		return true
+	})
+	for _, p := range pairs {
+		si.rhs[p.l] = p.r
+	}
+	for changed := true; changed; {
+		changed = false
+		add := func(m map[string]bool, k string) {
+			if !m[k] {
+				m[k], changed = true, true
+			}
+		}
+		for _, p := range pairs {
+			r := unparen(p.r)
+			switch {
+			case si.isObj(r):
+				add(si.obj, p.l)
+			case si.isName(r):
+				add(si.name, p.l)
+			case si.isNS(r):
+				add(si.ns, p.l)
+			case si.isKey(r):
+				add(si.keys, p.l)
+			}
+			if si.obj[p.l] { // reverse alias: m := o.(metav1.Object) makes o the carrier too
+				switch t := r.(type) {
+				case *ast.Ident:
+					add(si.obj, t.Name)
+				case *ast.TypeAssertExpr:
+					add(si.obj, src(unparen(t.X)))
+				}
+			}
+			if c, ok := r.(*ast.CallExpr); ok { // fresh, err := runs.Get(ctx, run.GetName(), ...)
+				if sel, ok := c.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "Get" && si.targets(c, sel, "Get") {
+					add(si.obj, p.l)
+				}
+			}
+		}
+	}
+	return si
+}
+
+func (si *selfInfo) isObj(e ast.Expr) bool {
+	e = unparen(e)
+	switch t := e.(type) {
+	case *ast.TypeAssertExpr:
+		return si.isObj(t.X)
+	case *ast.CallExpr:
+		if sel, ok := t.Fun.(*ast.SelectorExpr); ok && strings.HasPrefix(sel.Sel.Name, "DeepCopy") && len(t.Args) == 0 {
+			return si.isObj(sel.X)
+		}
+		return false
+	}
+	return si.obj[src(e)]
+}
+
+// accessor: X.GetName() / X.Name on the carrier, or a variable holding it
+func (si *selfInfo) isAcc(e ast.Expr, getter, field string, vars map[string]bool) bool {
+	e = unparen(e)
+	switch t := e.(type) {
+	case *ast.Ident:
+		return vars[t.Name]
+	case *ast.CallExpr:
+		if sel, ok := t.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == getter && len(t.Args) == 0 {
+			return si.isObj(sel.X) || si.isMeta(sel.X)
+		}
+	case *ast.SelectorExpr:
+		if t.Sel.Name == field {
+			return si.isObj(t.X) || si.isMeta(t.X)
+		}
+	}
+	return false
+}
+
+// isMeta: carrier.ObjectMeta / carrier.GetObjectMeta()
+func (si *selfInfo) isMeta(e ast.Expr) bool {
+	switch t := unparen(e).(type) {
+	case *ast.SelectorExpr:
+		return t.Sel.Name == "ObjectMeta" && si.isObj(t.X)
+	case *ast.CallExpr:
+		if sel, ok := t.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "GetObjectMeta" {
+			return si.isObj(sel.X)
+		}
+	}
+	return false
+}
+
+func (si *selfInfo) isName(e ast.Expr) bool { return si.isAcc(e, "GetName", "Name", si.name) }
+func (si *selfInfo) isNS(e ast.Expr) bool   { return si.isAcc(e, "GetNamespace", "Namespace", si.ns) }
+
+// isKey: types.NamespacedName{Name: self, Namespace: self}, client.ObjectKeyFromObject(self), or a variable holding one
+func (si *selfInfo) isKey(e ast.Expr) bool {
+	e = unparen(e)
+	switch t := e.(type) {
+	case *ast.Ident:
+		return si.keys[t.Name]
+	case *ast.CallExpr:
+		if calleeName(t) == "ObjectKeyFromObject" && len(t.Args) == 1 {
+			return si.isObj(t.Args[0])
+		}
+	case *ast.CompositeLit:
+		if k := kindOf(t.Type); k != "NamespacedName" && k != "ObjectKey" {
+			return false
+		}
+		nameOK, nsOK := false, true
+		for _, el := range t.Elts {
+			kv, ok := el.(*ast.KeyValueExpr)
+			if !ok {
+				return false
+			}
+			switch src(kv.Key) {
+			case "Name":
+				nameOK = si.isName(kv.Value)
+			case "Namespace":
+				nsOK = si.isNS(kv.Value)
+			}
+		}
+		return nameOK && nsOK
+	}
+	return false
+}
+
+// chainNS: the receiver chain is scoped to the carrier's own namespace, e.g. c.Pods(x.GetNamespace())
+func (si *selfInfo) chainNS(e ast.Expr, depth int) bool {
+	for depth < 4 {
+		switch t := e.(type) {
+		case *ast.CallExpr:
+			for _, a := range t.Args {
+				if si.isNS(a) {
+					return true
+				}
+			}
+			e = t.Fun
+		case *ast.SelectorExpr:
+			e = t.X
+		case *ast.Ident:
+			if r, ok := si.rhs[t.Name]; ok {
+				e, depth = r, depth+1
+				continue
+			}
+			return false
+		default:
+			return false
+		}
+	}
+	return false
+}
+
+// sameKind: the receiver chain addresses the carrier's own kind: Pods(...) for a Pod,
+// Resource(ClusterGVR) for x.cluster, or a receiver typed as the carrier kind.
+func (si *selfInfo) sameKind(e ast.Expr, depth int) bool {
+	k := si.kind
+	plural := map[string]bool{}
+	if objectKind(k) && !genericKinds[k] {
+		plural[k+"s"], plural[k+"es"], plural[strings.TrimSuffix(k, "y")+"ies"] = true, true, true
+	}
+	base := strings.ToLower(si.field)
+	rootVar := strings.ToLower(si.root) // run -> PipelineRuns(...) when the carrier kind is not known
+	hit := false
+	var walk func(e ast.Expr, d int)
+	walk = func(e ast.Expr, d int) {
+		ast.Inspect(e, func(n ast.Node) bool {
+			if hit {
+				return false
+			}
+			switch t := n.(type) {
+			case *ast.SelectorExpr:
+				if plural[t.Sel.Name] {
+					hit = true
+				}
+				if low := strings.ToLower(t.Sel.Name); !objectKind(k) && len(rootVar) >= 3 &&
+					(low == rootVar+"s" || strings.HasSuffix(low, rootVar+"s")) {
+					hit = true
+				}
+			case *ast.Ident:
+				low := strings.ToLower(t.Name)
+				for _, suf := range []string{"gvr", "resource"} {
+					if b := strings.TrimSuffix(low, suf); b != low && b != "" &&
+						((base != "" && b == base) || (k != "" && b == strings.ToLower(k))) {
+						hit = true
+					}
+				}
+				if fk := normKind(si.f.types[t.Name]); objectKind(k) && fk == k {
+					hit = true
+				}
+				if r, ok := si.rhs[t.Name]; ok && d < 3 && r != e {
+					walk(r, d+1)
+				}
+			}
+			return !hit
+		})
+	}
+	walk(e, depth)
+	return hit
+}
+
+// targets (R1): the sink acts on the carrier itself rather than on an object chosen by its metadata.
+// Only forms with a leading ctx argument are recognised; listers and caches (no ctx) are never filtered.
+func (si *selfInfo) targets(call *ast.CallExpr, sel *ast.SelectorExpr, name string) bool {
+	if name == "List" || len(call.Args) < 2 || !isCtxArg(si.f, call.Args[0]) {
+		return false
+	}
+	a1 := call.Args[1]
+	if mutateSinks[name] && si.isObj(a1) {
+		return true // r.Update(ctx, obj), r.Status().Patch(ctx, obj, ...)
+	}
+	if name == "Get" && len(call.Args) >= 3 && si.isKey(a1) && si.isObj(call.Args[2]) {
+		return true // r.Get(ctx, client.ObjectKeyFromObject(obj), obj)
+	}
+	if mutateSinks[name] && si.isName(a1) && len(call.Args) >= 3 && si.isObj(call.Args[2]) {
+		return true // ri.Apply(ctx, obj.GetName(), obj, ...): name and body are the same object
+	}
+	if (name == "Get" || mutateSinks[name]) && si.isName(a1) && si.chainNS(sel.X, 0) && si.sameKind(sel.X, 0) {
+		return true // runs := c.PipelineRuns(run.GetNamespace()); runs.Patch(ctx, run.GetName(), ...)
+	}
+	return false
+}
+
+func isCtxArg(f *fn, e ast.Expr) bool {
+	switch t := unparen(e).(type) {
+	case *ast.Ident:
+		low := strings.ToLower(t.Name)
+		return f.types[t.Name] == "Context" || low == "ctx" || strings.HasSuffix(low, "ctx")
+	case *ast.CallExpr:
+		c := calleeName(t)
+		return c == "TODO" || c == "Background" || c == "Context"
+	}
+	return false
+}
+
 // ---- whole-repo passes ----
 type funcUnit struct {
-	name string
-	dir  string
-	ft   *ast.FuncType
-	body *ast.BlockStmt
-	decl bool
+	name    string
+	dir     string
+	ft      *ast.FuncType
+	body    *ast.BlockStmt
+	decl    bool
+	imports map[string]bool
+	r4      string
+	recv    *ast.FieldList
 }
 
 // summarize marks helpers whose return value is derived from metadata of one of their parameters.
@@ -1065,6 +1609,17 @@ func main() {
 			return nil
 		}
 		file.Comments = nil // only needed for IsGenerated
+		imps := map[string]bool{}
+		for _, im := range file.Imports {
+			path, _ := strconv.Unquote(im.Path.Value)
+			name := path[strings.LastIndex(path, "/")+1:]
+			if im.Name != nil {
+				name = im.Name.Name
+			}
+			imps[name] = true
+		}
+		rel, _ := filepath.Rel(root, p)
+		r4 := nonProductionPath(rel, file.Name.Name)
 		for _, d := range file.Decls {
 			if g, ok := d.(*ast.GenDecl); ok && g.Tok == token.CONST {
 				for _, sp := range g.Specs {
@@ -1092,6 +1647,13 @@ func main() {
 				if !ok {
 					continue
 				}
+				mayK8s := false
+				for _, fl := range st.Fields.List {
+					if k := kindOf(fl.Type); k == "ObjectMeta" || (len(fl.Names) == 0 && k != "TypeMeta") {
+						mayK8s = true // holds ObjectMeta, or embeds a type that might (decorator over *v1alpha1.CatalogSource)
+					}
+				}
+				localStructs[dir+"|"+ts.Name.Name] = localStructs[dir+"|"+ts.Name.Name] || mayK8s
 				for _, fl := range st.Fields.List {
 					k := kindOf(fl.Type)
 					if k == "" {
@@ -1119,7 +1681,7 @@ func main() {
 					if d.Recv != nil && len(d.Recv.List) > 0 {
 						name = kindOf(d.Recv.List[0].Type) + "." + name
 					}
-					units = append(units, funcUnit{name, dir, d.Type, d.Body, true})
+					units = append(units, funcUnit{name: name, dir: dir, ft: d.Type, body: d.Body, decl: true, imports: imps, r4: r4, recv: d.Recv})
 					short := d.Name.Name
 					if d.Type.Results != nil && len(d.Type.Results.List) > 0 && !selectSinks[short] && !mutateSinks[short] {
 						// any object-like result type; names shared by functions with different results become ambiguous
@@ -1129,7 +1691,7 @@ func main() {
 					}
 				}
 			case *ast.FuncLit:
-				units = append(units, funcUnit{"func@" + loc(d), dir, d.Type, d.Body, false})
+				units = append(units, funcUnit{name: "func@" + loc(d), dir: dir, ft: d.Type, body: d.Body, imports: imps, r4: r4})
 			}
 			return true
 		})
@@ -1142,6 +1704,7 @@ func main() {
 	nSrc := 0
 	for _, u := range units {
 		f := newFn(u.name, u.dir, u.ft, u.body)
+		f.imports, f.r4, f.local = u.imports, u.r4, localVars(f, u)
 		nSrc += len(findSources(f))
 		analyse(f, &cands)
 	}
@@ -1154,14 +1717,28 @@ func main() {
 			dedup = append(dedup, c)
 		}
 	}
-	cands = dedup
+	cands = dedup[:0:0]
+	for _, c := range dedup {
+		if noFilter {
+			c.Filtered = ""
+		}
+		if c.Filtered == "" {
+			cands = append(cands, c)
+			continue
+		}
+		filterStats[c.Filtered]++
+		if keepFiltered {
+			cands = append(cands, c)
+		}
+	}
 	sort.SliceStable(cands, func(i, j int) bool {
 		if cands[i].Score != cands[j].Score {
 			return cands[i].Score > cands[j].Score
 		}
 		return cands[i].SinkLoc < cands[j].SinkLoc
 	})
-	fmt.Fprintf(os.Stderr, "metadata_sources=%d helpers=%d candidates=%d\n", nSrc, len(summaries), len(cands))
+	fmt.Fprintf(os.Stderr, "metadata_sources=%d helpers=%d candidates=%d filtered: R1=%d R3=%d R4=%d\n",
+		nSrc, len(summaries), len(cands), filterStats[fR1], filterStats[fR3], filterStats[fR4])
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	enc.Encode(cands)
