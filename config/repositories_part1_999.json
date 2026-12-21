@@ -1,0 +1,3998 @@
+[
+  {
+    "repository": "avelino/awesome-go",
+    "ref": "main"
+  },
+  {
+    "repository": "golang/go",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/kubernetes",
+    "ref": "master"
+  },
+  {
+    "repository": "fatedier/frp",
+    "ref": "dev"
+  },
+  {
+    "repository": "netdata/netdata",
+    "ref": "master"
+  },
+  {
+    "repository": "caddyserver/caddy",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/grafana",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus/prometheus",
+    "ref": "main"
+  },
+  {
+    "repository": "traefik/traefik",
+    "ref": "master"
+  },
+  {
+    "repository": "usememos/memos",
+    "ref": "main"
+  },
+  {
+    "repository": "etcd-io/etcd",
+    "ref": "main"
+  },
+  {
+    "repository": "mudler/LocalAI",
+    "ref": "master"
+  },
+  {
+    "repository": "hashicorp/terraform",
+    "ref": "main"
+  },
+  {
+    "repository": "gogs/gogs",
+    "ref": "main"
+  },
+  {
+    "repository": "BaaRai/ARTEX",
+    "ref": "main"
+  },
+  {
+    "repository": "Wei-Shaw/sub2api",
+    "ref": "main"
+  },
+  {
+    "repository": "milvus-io/milvus",
+    "ref": "master"
+  },
+  {
+    "repository": "spf13/cobra",
+    "ref": "main"
+  },
+  {
+    "repository": "aquasecurity/trivy",
+    "ref": "main"
+  },
+  {
+    "repository": "pingcap/tidb",
+    "ref": "master"
+  },
+  {
+    "repository": "Tencent/WeKnora",
+    "ref": "main"
+  },
+  {
+    "repository": "docker/compose",
+    "ref": "main"
+  },
+  {
+    "repository": "harness/harness",
+    "ref": "main"
+  },
+  {
+    "repository": "istio/istio",
+    "ref": "master"
+  },
+  {
+    "repository": "seaweedfs/seaweedfs",
+    "ref": "master"
+  },
+  {
+    "repository": "hashicorp/vault",
+    "ref": "main"
+  },
+  {
+    "repository": "vxcontrol/pentagi",
+    "ref": "main"
+  },
+  {
+    "repository": "derailed/k9s",
+    "ref": "master"
+  },
+  {
+    "repository": "k3s-io/k3s",
+    "ref": "main"
+  },
+  {
+    "repository": "projectdiscovery/nuclei",
+    "ref": "dev"
+  },
+  {
+    "repository": "podman-container-tools/podman",
+    "ref": "main"
+  },
+  {
+    "repository": "zeromicro/go-zero",
+    "ref": "master"
+  },
+  {
+    "repository": "cockroachdb/cockroach",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/k6",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/minikube",
+    "ref": "master"
+  },
+  {
+    "repository": "dokku/dokku",
+    "ref": "master"
+  },
+  {
+    "repository": "abiosoft/colima",
+    "ref": "main"
+  },
+  {
+    "repository": "netbirdio/netbird",
+    "ref": "main"
+  },
+  {
+    "repository": "opentofu/opentofu",
+    "ref": "main"
+  },
+  {
+    "repository": "helm/helm",
+    "ref": "main"
+  },
+  {
+    "repository": "spf13/viper",
+    "ref": "master"
+  },
+  {
+    "repository": "goharbor/harbor",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/consul",
+    "ref": "main"
+  },
+  {
+    "repository": "authelia/authelia",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/loki",
+    "ref": "main"
+  },
+  {
+    "repository": "rancher/rancher",
+    "ref": "main"
+  },
+  {
+    "repository": "yeasy/docker_practice",
+    "ref": "master"
+  },
+  {
+    "repository": "openfaas/faas",
+    "ref": "master"
+  },
+  {
+    "repository": "d2lang/d2",
+    "ref": "master"
+  },
+  {
+    "repository": "dapr/dapr",
+    "ref": "master"
+  },
+  {
+    "repository": "go-kratos/kratos",
+    "ref": "main"
+  },
+  {
+    "repository": "cilium/cilium",
+    "ref": "main"
+  },
+  {
+    "repository": "pulumi/pulumi",
+    "ref": "master"
+  },
+  {
+    "repository": "sirupsen/logrus",
+    "ref": "master"
+  },
+  {
+    "repository": "temporalio/temporal",
+    "ref": "main"
+  },
+  {
+    "repository": "argoproj/argo-cd",
+    "ref": "master"
+  },
+  {
+    "repository": "getsops/sops",
+    "ref": "main"
+  },
+  {
+    "repository": "pranshuparmar/witr",
+    "ref": "main"
+  },
+  {
+    "repository": "chaitin/SafeLine",
+    "ref": "main"
+  },
+  {
+    "repository": "slimtoolkit/slim",
+    "ref": "master"
+  },
+  {
+    "repository": "jaegertracing/jaeger",
+    "ref": "main"
+  },
+  {
+    "repository": "livekit/livekit",
+    "ref": "master"
+  },
+  {
+    "repository": "lima-vm/lima",
+    "ref": "master"
+  },
+  {
+    "repository": "dgraph-io/dgraph",
+    "ref": "main"
+  },
+  {
+    "repository": "containerd/containerd",
+    "ref": "main"
+  },
+  {
+    "repository": "vitessio/vitess",
+    "ref": "main"
+  },
+  {
+    "repository": "nats-io/nats-server",
+    "ref": "main"
+  },
+  {
+    "repository": "GoogleCloudPlatform/microservices-demo",
+    "ref": "main"
+  },
+  {
+    "repository": "gravitational/teleport",
+    "ref": "master"
+  },
+  {
+    "repository": "gofr-dev/gofr",
+    "ref": "development"
+  },
+  {
+    "repository": "gvisor/gvisor",
+    "ref": "master"
+  },
+  {
+    "repository": "keploy/keploy",
+    "ref": "main"
+  },
+  {
+    "repository": "ahmetb/kubectx",
+    "ref": "master"
+  },
+  {
+    "repository": "dariubs/GoBooks",
+    "ref": "master"
+  },
+  {
+    "repository": "google/cadvisor",
+    "ref": "master"
+  },
+  {
+    "repository": "gastownhall/gastown",
+    "ref": "main"
+  },
+  {
+    "repository": "opensandbox-group/OpenSandbox",
+    "ref": "main"
+  },
+  {
+    "repository": "labring/sealos",
+    "ref": "main"
+  },
+  {
+    "repository": "VictoriaMetrics/VictoriaMetrics",
+    "ref": "master"
+  },
+  {
+    "repository": "tinygo-org/tinygo",
+    "ref": "dev"
+  },
+  {
+    "repository": "rqlite/rqlite",
+    "ref": "master"
+  },
+  {
+    "repository": "ory/hydra",
+    "ref": "master"
+  },
+  {
+    "repository": "coder/coder",
+    "ref": "main"
+  },
+  {
+    "repository": "Netflix/chaosmonkey",
+    "ref": "master"
+  },
+  {
+    "repository": "hashicorp/nomad",
+    "ref": "main"
+  },
+  {
+    "repository": "argoproj/argo-workflows",
+    "ref": "main"
+  },
+  {
+    "repository": "kubesphere/kubesphere",
+    "ref": "master"
+  },
+  {
+    "repository": "weaviate/weaviate",
+    "ref": "main"
+  },
+  {
+    "repository": "jpillora/chisel",
+    "ref": "master"
+  },
+  {
+    "repository": "openimsdk/open-im-server",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/kops",
+    "ref": "master"
+  },
+  {
+    "repository": "passteque/gluetun",
+    "ref": "master"
+  },
+  {
+    "repository": "crowdsecurity/crowdsec",
+    "ref": "master"
+  },
+  {
+    "repository": "GoogleContainerTools/skaffold",
+    "ref": "main"
+  },
+  {
+    "repository": "dgraph-io/badger",
+    "ref": "main"
+  },
+  {
+    "repository": "zitadel/zitadel",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/packer",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/kind",
+    "ref": "main"
+  },
+  {
+    "repository": "oauth2-proxy/oauth2-proxy",
+    "ref": "master"
+  },
+  {
+    "repository": "google/ax",
+    "ref": "main"
+  },
+  {
+    "repository": "loft-sh/devpod",
+    "ref": "main"
+  },
+  {
+    "repository": "amir20/dozzle",
+    "ref": "main"
+  },
+  {
+    "repository": "casdoor/casdoor",
+    "ref": "master"
+  },
+  {
+    "repository": "juicedata/juicefs",
+    "ref": "main"
+  },
+  {
+    "repository": "benbjohnson/litestream",
+    "ref": "main"
+  },
+  {
+    "repository": "coredns/coredns",
+    "ref": "master"
+  },
+  {
+    "repository": "thanos-io/thanos",
+    "ref": "main"
+  },
+  {
+    "repository": "cert-manager/cert-manager",
+    "ref": "master"
+  },
+  {
+    "repository": "rivo/tview",
+    "ref": "master"
+  },
+  {
+    "repository": "ory/kratos",
+    "ref": "master"
+  },
+  {
+    "repository": "rook/rook",
+    "ref": "master"
+  },
+  {
+    "repository": "TencentCloud/CubeSandbox",
+    "ref": "master"
+  },
+  {
+    "repository": "opencontainers/runc",
+    "ref": "main"
+  },
+  {
+    "repository": "ccfos/nightingale",
+    "ref": "main"
+  },
+  {
+    "repository": "gogf/gf",
+    "ref": "master"
+  },
+  {
+    "repository": "TwiN/gatus",
+    "ref": "master"
+  },
+  {
+    "repository": "elastic/beats",
+    "ref": "main"
+  },
+  {
+    "repository": "infracost/infracost",
+    "ref": "master"
+  },
+  {
+    "repository": "open-policy-agent/opa",
+    "ref": "main"
+  },
+  {
+    "repository": "meshery/meshery",
+    "ref": "master"
+  },
+  {
+    "repository": "crossplane/crossplane",
+    "ref": "main"
+  },
+  {
+    "repository": "adnanh/webhook",
+    "ref": "master"
+  },
+  {
+    "repository": "talkgo/night",
+    "ref": "master"
+  },
+  {
+    "repository": "ardanlabs/gotraining",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/kustomize",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeshark/kubeshark",
+    "ref": "master"
+  },
+  {
+    "repository": "kubescape/kubescape",
+    "ref": "master"
+  },
+  {
+    "repository": "gravitl/netmaker",
+    "ref": "develop"
+  },
+  {
+    "repository": "grafana/pyroscope",
+    "ref": "main"
+  },
+  {
+    "repository": "siderolabs/talos",
+    "ref": "main"
+  },
+  {
+    "repository": "hackstoic/golang-open-source-projects",
+    "ref": "master"
+  },
+  {
+    "repository": "linkerd/linkerd2",
+    "ref": "main"
+  },
+  {
+    "repository": "loft-sh/vcluster",
+    "ref": "main"
+  },
+  {
+    "repository": "dexidp/dex",
+    "ref": "master"
+  },
+  {
+    "repository": "quay/clair",
+    "ref": "main"
+  },
+  {
+    "repository": "getlago/lago",
+    "ref": "main"
+  },
+  {
+    "repository": "TykTechnologies/tyk",
+    "ref": "master"
+  },
+  {
+    "repository": "kedacore/keda",
+    "ref": "main"
+  },
+  {
+    "repository": "distribution/distribution",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/kompose",
+    "ref": "main"
+  },
+  {
+    "repository": "stakater/Reloader",
+    "ref": "v2"
+  },
+  {
+    "repository": "superplanehq/superplane",
+    "ref": "main"
+  },
+  {
+    "repository": "maximhq/bifrost",
+    "ref": "dev"
+  },
+  {
+    "repository": "containerd/nerdctl",
+    "ref": "main"
+  },
+  {
+    "repository": "moby/buildkit",
+    "ref": "master"
+  },
+  {
+    "repository": "velero-io/velero",
+    "ref": "main"
+  },
+  {
+    "repository": "xo/usql",
+    "ref": "main"
+  },
+  {
+    "repository": "tilt-dev/tilt",
+    "ref": "master"
+  },
+  {
+    "repository": "higress-group/higress",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus-operator/prometheus-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "etcd-io/bbolt",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/client-go",
+    "ref": "master"
+  },
+  {
+    "repository": "cloudnative-pg/cloudnative-pg",
+    "ref": "main"
+  },
+  {
+    "repository": "openbao/openbao",
+    "ref": "main"
+  },
+  {
+    "repository": "cadence-workflow/cadence",
+    "ref": "master"
+  },
+  {
+    "repository": "flannel-io/flannel",
+    "ref": "master"
+  },
+  {
+    "repository": "certimate-go/certimate",
+    "ref": "main"
+  },
+  {
+    "repository": "databasus/databasus",
+    "ref": "main"
+  },
+  {
+    "repository": "runatlantis/atlantis",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/kubebuilder",
+    "ref": "master"
+  },
+  {
+    "repository": "bitnami/sealed-secrets",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/external-dns",
+    "ref": "master"
+  },
+  {
+    "repository": "agent-substrate/substrate",
+    "ref": "main"
+  },
+  {
+    "repository": "smallstep/certificates",
+    "ref": "master"
+  },
+  {
+    "repository": "tektoncd/pipeline",
+    "ref": "main"
+  },
+  {
+    "repository": "codenotary/immudb",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/autoscaler",
+    "ref": "master"
+  },
+  {
+    "repository": "cookieY/Yearning",
+    "ref": "v4"
+  },
+  {
+    "repository": "fission/fission",
+    "ref": "main"
+  },
+  {
+    "repository": "boyter/scc",
+    "ref": "master"
+  },
+  {
+    "repository": "gosom/google-maps-scraper",
+    "ref": "main"
+  },
+  {
+    "repository": "ariga/atlas",
+    "ref": "master"
+  },
+  {
+    "repository": "fluxcd/flux2",
+    "ref": "main"
+  },
+  {
+    "repository": "appleboy/gorush",
+    "ref": "master"
+  },
+  {
+    "repository": "rkt/rkt",
+    "ref": "master"
+  },
+  {
+    "repository": "openshift/origin",
+    "ref": "main"
+  },
+  {
+    "repository": "linuxkit/linuxkit",
+    "ref": "master"
+  },
+  {
+    "repository": "SeleniumHQ/docker-selenium",
+    "ref": "trunk"
+  },
+  {
+    "repository": "segmentio/kafka-go",
+    "ref": "main"
+  },
+  {
+    "repository": "ko-build/ko",
+    "ref": "main"
+  },
+  {
+    "repository": "getanteon/anteon",
+    "ref": "master"
+  },
+  {
+    "repository": "hatchet-dev/hatchet",
+    "ref": "main"
+  },
+  {
+    "repository": "kyverno/kyverno",
+    "ref": "main"
+  },
+  {
+    "repository": "metallb/metallb",
+    "ref": "main"
+  },
+  {
+    "repository": "woodpecker-ci/woodpecker",
+    "ref": "main"
+  },
+  {
+    "repository": "k8sgpt-ai/k8sgpt",
+    "ref": "main"
+  },
+  {
+    "repository": "aquasecurity/kube-bench",
+    "ref": "main"
+  },
+  {
+    "repository": "expr-lang/expr",
+    "ref": "master"
+  },
+  {
+    "repository": "cloudwego/kitex",
+    "ref": "main"
+  },
+  {
+    "repository": "coroot/coroot",
+    "ref": "main"
+  },
+  {
+    "repository": "turbot/steampipe",
+    "ref": "develop"
+  },
+  {
+    "repository": "chaos-mesh/chaos-mesh",
+    "ref": "master"
+  },
+  {
+    "repository": "gruntwork-io/terratest",
+    "ref": "main"
+  },
+  {
+    "repository": "concourse/concourse",
+    "ref": "master"
+  },
+  {
+    "repository": "kubevela/kubevela",
+    "ref": "master"
+  },
+  {
+    "repository": "go-git/go-git",
+    "ref": "main"
+  },
+  {
+    "repository": "flyteorg/flyte",
+    "ref": "main"
+  },
+  {
+    "repository": "aws/karpenter-provider-aws",
+    "ref": "main"
+  },
+  {
+    "repository": "operator-framework/operator-sdk",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeedge/kubeedge",
+    "ref": "master"
+  },
+  {
+    "repository": "gke-labs/kubectl-ai",
+    "ref": "main"
+  },
+  {
+    "repository": "alexellis/k3sup",
+    "ref": "master"
+  },
+  {
+    "repository": "projectcalico/calico",
+    "ref": "master"
+  },
+  {
+    "repository": "fleetdm/fleet",
+    "ref": "main"
+  },
+  {
+    "repository": "gopasspw/gopass",
+    "ref": "master"
+  },
+  {
+    "repository": "rcourtman/Pulse",
+    "ref": "main"
+  },
+  {
+    "repository": "0xERR0R/blocky",
+    "ref": "main"
+  },
+  {
+    "repository": "telepresenceio/telepresence",
+    "ref": "release/v2"
+  },
+  {
+    "repository": "kubevirt/kubevirt",
+    "ref": "main"
+  },
+  {
+    "repository": "authzed/spicedb",
+    "ref": "main"
+  },
+  {
+    "repository": "open-falcon/falcon-plus",
+    "ref": "master"
+  },
+  {
+    "repository": "agones-dev/agones",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/krew",
+    "ref": "master"
+  },
+  {
+    "repository": "aquasecurity/tfsec",
+    "ref": "master"
+  },
+  {
+    "repository": "techschool/simplebank",
+    "ref": "master"
+  },
+  {
+    "repository": "external-secrets/external-secrets",
+    "ref": "main"
+  },
+  {
+    "repository": "lxc/incus",
+    "ref": "main"
+  },
+  {
+    "repository": "libp2p/go-libp2p",
+    "ref": "master"
+  },
+  {
+    "repository": "opencost/opencost",
+    "ref": "develop"
+  },
+  {
+    "repository": "kubernetes-sigs/metrics-server",
+    "ref": "master"
+  },
+  {
+    "repository": "vllm-project/semantic-router",
+    "ref": "main"
+  },
+  {
+    "repository": "luraproject/lura",
+    "ref": "master"
+  },
+  {
+    "repository": "uber/kraken",
+    "ref": "master"
+  },
+  {
+    "repository": "actions/actions-runner-controller",
+    "ref": "master"
+  },
+  {
+    "repository": "k3d-io/k3d",
+    "ref": "main"
+  },
+  {
+    "repository": "k0sproject/k0s",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudquery/cloudquery",
+    "ref": "main"
+  },
+  {
+    "repository": "mostlygeek/llama-swap",
+    "ref": "main"
+  },
+  {
+    "repository": "sigstore/cosign",
+    "ref": "main"
+  },
+  {
+    "repository": "wazero/wazero",
+    "ref": "main"
+  },
+  {
+    "repository": "derailed/popeye",
+    "ref": "master"
+  },
+  {
+    "repository": "golang-design/go-questions",
+    "ref": "main"
+  },
+  {
+    "repository": "agentscope-ai/AgentTeams",
+    "ref": "main"
+  },
+  {
+    "repository": "cue-lang/cue",
+    "ref": "master"
+  },
+  {
+    "repository": "kserve/kserve",
+    "ref": "master"
+  },
+  {
+    "repository": "goodrain/rainbond",
+    "ref": "main"
+  },
+  {
+    "repository": "pachyderm/pachyderm",
+    "ref": "master"
+  },
+  {
+    "repository": "openfga/openfga",
+    "ref": "main"
+  },
+  {
+    "repository": "bfenetworks/bfe",
+    "ref": "develop"
+  },
+  {
+    "repository": "kubernetes/kube-state-metrics",
+    "ref": "main"
+  },
+  {
+    "repository": "containernetworking/cni",
+    "ref": "main"
+  },
+  {
+    "repository": "volcano-sh/volcano",
+    "ref": "master"
+  },
+  {
+    "repository": "inngest/inngest",
+    "ref": "main"
+  },
+  {
+    "repository": "knative/serving",
+    "ref": "main"
+  },
+  {
+    "repository": "stefanprodan/podinfo",
+    "ref": "master"
+  },
+  {
+    "repository": "guangzhengli/k8s-tutorials",
+    "ref": "main"
+  },
+  {
+    "repository": "goss-org/goss",
+    "ref": "master"
+  },
+  {
+    "repository": "prometheus/blackbox_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "Permify/permify",
+    "ref": "master"
+  },
+  {
+    "repository": "fnproject/fn",
+    "ref": "master"
+  },
+  {
+    "repository": "cortexproject/cortex",
+    "ref": "master"
+  },
+  {
+    "repository": "easegress-io/easegress",
+    "ref": "main"
+  },
+  {
+    "repository": "marcel-dempers/docker-development-youtube-series",
+    "ref": "master"
+  },
+  {
+    "repository": "coze-dev/coze-loop",
+    "ref": "main"
+  },
+  {
+    "repository": "karmada-io/karmada",
+    "ref": "master"
+  },
+  {
+    "repository": "kgateway-dev/kgateway",
+    "ref": "main"
+  },
+  {
+    "repository": "nuclio/nuclio",
+    "ref": "development"
+  },
+  {
+    "repository": "TencentBlueKing/bk-cmdb",
+    "ref": "master"
+  },
+  {
+    "repository": "litmuschaos/litmus",
+    "ref": "master"
+  },
+  {
+    "repository": "cubefs/cubefs",
+    "ref": "master"
+  },
+  {
+    "repository": "cri-o/cri-o",
+    "ref": "main"
+  },
+  {
+    "repository": "psviderski/uncloud",
+    "ref": "main"
+  },
+  {
+    "repository": "umputun/remark42",
+    "ref": "master"
+  },
+  {
+    "repository": "devtron-labs/devtron",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/tempo",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/descheduler",
+    "ref": "master"
+  },
+  {
+    "repository": "revive-lint/revive",
+    "ref": "master"
+  },
+  {
+    "repository": "Project-HAMi/HAMi",
+    "ref": "master"
+  },
+  {
+    "repository": "c-bata/go-prompt",
+    "ref": "master"
+  },
+  {
+    "repository": "fluxcd/flagger",
+    "ref": "main"
+  },
+  {
+    "repository": "beclab/Olares",
+    "ref": "main"
+  },
+  {
+    "repository": "ory/keto",
+    "ref": "master"
+  },
+  {
+    "repository": "openkruise/kruise",
+    "ref": "master"
+  },
+  {
+    "repository": "tsuru/tsuru",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/mimir",
+    "ref": "main"
+  },
+  {
+    "repository": "aldinokemal/go-whatsapp-web-multidevice",
+    "ref": "main"
+  },
+  {
+    "repository": "zalando/postgres-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "harvester/harvester",
+    "ref": "master"
+  },
+  {
+    "repository": "vllm-project/aibrix",
+    "ref": "main"
+  },
+  {
+    "repository": "devspace-sh/devspace",
+    "ref": "main"
+  },
+  {
+    "repository": "helmfile/helmfile",
+    "ref": "main"
+  },
+  {
+    "repository": "Mikaelemmmm/go-zero-looklook",
+    "ref": "main"
+  },
+  {
+    "repository": "eksctl-io/eksctl",
+    "ref": "main"
+  },
+  {
+    "repository": "tenable/terrascan",
+    "ref": "master"
+  },
+  {
+    "repository": "crazy-max/diun",
+    "ref": "master"
+  },
+  {
+    "repository": "pomerium/pomerium",
+    "ref": "main"
+  },
+  {
+    "repository": "nginx/kubernetes-ingress",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/dubbo-go",
+    "ref": "main"
+  },
+  {
+    "repository": "nicholas-fedor/watchtower",
+    "ref": "main"
+  },
+  {
+    "repository": "flipt-io/flipt",
+    "ref": "v2"
+  },
+  {
+    "repository": "kubernetes-sigs/agent-sandbox",
+    "ref": "main"
+  },
+  {
+    "repository": "stern/stern",
+    "ref": "master"
+  },
+  {
+    "repository": "SolaceProducts/solace-agent-mesh",
+    "ref": "main"
+  },
+  {
+    "repository": "m3db/m3",
+    "ref": "master"
+  },
+  {
+    "repository": "psviderski/unregistry",
+    "ref": "main"
+  },
+  {
+    "repository": "dagucloud/dagu",
+    "ref": "main"
+  },
+  {
+    "repository": "ovh/cds",
+    "ref": "master"
+  },
+  {
+    "repository": "sorintlab/stolon",
+    "ref": "master"
+  },
+  {
+    "repository": "cdk-team/CDK",
+    "ref": "main"
+  },
+  {
+    "repository": "nikolaydubina/go-recipes",
+    "ref": "master"
+  },
+  {
+    "repository": "SeldonIO/seldon-core",
+    "ref": "v2"
+  },
+  {
+    "repository": "lucaslorentz/caddy-docker-proxy",
+    "ref": "master"
+  },
+  {
+    "repository": "kagent-dev/kagent",
+    "ref": "main"
+  },
+  {
+    "repository": "werf/werf",
+    "ref": "main"
+  },
+  {
+    "repository": "ergo-services/ergo",
+    "ref": "master"
+  },
+  {
+    "repository": "aquasecurity/tracee",
+    "ref": "main"
+  },
+  {
+    "repository": "cerbos/cerbos",
+    "ref": "main"
+  },
+  {
+    "repository": "jenkins-x/jx",
+    "ref": "main"
+  },
+  {
+    "repository": "alexellis/arkade",
+    "ref": "master"
+  },
+  {
+    "repository": "virtual-kubelet/virtual-kubelet",
+    "ref": "main"
+  },
+  {
+    "repository": "docker/buildx",
+    "ref": "master"
+  },
+  {
+    "repository": "googleapis/google-cloud-go",
+    "ref": "main"
+  },
+  {
+    "repository": "openziti/ziti",
+    "ref": "main"
+  },
+  {
+    "repository": "xtaci/kcp-go",
+    "ref": "master"
+  },
+  {
+    "repository": "Asymptote-Labs/agent-beacon",
+    "ref": "main"
+  },
+  {
+    "repository": "rudderlabs/rudder-server",
+    "ref": "master"
+  },
+  {
+    "repository": "mosn/mosn",
+    "ref": "master"
+  },
+  {
+    "repository": "skyhook-io/radar",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/cluster-api",
+    "ref": "main"
+  },
+  {
+    "repository": "muety/wakapi",
+    "ref": "master"
+  },
+  {
+    "repository": "jorgerojas26/lazysql",
+    "ref": "main"
+  },
+  {
+    "repository": "CrunchyData/postgres-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/aws-load-balancer-controller",
+    "ref": "main"
+  },
+  {
+    "repository": "deepflowio/deepflow",
+    "ref": "main"
+  },
+  {
+    "repository": "hwholiday/learning_tools",
+    "ref": "master"
+  },
+  {
+    "repository": "open-policy-agent/gatekeeper",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeflow/pipelines",
+    "ref": "main"
+  },
+  {
+    "repository": "octelium/octelium",
+    "ref": "main"
+  },
+  {
+    "repository": "txn2/kubefwd",
+    "ref": "master"
+  },
+  {
+    "repository": "connectrpc/connect-go",
+    "ref": "main"
+  },
+  {
+    "repository": "google/go-containerregistry",
+    "ref": "main"
+  },
+  {
+    "repository": "mlabouardy/komiser",
+    "ref": "develop"
+  },
+  {
+    "repository": "ardanlabs/service",
+    "ref": "master"
+  },
+  {
+    "repository": "hashicorp/boundary",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/dubbo-admin",
+    "ref": "develop"
+  },
+  {
+    "repository": "GMWalletApp/epusdt",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/test-infra",
+    "ref": "master"
+  },
+  {
+    "repository": "kumahq/kuma",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/kubeadm",
+    "ref": "main"
+  },
+  {
+    "repository": "emitter-io/emitter",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/enhancements",
+    "ref": "master"
+  },
+  {
+    "repository": "mao888/golang-guide",
+    "ref": "main"
+  },
+  {
+    "repository": "NVIDIA/k8s-device-plugin",
+    "ref": "main"
+  },
+  {
+    "repository": "akuity/kargo",
+    "ref": "main"
+  },
+  {
+    "repository": "spegel-org/spegel",
+    "ref": "main"
+  },
+  {
+    "repository": "helm/chartmuseum",
+    "ref": "main"
+  },
+  {
+    "repository": "mingrammer/go-web-framework-stars",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/mcp-grafana",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/alloy",
+    "ref": "main"
+  },
+  {
+    "repository": "gofireflyio/aiac",
+    "ref": "main"
+  },
+  {
+    "repository": "nytimes/gizmo",
+    "ref": "master"
+  },
+  {
+    "repository": "fortio/fortio",
+    "ref": "master"
+  },
+  {
+    "repository": "oliver006/redis_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "doitintl/kube-no-trouble",
+    "ref": "master"
+  },
+  {
+    "repository": "prometheus-community/windows_exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus-community/postgres_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "argoproj/argo-rollouts",
+    "ref": "master"
+  },
+  {
+    "repository": "moby/swarmkit",
+    "ref": "master"
+  },
+  {
+    "repository": "terramate-io/terramate",
+    "ref": "main"
+  },
+  {
+    "repository": "kiali/kiali",
+    "ref": "master"
+  },
+  {
+    "repository": "ory/oathkeeper",
+    "ref": "master"
+  },
+  {
+    "repository": "chrislusf/gleam",
+    "ref": "master"
+  },
+  {
+    "repository": "openai/openai-go",
+    "ref": "main"
+  },
+  {
+    "repository": "okteto/okteto",
+    "ref": "master"
+  },
+  {
+    "repository": "stackrox/kube-linter",
+    "ref": "main"
+  },
+  {
+    "repository": "databus23/helm-diff",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/sample-controller",
+    "ref": "master"
+  },
+  {
+    "repository": "olric-data/olric",
+    "ref": "master"
+  },
+  {
+    "repository": "omnara-ai/omnara",
+    "ref": "main"
+  },
+  {
+    "repository": "gardener/gardener",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes/node-problem-detector",
+    "ref": "master"
+  },
+  {
+    "repository": "opentracing/opentracing-go",
+    "ref": "master"
+  },
+  {
+    "repository": "digitalocean/doctl",
+    "ref": "main"
+  },
+  {
+    "repository": "ahmetb/kubectl-tree",
+    "ref": "master"
+  },
+  {
+    "repository": "gofiber/recipes",
+    "ref": "master"
+  },
+  {
+    "repository": "superstreamlabs/memphis",
+    "ref": "master"
+  },
+  {
+    "repository": "googleforgames/open-match",
+    "ref": "main"
+  },
+  {
+    "repository": "FairwindsOps/polaris",
+    "ref": "master"
+  },
+  {
+    "repository": "deepfence/SecretScanner",
+    "ref": "release-2.5"
+  },
+  {
+    "repository": "dragonflyoss/dragonfly",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/kubectl",
+    "ref": "master"
+  },
+  {
+    "repository": "FairwindsOps/goldilocks",
+    "ref": "master"
+  },
+  {
+    "repository": "TarsCloud/TarsGo",
+    "ref": "master"
+  },
+  {
+    "repository": "aoci-spec/aoci-code",
+    "ref": "main"
+  },
+  {
+    "repository": "zalando/skipper",
+    "ref": "master"
+  },
+  {
+    "repository": "getkin/kin-openapi",
+    "ref": "master"
+  },
+  {
+    "repository": "qdm12/ddns-updater",
+    "ref": "master"
+  },
+  {
+    "repository": "open-policy-agent/conftest",
+    "ref": "master"
+  },
+  {
+    "repository": "cyclops-ui/cyclops",
+    "ref": "main"
+  },
+  {
+    "repository": "goodwithtech/dockle",
+    "ref": "master"
+  },
+  {
+    "repository": "vouch/vouch-proxy",
+    "ref": "master"
+  },
+  {
+    "repository": "koderover/zadig",
+    "ref": "main"
+  },
+  {
+    "repository": "yannh/kubeconform",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/kueue",
+    "ref": "main"
+  },
+  {
+    "repository": "openfaas/faasd",
+    "ref": "master"
+  },
+  {
+    "repository": "autobrr/autobrr",
+    "ref": "develop"
+  },
+  {
+    "repository": "versity/versitygw",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/kwok",
+    "ref": "main"
+  },
+  {
+    "repository": "determined-ai/determined",
+    "ref": "main"
+  },
+  {
+    "repository": "project-zot/zot",
+    "ref": "main"
+  },
+  {
+    "repository": "instrumenta/kubeval",
+    "ref": "master"
+  },
+  {
+    "repository": "envoyproxy/gateway",
+    "ref": "main"
+  },
+  {
+    "repository": "sablierapp/sablier",
+    "ref": "main"
+  },
+  {
+    "repository": "microsoft/retina",
+    "ref": "main"
+  },
+  {
+    "repository": "alexei-led/pumba",
+    "ref": "master"
+  },
+  {
+    "repository": "iam-veeramalla/observability-zero-to-hero",
+    "ref": "main"
+  },
+  {
+    "repository": "apecloud/kubeblocks",
+    "ref": "main"
+  },
+  {
+    "repository": "skydive-project/skydive",
+    "ref": "master"
+  },
+  {
+    "repository": "projectdiscovery/uncover",
+    "ref": "dev"
+  },
+  {
+    "repository": "istio/community",
+    "ref": "master"
+  },
+  {
+    "repository": "ContainerSSH/ContainerSSH",
+    "ref": "main"
+  },
+  {
+    "repository": "subtrace/subtrace",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/kro",
+    "ref": "main"
+  },
+  {
+    "repository": "zegl/kube-score",
+    "ref": "master"
+  },
+  {
+    "repository": "jdkato/prose",
+    "ref": "v3"
+  },
+  {
+    "repository": "kubernetes-sigs/gateway-api",
+    "ref": "main"
+  },
+  {
+    "repository": "pulumi/kubespy",
+    "ref": "master"
+  },
+  {
+    "repository": "asobti/kube-monkey",
+    "ref": "master"
+  },
+  {
+    "repository": "YTwsy/OpenSurge-for-Mac",
+    "ref": "master"
+  },
+  {
+    "repository": "lindb/lindb",
+    "ref": "main"
+  },
+  {
+    "repository": "sky22333/hubproxy",
+    "ref": "main"
+  },
+  {
+    "repository": "vmware-tanzu/sonobuoy",
+    "ref": "main"
+  },
+  {
+    "repository": "chattocorp/chatto",
+    "ref": "main"
+  },
+  {
+    "repository": "buildpacks/pack",
+    "ref": "main"
+  },
+  {
+    "repository": "kube-vip/kube-vip",
+    "ref": "main"
+  },
+  {
+    "repository": "favonia/cloudflare-ddns",
+    "ref": "main"
+  },
+  {
+    "repository": "NVIDIA/gpu-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "hyperledger/fabric-samples",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/controller-runtime",
+    "ref": "main"
+  },
+  {
+    "repository": "1Panel-dev/KubePi",
+    "ref": "master"
+  },
+  {
+    "repository": "k8snetworkplumbingwg/multus-cni",
+    "ref": "master"
+  },
+  {
+    "repository": "yunionio/cloudpods",
+    "ref": "master"
+  },
+  {
+    "repository": "rancher/local-path-provisioner",
+    "ref": "master"
+  },
+  {
+    "repository": "joshmedeski/sesh",
+    "ref": "main"
+  },
+  {
+    "repository": "RoaringBitmap/roaring",
+    "ref": "master"
+  },
+  {
+    "repository": "icereed/paperless-gpt",
+    "ref": "main"
+  },
+  {
+    "repository": "frain-dev/convoy",
+    "ref": "main"
+  },
+  {
+    "repository": "kubesphere/kubekey",
+    "ref": "main"
+  },
+  {
+    "repository": "kcp-dev/kcp",
+    "ref": "main"
+  },
+  {
+    "repository": "go-dev-frame/sponge",
+    "ref": "main"
+  },
+  {
+    "repository": "elastic/cloud-on-k8s",
+    "ref": "main"
+  },
+  {
+    "repository": "container2wasm/container2wasm",
+    "ref": "main"
+  },
+  {
+    "repository": "control-theory/gonzo",
+    "ref": "main"
+  },
+  {
+    "repository": "Christ9038/Ydisks-Xianyu-Helper",
+    "ref": "main"
+  },
+  {
+    "repository": "kuberay-project/kuberay",
+    "ref": "master"
+  },
+  {
+    "repository": "badtuxx/girus-cli",
+    "ref": "main"
+  },
+  {
+    "repository": "keel-hq/keel",
+    "ref": "master"
+  },
+  {
+    "repository": "gotestyourself/gotestsum",
+    "ref": "main"
+  },
+  {
+    "repository": "multigres/multigres",
+    "ref": "main"
+  },
+  {
+    "repository": "envoyproxy/ratelimit",
+    "ref": "main"
+  },
+  {
+    "repository": "awslabs/amazon-ecr-credential-helper",
+    "ref": "main"
+  },
+  {
+    "repository": "go-chassis/go-chassis",
+    "ref": "master"
+  },
+  {
+    "repository": "argoproj/argo-events",
+    "ref": "master"
+  },
+  {
+    "repository": "Agent-Field/agentfield",
+    "ref": "main"
+  },
+  {
+    "repository": "aptible/supercronic",
+    "ref": "main"
+  },
+  {
+    "repository": "submariner-io/submariner",
+    "ref": "devel"
+  },
+  {
+    "repository": "bytedance/Elkeid",
+    "ref": "main"
+  },
+  {
+    "repository": "alberliu/gim",
+    "ref": "main"
+  },
+  {
+    "repository": "krakend/krakend-ce",
+    "ref": "master"
+  },
+  {
+    "repository": "juju/juju",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/tanka",
+    "ref": "main"
+  },
+  {
+    "repository": "awslabs/amazon-eks-ami",
+    "ref": "main"
+  },
+  {
+    "repository": "robscott/kube-capacity",
+    "ref": "main"
+  },
+  {
+    "repository": "spiffe/spire",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudflare/ebpf_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "italiaremote/awesome-italia-remote",
+    "ref": "main"
+  },
+  {
+    "repository": "absmach/magistrala",
+    "ref": "main"
+  },
+  {
+    "repository": "kubearmor/KubeArmor",
+    "ref": "main"
+  },
+  {
+    "repository": "Infisical/agent-vault",
+    "ref": "main"
+  },
+  {
+    "repository": "BishopFox/cloudfox",
+    "ref": "main"
+  },
+  {
+    "repository": "VictoriaMetrics/VictoriaLogs",
+    "ref": "master"
+  },
+  {
+    "repository": "datazip-inc/olake-go",
+    "ref": "master"
+  },
+  {
+    "repository": "thought-machine/please",
+    "ref": "master"
+  },
+  {
+    "repository": "apptainer/singularity",
+    "ref": "master"
+  },
+  {
+    "repository": "supabase/auth",
+    "ref": "master"
+  },
+  {
+    "repository": "FairwindsOps/pluto",
+    "ref": "master"
+  },
+  {
+    "repository": "flant/shell-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "kubereboot/kured",
+    "ref": "main"
+  },
+  {
+    "repository": "perses/perses",
+    "ref": "main"
+  },
+  {
+    "repository": "Altinity/clickhouse-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "neilotoole/sq",
+    "ref": "master"
+  },
+  {
+    "repository": "slok/sloth",
+    "ref": "main"
+  },
+  {
+    "repository": "polarismesh/polaris",
+    "ref": "main"
+  },
+  {
+    "repository": "openservicemesh/osm",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus/OpenMetrics",
+    "ref": "main"
+  },
+  {
+    "repository": "theagentrouter/agent-router",
+    "ref": "main"
+  },
+  {
+    "repository": "danielqsj/kafka_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "tphakala/birdnet-go",
+    "ref": "main"
+  },
+  {
+    "repository": "oras-project/oras",
+    "ref": "main"
+  },
+  {
+    "repository": "coreos/go-oidc",
+    "ref": "v3"
+  },
+  {
+    "repository": "openbkn-ai/bkn-foundry",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudnativelabs/kube-router",
+    "ref": "master"
+  },
+  {
+    "repository": "PlakarKorp/plakar",
+    "ref": "main"
+  },
+  {
+    "repository": "openmeterio/openmeter",
+    "ref": "main"
+  },
+  {
+    "repository": "DataDog/stratus-red-team",
+    "ref": "main"
+  },
+  {
+    "repository": "aws/amazon-vpc-cni-k8s",
+    "ref": "master"
+  },
+  {
+    "repository": "k3s-io/kine",
+    "ref": "master"
+  },
+  {
+    "repository": "cozystack/cozystack",
+    "ref": "main"
+  },
+  {
+    "repository": "james-6-23/codex2api",
+    "ref": "main"
+  },
+  {
+    "repository": "utkuozdemir/pv-migrate",
+    "ref": "main"
+  },
+  {
+    "repository": "rancher/rke2",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeovn/kube-ovn",
+    "ref": "master"
+  },
+  {
+    "repository": "int128/kubelogin",
+    "ref": "master"
+  },
+  {
+    "repository": "go-eagle/eagle",
+    "ref": "master"
+  },
+  {
+    "repository": "Kong/kubernetes-ingress-controller",
+    "ref": "main"
+  },
+  {
+    "repository": "brigadecore/brigade",
+    "ref": "main"
+  },
+  {
+    "repository": "stacklok/toolhive",
+    "ref": "main"
+  },
+  {
+    "repository": "thomseddon/traefik-forward-auth",
+    "ref": "master"
+  },
+  {
+    "repository": "dominant-strategies/go-quai",
+    "ref": "main"
+  },
+  {
+    "repository": "containers/kubernetes-mcp-server",
+    "ref": "main"
+  },
+  {
+    "repository": "ghostunnel/ghostunnel",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/aws-iam-authenticator",
+    "ref": "master"
+  },
+  {
+    "repository": "bjdgyc/anylink",
+    "ref": "main"
+  },
+  {
+    "repository": "logdyhq/logdy-core",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/karpenter",
+    "ref": "main"
+  },
+  {
+    "repository": "GoogleCloudPlatform/gcsfuse",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeflow/trainer",
+    "ref": "master"
+  },
+  {
+    "repository": "kubeshop/botkube",
+    "ref": "main"
+  },
+  {
+    "repository": "josephburnett/jd",
+    "ref": "master"
+  },
+  {
+    "repository": "beelzebub-labs/beelzebub",
+    "ref": "main"
+  },
+  {
+    "repository": "squat/kilo",
+    "ref": "main"
+  },
+  {
+    "repository": "megaease/easeprobe",
+    "ref": "main"
+  },
+  {
+    "repository": "bank-vaults/bank-vaults",
+    "ref": "main"
+  },
+  {
+    "repository": "kuberhealthy/kuberhealthy",
+    "ref": "main"
+  },
+  {
+    "repository": "tensorchord/envd",
+    "ref": "main"
+  },
+  {
+    "repository": "goccy/go-yaml",
+    "ref": "master"
+  },
+  {
+    "repository": "GoogleCloudPlatform/scion",
+    "ref": "main"
+  },
+  {
+    "repository": "projectcapsule/capsule",
+    "ref": "main"
+  },
+  {
+    "repository": "runmedev/runme",
+    "ref": "main"
+  },
+  {
+    "repository": "owncloud/ocis",
+    "ref": "master"
+  },
+  {
+    "repository": "Paca-AI/paca",
+    "ref": "master"
+  },
+  {
+    "repository": "andydunstall/piko",
+    "ref": "main"
+  },
+  {
+    "repository": "mvanhorn/printing-press-library",
+    "ref": "main"
+  },
+  {
+    "repository": "Zxilly/go-size-analyzer",
+    "ref": "master"
+  },
+  {
+    "repository": "iovisor/kubectl-trace",
+    "ref": "master"
+  },
+  {
+    "repository": "authgear/authgear-server",
+    "ref": "main"
+  },
+  {
+    "repository": "gabrie30/ghorg",
+    "ref": "master"
+  },
+  {
+    "repository": "openfaas/faas-netes",
+    "ref": "master"
+  },
+  {
+    "repository": "thomaspoignant/go-feature-flag",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/beyla",
+    "ref": "main"
+  },
+  {
+    "repository": "lin-snow/Ech0",
+    "ref": "main"
+  },
+  {
+    "repository": "zarf-dev/zarf",
+    "ref": "main"
+  },
+  {
+    "repository": "LumePart/Explo",
+    "ref": "dev"
+  },
+  {
+    "repository": "authorizerdev/authorizer",
+    "ref": "main"
+  },
+  {
+    "repository": "clastix/kamaji",
+    "ref": "master"
+  },
+  {
+    "repository": "pojntfx/weron",
+    "ref": "main"
+  },
+  {
+    "repository": "itaysk/kubectl-neat",
+    "ref": "master"
+  },
+  {
+    "repository": "mudler/edgevpn",
+    "ref": "master"
+  },
+  {
+    "repository": "traefik/mesh",
+    "ref": "master"
+  },
+  {
+    "repository": "trickstercache/trickster",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/prometheus-adapter",
+    "ref": "master"
+  },
+  {
+    "repository": "aws/eks-anywhere",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus-community/elasticsearch_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "GoogleCloudPlatform/khi",
+    "ref": "main"
+  },
+  {
+    "repository": "groundcover-com/caretta",
+    "ref": "main"
+  },
+  {
+    "repository": "sealerio/sealer",
+    "ref": "main"
+  },
+  {
+    "repository": "kimdre/doco-cd",
+    "ref": "main"
+  },
+  {
+    "repository": "matrixorigin/matrixone",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/envconsul",
+    "ref": "main"
+  },
+  {
+    "repository": "gocrane/crane",
+    "ref": "main"
+  },
+  {
+    "repository": "suyuan32/simple-admin-core",
+    "ref": "main"
+  },
+  {
+    "repository": "boz/kail",
+    "ref": "master"
+  },
+  {
+    "repository": "openriti-platform/openriti",
+    "ref": "main"
+  },
+  {
+    "repository": "konstructio/kubefirst",
+    "ref": "main"
+  },
+  {
+    "repository": "aquasecurity/trivy-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/cri-tools",
+    "ref": "master"
+  },
+  {
+    "repository": "px0-ai/px0",
+    "ref": "master"
+  },
+  {
+    "repository": "sipcapture/homer",
+    "ref": "homer11"
+  },
+  {
+    "repository": "stefanprodan/timoni",
+    "ref": "main"
+  },
+  {
+    "repository": "tazjin/nixery",
+    "ref": "master"
+  },
+  {
+    "repository": "nginx/nginx-prometheus-exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "aakarim/OpenLore",
+    "ref": "main"
+  },
+  {
+    "repository": "unkn0wn-root/resterm",
+    "ref": "main"
+  },
+  {
+    "repository": "nitrictech/nitric",
+    "ref": "main"
+  },
+  {
+    "repository": "openyurtio/openyurt",
+    "ref": "master"
+  },
+  {
+    "repository": "tailscale/golink",
+    "ref": "main"
+  },
+  {
+    "repository": "camptocamp/terraboard",
+    "ref": "master"
+  },
+  {
+    "repository": "fluid-cloudnative/fluid",
+    "ref": "master"
+  },
+  {
+    "repository": "featureform/featureform",
+    "ref": "main"
+  },
+  {
+    "repository": "NVIDIA/aistore",
+    "ref": "main"
+  },
+  {
+    "repository": "google/agentmesh",
+    "ref": "main"
+  },
+  {
+    "repository": "e2b-dev/runtime",
+    "ref": "main"
+  },
+  {
+    "repository": "NVIDIA/dcgm-exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "bex-co/bex",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudfoundry/cli",
+    "ref": "main"
+  },
+  {
+    "repository": "linki/chaoskube",
+    "ref": "master"
+  },
+  {
+    "repository": "homeport/dyff",
+    "ref": "main"
+  },
+  {
+    "repository": "kptdev/kpt",
+    "ref": "main"
+  },
+  {
+    "repository": "yonahd/kor",
+    "ref": "main"
+  },
+  {
+    "repository": "daptin/daptin",
+    "ref": "master"
+  },
+  {
+    "repository": "peer-calls/peer-calls",
+    "ref": "master"
+  },
+  {
+    "repository": "loxilb-io/loxilb",
+    "ref": "main"
+  },
+  {
+    "repository": "baiyutang/meetup",
+    "ref": "master"
+  },
+  {
+    "repository": "carvel-dev/ytt",
+    "ref": "develop"
+  },
+  {
+    "repository": "nocalhost/nocalhost",
+    "ref": "main"
+  },
+  {
+    "repository": "kairos-io/kairos",
+    "ref": "master"
+  },
+  {
+    "repository": "jaypipes/ghw",
+    "ref": "main"
+  },
+  {
+    "repository": "Yuan-lab-LLM/ClawManager",
+    "ref": "main"
+  },
+  {
+    "repository": "root-gg/plik",
+    "ref": "master"
+  },
+  {
+    "repository": "operator-framework/operator-lifecycle-manager",
+    "ref": "master"
+  },
+  {
+    "repository": "tracewayapp/traceway",
+    "ref": "main"
+  },
+  {
+    "repository": "kubepug/kubepug",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/code-generator",
+    "ref": "master"
+  },
+  {
+    "repository": "kubetail-org/kubetail",
+    "ref": "main"
+  },
+  {
+    "repository": "antrea-io/antrea",
+    "ref": "main"
+  },
+  {
+    "repository": "c-bata/kube-prompt",
+    "ref": "main"
+  },
+  {
+    "repository": "go-spring/go-spring",
+    "ref": "main"
+  },
+  {
+    "repository": "open-telemetry/opentelemetry-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "koordinator-sh/koordinator",
+    "ref": "main"
+  },
+  {
+    "repository": "Threadfin/Threadfin",
+    "ref": "main"
+  },
+  {
+    "repository": "project-copacetic/copacetic",
+    "ref": "main"
+  },
+  {
+    "repository": "norwoodj/helm-docs",
+    "ref": "master"
+  },
+  {
+    "repository": "siglens/siglens",
+    "ref": "develop"
+  },
+  {
+    "repository": "wa-lang/wa",
+    "ref": "master"
+  },
+  {
+    "repository": "aws/aws-node-termination-handler",
+    "ref": "main"
+  },
+  {
+    "repository": "openelb/openelb",
+    "ref": "master"
+  },
+  {
+    "repository": "lf-edge/ekuiper",
+    "ref": "master"
+  },
+  {
+    "repository": "solo-io/squash",
+    "ref": "master"
+  },
+  {
+    "repository": "Kodiqa-Solutions/VaultS3",
+    "ref": "main"
+  },
+  {
+    "repository": "fonoster/routr",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/incubator-seata-go",
+    "ref": "master"
+  },
+  {
+    "repository": "rancher/fleet",
+    "ref": "main"
+  },
+  {
+    "repository": "arttor/helmify",
+    "ref": "main"
+  },
+  {
+    "repository": "flux-iac/tofu-controller",
+    "ref": "main"
+  },
+  {
+    "repository": "argoproj-labs/argocd-image-updater",
+    "ref": "master"
+  },
+  {
+    "repository": "containrrr/shoutrrr",
+    "ref": "main"
+  },
+  {
+    "repository": "vdaas/vald",
+    "ref": "main"
+  },
+  {
+    "repository": "metrico/gigapipe",
+    "ref": "master"
+  },
+  {
+    "repository": "cr0hn/dockerscan",
+    "ref": "master"
+  },
+  {
+    "repository": "gabotechs/dep-tree",
+    "ref": "main"
+  },
+  {
+    "repository": "KusionStack/karpor",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/terraform-provider-kubernetes",
+    "ref": "main"
+  },
+  {
+    "repository": "chainguard-dev/apko",
+    "ref": "main"
+  },
+  {
+    "repository": "kube-logging/logging-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "kai-scheduler/KAI-Scheduler",
+    "ref": "main"
+  },
+  {
+    "repository": "palark/ovpn-admin",
+    "ref": "master"
+  },
+  {
+    "repository": "iximiuz/cdebug",
+    "ref": "main"
+  },
+  {
+    "repository": "kubeshop/testkube",
+    "ref": "main"
+  },
+  {
+    "repository": "c9s/bbgo",
+    "ref": "main"
+  },
+  {
+    "repository": "gastownhall/gascity",
+    "ref": "main"
+  },
+  {
+    "repository": "eolinker/apinto",
+    "ref": "main"
+  },
+  {
+    "repository": "FairwindsOps/rbac-manager",
+    "ref": "master"
+  },
+  {
+    "repository": "xalgorix/xalgorix",
+    "ref": "main"
+  },
+  {
+    "repository": "radius-project/radius",
+    "ref": "main"
+  },
+  {
+    "repository": "WangYihang/Platypus",
+    "ref": "main"
+  },
+  {
+    "repository": "Altinity/clickhouse-backup",
+    "ref": "master"
+  },
+  {
+    "repository": "chaitin/veinmind-tools",
+    "ref": "master"
+  },
+  {
+    "repository": "OpenFunction/OpenFunction",
+    "ref": "main"
+  },
+  {
+    "repository": "awslabs/eks-node-viewer",
+    "ref": "main"
+  },
+  {
+    "repository": "helm/chart-testing",
+    "ref": "main"
+  },
+  {
+    "repository": "marvinvr/docktail",
+    "ref": "main"
+  },
+  {
+    "repository": "rodrigo-brito/ninjabot",
+    "ref": "main"
+  },
+  {
+    "repository": "clickvisual/clickvisual",
+    "ref": "master"
+  },
+  {
+    "repository": "agola-io/agola",
+    "ref": "master"
+  },
+  {
+    "repository": "sustainable-computing-io/kepler",
+    "ref": "main"
+  },
+  {
+    "repository": "utkuozdemir/nvidia_gpu_exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "containerd/stargz-snapshotter",
+    "ref": "main"
+  },
+  {
+    "repository": "getprobo/probo",
+    "ref": "main"
+  },
+  {
+    "repository": "gookit/color",
+    "ref": "master"
+  },
+  {
+    "repository": "ceph/ceph-csi",
+    "ref": "devel"
+  },
+  {
+    "repository": "salesforce/sloop",
+    "ref": "master"
+  },
+  {
+    "repository": "prometheus-community/pyrra",
+    "ref": "main"
+  },
+  {
+    "repository": "jasonxu114514/opencode2api",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/secrets-store-csi-driver",
+    "ref": "main"
+  },
+  {
+    "repository": "openclaw/crabbox",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/terraform-mcp-server",
+    "ref": "main"
+  },
+  {
+    "repository": "mvisonneau/gitlab-ci-pipelines-exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "caoyingjunz/pixiu",
+    "ref": "master"
+  },
+  {
+    "repository": "grpc-ecosystem/grpc-health-probe",
+    "ref": "master"
+  },
+  {
+    "repository": "grafeas/grafeas",
+    "ref": "master"
+  },
+  {
+    "repository": "knative/eventing",
+    "ref": "main"
+  },
+  {
+    "repository": "microsoft/waza",
+    "ref": "main"
+  },
+  {
+    "repository": "digitalocean/godo",
+    "ref": "main"
+  },
+  {
+    "repository": "liquidmetal-dev/flintlock",
+    "ref": "main"
+  },
+  {
+    "repository": "nanovms/ops",
+    "ref": "master"
+  },
+  {
+    "repository": "kubermatic/kubeone",
+    "ref": "main"
+  },
+  {
+    "repository": "tarampampam/error-pages",
+    "ref": "master"
+  },
+  {
+    "repository": "formancehq/ledger",
+    "ref": "main"
+  },
+  {
+    "repository": "casvisor/casvisor",
+    "ref": "master"
+  },
+  {
+    "repository": "inguardians/peirates",
+    "ref": "main"
+  },
+  {
+    "repository": "sivchari/kumo",
+    "ref": "main"
+  },
+  {
+    "repository": "bits-and-blooms/bitset",
+    "ref": "master"
+  },
+  {
+    "repository": "chihaya/chihaya",
+    "ref": "main"
+  },
+  {
+    "repository": "centrifugal/centrifuge",
+    "ref": "master"
+  },
+  {
+    "repository": "cossacklabs/acra",
+    "ref": "master"
+  },
+  {
+    "repository": "liqotech/liqo",
+    "ref": "master"
+  },
+  {
+    "repository": "ossf/criticality_score",
+    "ref": "main"
+  },
+  {
+    "repository": "kitops-ml/kitops",
+    "ref": "main"
+  },
+  {
+    "repository": "OT-CONTAINER-KIT/redis-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "mkubaczyk/helmsman",
+    "ref": "master"
+  },
+  {
+    "repository": "kubecolor/kubecolor",
+    "ref": "main"
+  },
+  {
+    "repository": "controlplaneio/kubesec",
+    "ref": "master"
+  },
+  {
+    "repository": "annamedv/red",
+    "ref": "master"
+  },
+  {
+    "repository": "orlangure/gnomock",
+    "ref": "master"
+  },
+  {
+    "repository": "Shopify/ejson",
+    "ref": "main"
+  },
+  {
+    "repository": "riba2534/feishu-cli",
+    "ref": "main"
+  },
+  {
+    "repository": "Lifailon/lazyjournal",
+    "ref": "main"
+  },
+  {
+    "repository": "infrahq/infra",
+    "ref": "main"
+  },
+  {
+    "repository": "GoogleCloudPlatform/cloud-builders",
+    "ref": "master"
+  },
+  {
+    "repository": "siderolabs/omni",
+    "ref": "main"
+  },
+  {
+    "repository": "clusternet/clusternet",
+    "ref": "main"
+  },
+  {
+    "repository": "ys-ll/uniterm",
+    "ref": "main"
+  },
+  {
+    "repository": "GoogleCloudPlatform/cloud-sql-proxy",
+    "ref": "main"
+  },
+  {
+    "repository": "getporter/porter",
+    "ref": "main"
+  },
+  {
+    "repository": "inlets/inlets-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "Edgenesis/shifu",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudposse/atmos",
+    "ref": "main"
+  },
+  {
+    "repository": "getseabird/seabird",
+    "ref": "main"
+  },
+  {
+    "repository": "poseidon/matchbox",
+    "ref": "main"
+  },
+  {
+    "repository": "fastclaw-ai/fastclaw",
+    "ref": "dev"
+  },
+  {
+    "repository": "helm-unittest/helm-unittest",
+    "ref": "main"
+  },
+  {
+    "repository": "stashed/stash",
+    "ref": "master"
+  },
+  {
+    "repository": "ovh/utask",
+    "ref": "master"
+  },
+  {
+    "repository": "go-logr/logr",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/grafana-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "karanpratapsingh/learn-go",
+    "ref": "main"
+  },
+  {
+    "repository": "kube-green/kube-green",
+    "ref": "main"
+  },
+  {
+    "repository": "guregu/dynamo",
+    "ref": "master"
+  },
+  {
+    "repository": "fhmq/hmq",
+    "ref": "master"
+  },
+  {
+    "repository": "senthilrch/kube-fledged",
+    "ref": "master"
+  },
+  {
+    "repository": "pipe-cd/pipecd",
+    "ref": "master"
+  },
+  {
+    "repository": "Mirantis/cri-dockerd",
+    "ref": "master"
+  },
+  {
+    "repository": "aquasecurity/starboard",
+    "ref": "main"
+  },
+  {
+    "repository": "aserto-dev/topaz",
+    "ref": "main"
+  },
+  {
+    "repository": "tg123/sshpiper",
+    "ref": "master"
+  },
+  {
+    "repository": "cesanta/docker_auth",
+    "ref": "main"
+  },
+  {
+    "repository": "eko/monday",
+    "ref": "master"
+  },
+  {
+    "repository": "kubenetworks/kubevpn",
+    "ref": "master"
+  },
+  {
+    "repository": "owenthereal/upterm",
+    "ref": "master"
+  },
+  {
+    "repository": "flashcatcloud/categraf",
+    "ref": "main"
+  },
+  {
+    "repository": "k8gb-io/k8gb",
+    "ref": "master"
+  },
+  {
+    "repository": "Bronya0/Kafka-King",
+    "ref": "wails"
+  },
+  {
+    "repository": "go-pkgz/auth",
+    "ref": "master"
+  },
+  {
+    "repository": "neuvector/neuvector",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-csi/csi-driver-nfs",
+    "ref": "master"
+  },
+  {
+    "repository": "ongridio/ongrid",
+    "ref": "main"
+  },
+  {
+    "repository": "reactive-tech/kubegres",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/servicecomb-service-center",
+    "ref": "master"
+  },
+  {
+    "repository": "ZupIT/horusec",
+    "ref": "main"
+  },
+  {
+    "repository": "kubermatic/kubermatic",
+    "ref": "main"
+  },
+  {
+    "repository": "antonmedv/gitmal",
+    "ref": "master"
+  },
+  {
+    "repository": "pingcap/tidb-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "marcosnils/bin",
+    "ref": "master"
+  },
+  {
+    "repository": "deckhouse/deckhouse",
+    "ref": "main"
+  },
+  {
+    "repository": "warrant-dev/warrant",
+    "ref": "main"
+  },
+  {
+    "repository": "kubeshop/tracetest",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/scheduler-plugins",
+    "ref": "master"
+  },
+  {
+    "repository": "loggie-io/loggie",
+    "ref": "main"
+  },
+  {
+    "repository": "rootless-containers/rootlesskit",
+    "ref": "master"
+  },
+  {
+    "repository": "eallion/uBlacklist-subscription-compilation",
+    "ref": "main"
+  },
+  {
+    "repository": "jellydator/ttlcache",
+    "ref": "v3"
+  },
+  {
+    "repository": "KusionStack/kusion",
+    "ref": "main"
+  },
+  {
+    "repository": "mozilla-ai/cq",
+    "ref": "main"
+  },
+  {
+    "repository": "stackrox/stackrox",
+    "ref": "master"
+  },
+  {
+    "repository": "kdlbs/kandev",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/ingress-gce",
+    "ref": "master"
+  },
+  {
+    "repository": "GoogleCloudPlatform/berglas",
+    "ref": "main"
+  },
+  {
+    "repository": "kubeai-project/kubeai",
+    "ref": "main"
+  },
+  {
+    "repository": "obot-platform/obot",
+    "ref": "main"
+  },
+  {
+    "repository": "perber/leafwiki",
+    "ref": "main"
+  },
+  {
+    "repository": "minamijoyo/tfmigrate",
+    "ref": "master"
+  },
+  {
+    "repository": "schemahero/schemahero",
+    "ref": "main"
+  },
+  {
+    "repository": "elastic/apm-server",
+    "ref": "main"
+  },
+  {
+    "repository": "dsx-ai-factory/nvke",
+    "ref": "main"
+  },
+  {
+    "repository": "cunnie/sslip.io",
+    "ref": "main"
+  },
+  {
+    "repository": "distr-sh/distr",
+    "ref": "main"
+  },
+  {
+    "repository": "nlewo/comin",
+    "ref": "main"
+  },
+  {
+    "repository": "0xfurai/peekaping",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus-community/yet-another-cloudwatch-exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "mescon/Muximux",
+    "ref": "main"
+  },
+  {
+    "repository": "rs/rest-layer",
+    "ref": "master"
+  },
+  {
+    "repository": "metoro-io/mcp-golang",
+    "ref": "main"
+  },
+  {
+    "repository": "sl1pm4t/k2tf",
+    "ref": "main"
+  },
+  {
+    "repository": "STRRL/cloudflare-tunnel-ingress-controller",
+    "ref": "master"
+  },
+  {
+    "repository": "xyc999-ai/go-bot",
+    "ref": "main"
+  },
+  {
+    "repository": "kevwan/go-stash",
+    "ref": "master"
+  },
+  {
+    "repository": "AvitalTamir/cyphernetes",
+    "ref": "main"
+  },
+  {
+    "repository": "nginx/nginx-gateway-fabric",
+    "ref": "main"
+  },
+  {
+    "repository": "ByteStorage/FlyDB",
+    "ref": "master"
+  },
+  {
+    "repository": "paralus/paralus",
+    "ref": "main"
+  },
+  {
+    "repository": "topolvm/topolvm",
+    "ref": "main"
+  },
+  {
+    "repository": "kudobuilder/kudo",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/sig-storage-local-static-provisioner",
+    "ref": "master"
+  },
+  {
+    "repository": "danielfoehrKn/kubeswitch",
+    "ref": "master"
+  },
+  {
+    "repository": "markmini1234/ARTEX-Ultra",
+    "ref": "main"
+  },
+  {
+    "repository": "Janusec/janusec",
+    "ref": "master"
+  },
+  {
+    "repository": "xataio/xata",
+    "ref": "main"
+  },
+  {
+    "repository": "sozercan/kubectl-ai",
+    "ref": "main"
+  },
+  {
+    "repository": "openGemini/openGemini",
+    "ref": "main"
+  },
+  {
+    "repository": "wind-c/comqtt",
+    "ref": "main"
+  },
+  {
+    "repository": "n42-gateway/n42-gateway",
+    "ref": "master"
+  },
+  {
+    "repository": "eko/pihole-exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "togettoyou/hub-mirror",
+    "ref": "main"
+  },
+  {
+    "repository": "etcd-io/raft",
+    "ref": "main"
+  },
+  {
+    "repository": "unionj-cloud/go-doudou",
+    "ref": "main"
+  },
+  {
+    "repository": "tikv/pd",
+    "ref": "master"
+  },
+  {
+    "repository": "bolkedebruin/rdpgw",
+    "ref": "master"
+  },
+  {
+    "repository": "open-cluster-management-io/ocm",
+    "ref": "main"
+  },
+  {
+    "repository": "ccfos/huatuo",
+    "ref": "main"
+  },
+  {
+    "repository": "percona/pmm",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/apisix-ingress-controller",
+    "ref": "master"
+  },
+  {
+    "repository": "sunny0826/kubecm",
+    "ref": "master"
+  },
+  {
+    "repository": "klothoplatform/klotho",
+    "ref": "main"
+  },
+  {
+    "repository": "syself/cluster-api-provider-hetzner",
+    "ref": "main"
+  },
+  {
+    "repository": "kerberos-io/agent",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/aws-ebs-csi-driver",
+    "ref": "master"
+  },
+  {
+    "repository": "mehdihadeli/go-food-delivery-microservices",
+    "ref": "main"
+  },
+  {
+    "repository": "Deep-ai-inc/ch.at",
+    "ref": "master"
+  },
+  {
+    "repository": "argoproj-labs/argocd-autopilot",
+    "ref": "main"
+  },
+  {
+    "repository": "rabbitmq/cluster-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "mittwald/kubernetes-replicator",
+    "ref": "master"
+  },
+  {
+    "repository": "akash-network/node",
+    "ref": "main"
+  },
+  {
+    "repository": "vladimirvivien/ktop",
+    "ref": "main"
+  },
+  {
+    "repository": "mikeroyal/Open-Source-Security-Guide",
+    "ref": "main"
+  },
+  {
+    "repository": "werf/nelm",
+    "ref": "main"
+  },
+  {
+    "repository": "iximiuz/client-go-examples",
+    "ref": "main"
+  },
+  {
+    "repository": "openrung/openrung",
+    "ref": "main"
+  },
+  {
+    "repository": "sensu/sensu-go",
+    "ref": "develop/6"
+  },
+  {
+    "repository": "pgplex/pgschema",
+    "ref": "main"
+  },
+  {
+    "repository": "denoland/clawpatrol",
+    "ref": "main"
+  },
+  {
+    "repository": "fxamacker/cbor",
+    "ref": "master"
+  },
+  {
+    "repository": "prehisle/relay-pulse",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/kube-scheduler-simulator",
+    "ref": "master"
+  },
+  {
+    "repository": "palantir/policy-bot",
+    "ref": "develop"
+  },
+  {
+    "repository": "carvel-dev/kapp",
+    "ref": "develop"
+  },
+  {
+    "repository": "GoogleCloudPlatform/k8s-config-connector",
+    "ref": "master"
+  },
+  {
+    "repository": "learning-cloud-native-go/myapp",
+    "ref": "main"
+  },
+  {
+    "repository": "childe/gohangout",
+    "ref": "master"
+  },
+  {
+    "repository": "minekube/gate",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/node-feature-discovery",
+    "ref": "master"
+  },
+  {
+    "repository": "semihalev/sdns",
+    "ref": "main"
+  },
+  {
+    "repository": "k8spacket/k8spacket",
+    "ref": "master"
+  },
+  {
+    "repository": "AliyunContainerService/kube-eventer",
+    "ref": "master"
+  },
+  {
+    "repository": "buildpacks-community/kpack",
+    "ref": "main"
+  },
+  {
+    "repository": "jimmidyson/configmap-reload",
+    "ref": "main"
+  },
+  {
+    "repository": "buggregator/server",
+    "ref": "master"
+  },
+  {
+    "repository": "openkruise/kruise-game",
+    "ref": "master"
+  },
+  {
+    "repository": "alcideio/rbac-tool",
+    "ref": "master"
+  },
+  {
+    "repository": "ovn-kubernetes/ovn-kubernetes",
+    "ref": "master"
+  },
+  {
+    "repository": "cloudlena/s3manager",
+    "ref": "main"
+  },
+  {
+    "repository": "deviceinsight/kafkactl",
+    "ref": "main"
+  },
+  {
+    "repository": "hashicorp/terraform-provider-helm",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/ingress2gateway",
+    "ref": "main"
+  },
+  {
+    "repository": "l7mp/stunner",
+    "ref": "main"
+  },
+  {
+    "repository": "backube/volsync",
+    "ref": "main"
+  },
+  {
+    "repository": "superedge/superedge",
+    "ref": "main"
+  },
+  {
+    "repository": "loft-sh/kiosk",
+    "ref": "master"
+  },
+  {
+    "repository": "pipelab-org/pipelock",
+    "ref": "main"
+  },
+  {
+    "repository": "projectdiscovery/cloudlist",
+    "ref": "dev"
+  },
+  {
+    "repository": "harmonycloud/kindling",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/dns",
+    "ref": "master"
+  },
+  {
+    "repository": "clawkwork/clawk",
+    "ref": "main"
+  },
+  {
+    "repository": "automoto/gg-scale",
+    "ref": "main"
+  },
+  {
+    "repository": "kaito-project/kaito",
+    "ref": "main"
+  },
+  {
+    "repository": "omrikiei/ktunnel",
+    "ref": "master"
+  },
+  {
+    "repository": "apache/yunikorn-core",
+    "ref": "master"
+  },
+  {
+    "repository": "kubecost/kubectl-cost",
+    "ref": "main"
+  },
+  {
+    "repository": "k8up-io/k8up",
+    "ref": "master"
+  },
+  {
+    "repository": "mariadb-operator/mariadb-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "open-feature/flagd",
+    "ref": "main"
+  },
+  {
+    "repository": "helm/helm-mapkubeapis",
+    "ref": "main"
+  },
+  {
+    "repository": "updatecli/updatecli",
+    "ref": "main"
+  },
+  {
+    "repository": "scaleway/scaleway-cli",
+    "ref": "main"
+  },
+  {
+    "repository": "Zibbp/ganymede",
+    "ref": "main"
+  },
+  {
+    "repository": "QQ3221197721/cloudai-fusion",
+    "ref": "main"
+  },
+  {
+    "repository": "DataDog/KubeHound",
+    "ref": "main"
+  },
+  {
+    "repository": "abahmed/kwatch",
+    "ref": "main"
+  },
+  {
+    "repository": "darkweak/souin",
+    "ref": "master"
+  },
+  {
+    "repository": "gophercloud/gophercloud",
+    "ref": "main"
+  },
+  {
+    "repository": "openrundev/openrun",
+    "ref": "main"
+  },
+  {
+    "repository": "config-syncer/config-syncer",
+    "ref": "master"
+  },
+  {
+    "repository": "openeverest/openeverest",
+    "ref": "main"
+  },
+  {
+    "repository": "metacontroller/metacontroller",
+    "ref": "main"
+  },
+  {
+    "repository": "tastyeffectco/sandboxd",
+    "ref": "main"
+  },
+  {
+    "repository": "kubermatic/fubectl",
+    "ref": "main"
+  },
+  {
+    "repository": "chainguard-forks/kaniko",
+    "ref": "main"
+  },
+  {
+    "repository": "flipt-io/reverst",
+    "ref": "main"
+  },
+  {
+    "repository": "liweiyi88/onedump",
+    "ref": "main"
+  },
+  {
+    "repository": "maxlerebourg/crowdsec-bouncer-traefik-plugin",
+    "ref": "main"
+  },
+  {
+    "repository": "samber/oops",
+    "ref": "main"
+  },
+  {
+    "repository": "secureCodeBox/secureCodeBox",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/perf-tests",
+    "ref": "master"
+  },
+  {
+    "repository": "itzg/mc-router",
+    "ref": "main"
+  },
+  {
+    "repository": "gotomicro/ego",
+    "ref": "master"
+  },
+  {
+    "repository": "rancher/system-upgrade-controller",
+    "ref": "master"
+  },
+  {
+    "repository": "VersusControl/versus-incident",
+    "ref": "main"
+  },
+  {
+    "repository": "prometheus/statsd_exporter",
+    "ref": "master"
+  },
+  {
+    "repository": "phodal/coca",
+    "ref": "master"
+  },
+  {
+    "repository": "nicoxiang/geektime-downloader",
+    "ref": "main"
+  },
+  {
+    "repository": "FairwindsOps/rbac-lookup",
+    "ref": "master"
+  },
+  {
+    "repository": "cncf/presentations",
+    "ref": "main"
+  },
+  {
+    "repository": "enix/x509-certificate-exporter",
+    "ref": "main"
+  },
+  {
+    "repository": "laravel/zeropod",
+    "ref": "main"
+  },
+  {
+    "repository": "vardius/go-api-boilerplate",
+    "ref": "master"
+  },
+  {
+    "repository": "opsre/WatchAlert",
+    "ref": "master"
+  },
+  {
+    "repository": "mr-karan/logchef",
+    "ref": "main"
+  },
+  {
+    "repository": "janosmiko/lfk",
+    "ref": "main"
+  },
+  {
+    "repository": "cnrancher/autok3s",
+    "ref": "master"
+  },
+  {
+    "repository": "wangwanjie/gately",
+    "ref": "main"
+  },
+  {
+    "repository": "replicatedhq/kots",
+    "ref": "main"
+  },
+  {
+    "repository": "hetznercloud/hcloud-cloud-controller-manager",
+    "ref": "main"
+  },
+  {
+    "repository": "apache/camel-k",
+    "ref": "main"
+  },
+  {
+    "repository": "fosrl/newt",
+    "ref": "main"
+  },
+  {
+    "repository": "rancher/k3k",
+    "ref": "main"
+  },
+  {
+    "repository": "kubewharf/kubeadmiral",
+    "ref": "main"
+  },
+  {
+    "repository": "glanceapp/community-widgets",
+    "ref": "main"
+  },
+  {
+    "repository": "chu0119/Pojun",
+    "ref": "main"
+  },
+  {
+    "repository": "cyberark/kubeletctl",
+    "ref": "master"
+  },
+  {
+    "repository": "Azure/azure-service-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "teslamotors/fleet-telemetry",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/lws",
+    "ref": "main"
+  },
+  {
+    "repository": "paradigmxyz/iron-proxy",
+    "ref": "main"
+  },
+  {
+    "repository": "alibaba/loongsuite-go",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes/apimachinery",
+    "ref": "master"
+  },
+  {
+    "repository": "kubewharf/kubebrain",
+    "ref": "main"
+  },
+  {
+    "repository": "weibaohui/k8m",
+    "ref": "main"
+  },
+  {
+    "repository": "sagoo-cloud/sagooiot",
+    "ref": "main"
+  },
+  {
+    "repository": "helmwave/helmwave",
+    "ref": "main"
+  },
+  {
+    "repository": "netgoat-xyz/netgoat",
+    "ref": "main"
+  },
+  {
+    "repository": "mccutchen/go-httpbin",
+    "ref": "main"
+  },
+  {
+    "repository": "yandex-cloud/k8s-csi-s3",
+    "ref": "master"
+  },
+  {
+    "repository": "argoproj-labs/argocd-operator",
+    "ref": "master"
+  },
+  {
+    "repository": "sergelogvinov/proxmox-csi-plugin",
+    "ref": "main"
+  },
+  {
+    "repository": "hoophq/hoop",
+    "ref": "main"
+  },
+  {
+    "repository": "bigwhite/experiments",
+    "ref": "master"
+  },
+  {
+    "repository": "NetApp/trident",
+    "ref": "master"
+  },
+  {
+    "repository": "kanisterio/kanister",
+    "ref": "master"
+  },
+  {
+    "repository": "kluctl/kluctl",
+    "ref": "main"
+  },
+  {
+    "repository": "carlos7ags/folio",
+    "ref": "main"
+  },
+  {
+    "repository": "showwin/speedtest-go",
+    "ref": "master"
+  },
+  {
+    "repository": "clusterpedia-io/clusterpedia",
+    "ref": "main"
+  },
+  {
+    "repository": "ngrok/ngrok-go",
+    "ref": "main"
+  },
+  {
+    "repository": "1Panel-dev/webkubectl",
+    "ref": "master"
+  },
+  {
+    "repository": "howardjohn/gateway-api-bench",
+    "ref": "main"
+  },
+  {
+    "repository": "FairwindsOps/nova",
+    "ref": "master"
+  },
+  {
+    "repository": "pdtpartners/nix-snapshotter",
+    "ref": "main"
+  },
+  {
+    "repository": "haproxytech/kubernetes-ingress",
+    "ref": "master"
+  },
+  {
+    "repository": "grafana/gcx",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/controller-tools",
+    "ref": "main"
+  },
+  {
+    "repository": "qiniu/goc",
+    "ref": "master"
+  },
+  {
+    "repository": "viaduct-ai/kustomize-sops",
+    "ref": "master"
+  },
+  {
+    "repository": "insomniacslk/dhcp",
+    "ref": "master"
+  },
+  {
+    "repository": "loft-sh/loft",
+    "ref": "master"
+  },
+  {
+    "repository": "mosn/layotto",
+    "ref": "main"
+  },
+  {
+    "repository": "openshift/microshift",
+    "ref": "main"
+  },
+  {
+    "repository": "cloudnativedevops/demo",
+    "ref": "main"
+  },
+  {
+    "repository": "adhocteam/pushup",
+    "ref": "main"
+  },
+  {
+    "repository": "supabase-community/supabase-kubernetes",
+    "ref": "main"
+  },
+  {
+    "repository": "kubesphere/kubeeye",
+    "ref": "release-1.0"
+  },
+  {
+    "repository": "creamlike1024/EasyLPAC",
+    "ref": "master"
+  },
+  {
+    "repository": "hashicorp/vault-k8s",
+    "ref": "main"
+  },
+  {
+    "repository": "TencentBlueKing/bk-bcs",
+    "ref": "master"
+  },
+  {
+    "repository": "gianlucam76/k8s-cleaner",
+    "ref": "main"
+  },
+  {
+    "repository": "ankorstore/yokai",
+    "ref": "main"
+  },
+  {
+    "repository": "gowvp/owl",
+    "ref": "main"
+  },
+  {
+    "repository": "onedr0p/exportarr",
+    "ref": "main"
+  },
+  {
+    "repository": "sklinkert/go-ddd",
+    "ref": "main"
+  },
+  {
+    "repository": "alexliesenfeld/health",
+    "ref": "main"
+  },
+  {
+    "repository": "helixml/helix",
+    "ref": "main"
+  },
+  {
+    "repository": "minio/warp",
+    "ref": "master"
+  },
+  {
+    "repository": "sodafoundation/api",
+    "ref": "master"
+  },
+  {
+    "repository": "shipwright-io/build",
+    "ref": "main"
+  },
+  {
+    "repository": "kudobuilder/kuttl",
+    "ref": "main"
+  },
+  {
+    "repository": "caddyserver/ingress",
+    "ref": "main"
+  },
+  {
+    "repository": "kubeflow/arena",
+    "ref": "master"
+  },
+  {
+    "repository": "dsx-ai-factory/run-ai",
+    "ref": "main"
+  },
+  {
+    "repository": "toboshii/hajimari",
+    "ref": "main"
+  },
+  {
+    "repository": "yonyoucloud/install_k8s",
+    "ref": "master"
+  },
+  {
+    "repository": "kubernetes-sigs/gateway-api-inference-extension",
+    "ref": "main"
+  },
+  {
+    "repository": "palantir/bulldozer",
+    "ref": "develop"
+  },
+  {
+    "repository": "stakater/Forecastle",
+    "ref": "master"
+  },
+  {
+    "repository": "buildbuddy-io/buildbuddy",
+    "ref": "master"
+  },
+  {
+    "repository": "kube-burner/kube-burner",
+    "ref": "main"
+  },
+  {
+    "repository": "openfaas/faas-cli",
+    "ref": "master"
+  },
+  {
+    "repository": "rogerwelin/cassowary",
+    "ref": "master"
+  },
+  {
+    "repository": "Azure/azure-storage-fuse",
+    "ref": "main"
+  },
+  {
+    "repository": "controlplaneio-fluxcd/flux-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "hetznercloud/csi-driver",
+    "ref": "main"
+  },
+  {
+    "repository": "turbolytics/sql-flow",
+    "ref": "main"
+  },
+  {
+    "repository": "kubernetes-sigs/aws-efs-csi-driver",
+    "ref": "master"
+  },
+  {
+    "repository": "Azure/azqr",
+    "ref": "main"
+  },
+  {
+    "repository": "rubiojr/awesome-restic",
+    "ref": "main"
+  },
+  {
+    "repository": "grafana/k6-operator",
+    "ref": "main"
+  },
+  {
+    "repository": "argoproj-labs/gitops-promoter",
+    "ref": "main"
+  },
+  {
+    "repository": "merbridge/merbridge",
+    "ref": "main"
+  },
+  {
+    "repository": "MyAPIsAI/starhub",
+    "ref": "main"
+  },
+  {
+    "repository": "LelouchFR/skill-icons",
+    "ref": "main"
+  },
+  {
+    "repository": "robusta-dev/kubewatch",
+    "ref": "master"
+  },
+  {
+    "repository": "helmfile/vals",
+    "ref": "main"
+  },
+  {
+    "repository": "praetorian-inc/titus",
+    "ref": "main"
+  },
+  {
+    "repository": "smallstep/autocert",
+    "ref": "master"
+  },
+  {
+    "repository": "google/kctf",
+    "ref": "v1"
+  },
+  {
+    "repository": "awslabs/soci-snapshotter",
+    "ref": "main"
+  },
+  {
+    "repository": "buchgr/bazel-remote",
+    "ref": "master"
+  },
+  {
+    "repository": "syntasso/kratix",
+    "ref": "main"
+  },
+  {
+    "repository": "berops/claudie",
+    "ref": "master"
+  },
+  {
+    "repository": "1broseidon/ketch",
+    "ref": "main"
+  },
+  {
+    "repository": "buraksezer/consistent",
+    "ref": "master"
+  },
+  {
+    "repository": "platform-engineering-labs/formae",
+    "ref": "main"
+  }
+]
